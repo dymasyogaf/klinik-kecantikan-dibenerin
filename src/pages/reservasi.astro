@@ -1,0 +1,297 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import { CLINIC_CONFIG } from '../data/clinicConfig';
+import { doctors } from '../data/doctors';
+const locationWaUrl = `https://wa.me/${CLINIC_CONFIG.clinicWaNumber}?text=${encodeURIComponent(`Halo Admin ${CLINIC_CONFIG.brandName}, saya ingin tanya lokasi dan konsultasi.`)}`;
+---
+<BaseLayout page="reservasi">
+<section class="page-view active pb-28 lg:pb-16">
+      <PageHeader
+        eyebrow="Sistem Reservasi Pintar WhatsApp"
+        titlePrefix="Amankan"
+        titleHighlight="Jadwal Kunjungan"
+        subtitle="Lengkapi detail kunjungan di bawah ini untuk menyusun format booking rapi beserta kode antrean instan."
+        highlights={['Kode Antrean Otomatis', 'Konfirmasi Admin Cepat', 'Buka 09.30–20.00 WIB']}
+      />
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 space-y-8 sm:space-y-12">
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-start">
+
+          <!-- Left Booking Form (7 Cols) -->
+          <div class="lg:col-span-7 bg-white rounded-2xl p-4 sm:p-8 border border-hairline space-y-6 reveal-up">
+
+            <!-- 1. Selected Treatments Review -->
+            <div class="space-y-3">
+              <div class="flex items-center justify-between gap-2">
+                <label class="text-xs font-bold uppercase tracking-wider text-espresso flex items-center gap-2">
+                  <span class="w-5 h-5 rounded-full bg-[#1E1815] text-white text-[10px] font-bold inline-flex items-center justify-center">1</span>
+                  <span>Layanan &amp; Paket Terpilih</span>
+                </label>
+                <button type="button" onclick="navigateTo('estimasi')" class="text-xs font-bold text-gold-dark hover:underline cursor-pointer shrink-0">
+                  + Ubah / Tambah
+                </button>
+              </div>
+              <div id="booking-selected-items" class="space-y-2">
+                <!-- Populated by JS -->
+              </div>
+            </div>
+
+            <!-- 2. Preferred Doctor -->
+            <div class="space-y-2.5 pt-2 border-t border-hairline/70">
+              <label class="text-xs font-bold uppercase tracking-wider text-espresso flex items-center gap-2">
+                <span class="w-5 h-5 rounded-full bg-[#1E1815] text-white text-[10px] font-bold inline-flex items-center justify-center">2</span>
+                <span>Pilih Dokter Konsultasi</span>
+              </label>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                {doctors.map((doc) => (
+                  <button type="button" data-book-doc={doc.name} onclick={`selectBookingDoctor('${doc.name}')`} class="book-doc-btn min-h-11 p-3 rounded-2xl border text-left transition cursor-pointer">
+                    <p class="text-xs font-bold text-espresso">{doc.shortName}</p>
+                    <p class="text-[11px] text-cocoa mt-0.5">{doc.shortFocus}</p>
+                  </button>
+                ))}
+                <button type="button" data-book-doc="Dokter Tersedia Terdekat" onclick="selectBookingDoctor('Dokter Tersedia Terdekat')" class="book-doc-btn min-h-11 p-3 rounded-2xl border text-left transition cursor-pointer">
+                  <p class="text-xs font-bold text-espresso">Dokter Tersedia Terdekat</p>
+                  <p class="text-[11px] text-cocoa mt-0.5">Sesuai slot tercepat klinik</p>
+                </button>
+              </div>
+            </div>
+
+            <!-- 3. Date & Interactive Time Slot Grid -->
+            <div class="space-y-3 pt-2 border-t border-hairline/70">
+              <label class="text-xs font-bold uppercase tracking-wider text-espresso flex items-center gap-2">
+                <span class="w-5 h-5 rounded-full bg-[#1E1815] text-white text-[10px] font-bold inline-flex items-center justify-center">3</span>
+                <span>Tanggal &amp; Slot Jam Kedatangan</span>
+              </label>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="res-date-input" class="text-xs text-cocoa block mb-1.5">Tanggal Kunjungan</label>
+                  <input
+                    type="date"
+                    id="res-date-input"
+                    onchange="updateBookingPreview()"
+                    class="w-full min-h-11 bg-ivory border border-hairline rounded-xl px-3.5 py-2.5 text-sm text-espresso focus:outline-none focus:border-gold transition"
+                  />
+                </div>
+                <div>
+                  <span class="text-xs text-cocoa block mb-1.5">Pilih Jam (WIB)</span>
+                  <div class="grid grid-cols-3 gap-2">
+                    <button type="button" data-slot="10:00" onclick="selectTimeSlot('10:00')" class="slot-btn min-h-11 p-2 rounded-xl border text-center transition cursor-pointer">
+                      <span class="text-xs font-bold block">10:00</span>
+                      <span class="text-[9px] font-semibold block opacity-80">Tersedia</span>
+                    </button>
+                    <button type="button" data-slot="11:30" onclick="selectTimeSlot('11:30')" class="slot-btn min-h-11 p-2 rounded-xl border text-center transition cursor-pointer">
+                      <span class="text-xs font-bold block">11:30</span>
+                      <span class="text-[9px] font-semibold block opacity-80">Tersedia</span>
+                    </button>
+                    <button type="button" data-slot="13:30" onclick="selectTimeSlot('13:30')" class="slot-btn min-h-11 p-2 rounded-xl border text-center transition cursor-pointer">
+                      <span class="text-xs font-bold block">13:30</span>
+                      <span class="text-[9px] font-semibold block opacity-80">Sisa 1 Slot</span>
+                    </button>
+                    <button type="button" data-slot="15:00" onclick="selectTimeSlot('15:00')" class="slot-btn min-h-11 p-2 rounded-xl border text-center transition cursor-pointer">
+                      <span class="text-xs font-bold block">15:00</span>
+                      <span class="text-[9px] font-semibold block opacity-80">Tersedia</span>
+                    </button>
+                    <button type="button" data-slot="16:30" onclick="selectTimeSlot('16:30')" class="slot-btn min-h-11 p-2 rounded-xl border text-center transition cursor-pointer">
+                      <span class="text-xs font-bold block">16:30</span>
+                      <span class="text-[9px] font-semibold block opacity-80">Sisa 1 Slot</span>
+                    </button>
+                    <button type="button" data-slot="18:30" onclick="selectTimeSlot('18:30')" class="slot-btn min-h-11 p-2 rounded-xl border text-center transition cursor-pointer">
+                      <span class="text-xs font-bold block">18:30</span>
+                      <span class="text-[9px] font-semibold block opacity-80">Tersedia</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 4. Patient Contact Details -->
+            <div class="space-y-3 pt-2 border-t border-hairline/70">
+              <label class="text-xs font-bold uppercase tracking-wider text-espresso flex items-center gap-2">
+                <span class="w-5 h-5 rounded-full bg-[#1E1815] text-white text-[10px] font-bold inline-flex items-center justify-center">4</span>
+                <span>Data Pasien</span>
+              </label>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label for="res-patient-name" class="text-xs text-cocoa block mb-1">Nama Lengkap *</label>
+                  <input
+                    type="text"
+                    id="res-patient-name"
+                    oninput="updateBookingPreview()"
+                    placeholder="Contoh: Nabila Putri"
+                    class="w-full min-h-11 bg-ivory border border-hairline rounded-xl px-3.5 py-2.5 text-sm text-espresso focus:outline-none focus:border-gold transition"
+                  />
+                </div>
+                <div>
+                  <label for="res-patient-wa" class="text-xs text-cocoa block mb-1">Nomor WhatsApp Aktif</label>
+                  <input
+                    type="tel"
+                    id="res-patient-wa"
+                    oninput="updateBookingPreview()"
+                    placeholder="Contoh: 081234567890"
+                    class="w-full min-h-11 bg-ivory border border-hairline rounded-xl px-3.5 py-2.5 text-sm text-espresso focus:outline-none focus:border-gold transition"
+                  />
+                </div>
+              </div>
+              <div>
+                <label for="res-patient-notes" class="text-xs text-cocoa block mb-1">Catatan Keluhan Kulit (Opsional)</label>
+                <textarea
+                  id="res-patient-notes"
+                  rows="2"
+                  oninput="updateBookingPreview()"
+                  placeholder="Misal: kulit cenderung sensitif atau sedang hamil/menyusui"
+                  class="w-full bg-ivory border border-hairline rounded-xl px-3.5 py-2 text-sm text-espresso focus:outline-none focus:border-gold transition"
+                ></textarea>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Right Live WhatsApp Booking Preview Panel (5 Cols) -->
+          <div id="res-preview-card" class="lg:col-span-5 lg:sticky lg:top-24 scroll-mt-24 space-y-4 reveal-up stagger-1">
+            <div class="bg-white rounded-2xl p-5 sm:p-6 border border-hairline shadow-soft space-y-4">
+              <div class="flex items-center justify-between gap-2">
+                <div>
+                  <span class="text-[10px] font-bold uppercase tracking-[0.2em] text-gold-dark block">Format Otomatis Siap Kirim</span>
+                  <h3 class="font-serif text-xl font-bold text-espresso">Pratinjau Pesan WhatsApp</h3>
+                </div>
+                <span id="res-booking-code" class="text-xs font-mono font-bold bg-gold-soft text-gold-dark px-3 py-1 rounded-full border border-gold/30 shrink-0">
+                  {CLINIC_CONFIG.bookingCodePrefix}-739
+                </span>
+              </div>
+
+              <!-- WhatsApp Bubble Container -->
+              <div class="bg-[#EFEAE2] rounded-2xl p-3.5 sm:p-4 border border-hairline">
+                <div id="res-wa-preview" class="bg-[#DCF8C6] text-espresso rounded-xl p-3.5 text-xs leading-relaxed whitespace-pre-line shadow-sm">
+                  <!-- Populated by JS -->
+                </div>
+              </div>
+
+              <div id="res-validation-alert" class="hidden text-xs text-red-700 bg-red-50 border border-red-200 rounded-xl px-3.5 py-2.5 font-medium">
+                Mohon isi Nama Lengkap Pasien terlebih dahulu sebelum mengirim reservasi.
+              </div>
+
+              <div id="res-copy-feedback" class="hidden badge-pop text-xs text-emerald-800 bg-emerald-50 border border-emerald-200 rounded-xl px-3.5 py-2.5 font-medium text-center">
+                ✓ Format pesan booking berhasil disalin ke clipboard!
+              </div>
+
+              <div class="space-y-2.5 pt-1">
+                <button
+                  type="button"
+                  onclick="sendWhatsAppReservation()"
+                  class="btn-luxury w-full min-h-11 bg-[#1F7A4C] hover:bg-[#18623D] text-white font-semibold text-sm py-3.5 px-5 rounded-full transition shadow-soft flex items-center justify-center gap-2 cursor-pointer"
+                >
+                  <svg class="w-5 h-5 shrink-0" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
+                  </svg>
+                  <span>Kirim Booking ke WhatsApp Admin</span>
+                </button>
+
+                <button
+                  type="button"
+                  onclick="copyBookingFormat()"
+                  class="w-full min-h-11 bg-ivory hover:bg-champagne text-espresso border border-hairline font-semibold text-xs sm:text-sm py-3 px-5 rounded-full transition cursor-pointer"
+                >
+                  Salin Format Booking
+                </button>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Clinic Location & Operating Hours Section -->
+        <div class="bg-[#1E1815] text-ivory rounded-2xl p-5 sm:p-10 border border-gold/30 grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-center reveal-up">
+          <div class="lg:col-span-7 space-y-3">
+            <span class="text-xs uppercase tracking-[0.2em] text-gold-light font-semibold">Lokasi &amp; Jam Operasional Klinik</span>
+            <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-white">{CLINIC_CONFIG.brandName} — Yogyakarta</h2>
+            <p class="text-sm text-ivory/85 leading-relaxed">
+              {CLINIC_CONFIG.address}
+            </p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 text-xs text-ivory/80">
+              <div class="bg-white/5 rounded-2xl p-3.5 border border-white/10">
+                <p class="font-bold text-gold-light">Jam Buka Klinik</p>
+                <p class="mt-1">{CLINIC_CONFIG.operatingHours}</p>
+              </div>
+              <div class="bg-white/5 rounded-2xl p-3.5 border border-white/10">
+                <p class="font-bold text-gold-light">Fasilitas Kenyamanan</p>
+                <p class="mt-1">Parkir Mobil Luas &amp; Ruang Tunggu Privat</p>
+              </div>
+            </div>
+            <div class="pt-3 flex flex-col sm:flex-row flex-wrap gap-2.5 sm:gap-3">
+              <a
+                href={CLINIC_CONFIG.mapsUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="min-h-11 inline-flex items-center justify-center bg-gold hover:bg-gold-dark text-white font-semibold text-xs sm:text-sm px-5 py-3 rounded-full transition text-center"
+              >
+                Buka Petunjuk Arah Google Maps
+              </a>
+              <a
+                href={locationWaUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="min-h-11 inline-flex items-center justify-center bg-white/10 hover:bg-white/20 text-white border border-white/20 font-semibold text-xs sm:text-sm px-5 py-3 rounded-full transition text-center"
+              >
+                Chat Concierge WhatsApp
+              </a>
+            </div>
+          </div>
+
+          <!-- Real Embedded Google Map Card -->
+          <div class="lg:col-span-5">
+            <div class="bg-ivory text-espresso rounded-2xl p-4 sm:p-5 border border-gold/40 space-y-3">
+              <div class="aspect-[4/3] sm:aspect-[16/10] rounded-xl bg-champagne border border-hairline relative overflow-hidden">
+                <iframe
+                  src={CLINIC_CONFIG.mapsEmbedUrl}
+                  title={`Peta Lokasi ${CLINIC_CONFIG.brandName}`}
+                  loading="lazy"
+                  referrerpolicy="no-referrer-when-downgrade"
+                  allowfullscreen
+                  class="w-full h-full border-0"
+                ></iframe>
+              </div>
+              <div class="space-y-1">
+                <p class="font-serif font-bold text-sm sm:text-base text-espresso leading-snug">{CLINIC_CONFIG.shortAddress}</p>
+                <p class="text-xs text-cocoa">5 Menit dari Kampus UGM • Akses Mudah</p>
+              </div>
+              <div class="pt-2 border-t border-hairline flex items-center justify-between gap-2 flex-wrap text-xs text-cocoa">
+                <span>Rating Lokasi: <strong class="text-espresso">{CLINIC_CONFIG.googleRating}★ ({CLINIC_CONFIG.googleReviewCount} Ulasan)</strong></span>
+                <span class="inline-flex items-center gap-1.5 text-emerald-700 font-semibold">
+                  <span class="w-2 h-2 rounded-full bg-emerald-600"></span>
+                  <span>Buka Hari Ini</span>
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Mobile Sticky Bottom WA Bar (tampil saat Pratinjau WhatsApp belum masuk layar) -->
+    <div id="res-mobile-sticky-bar" class="est-mobile-bar fixed bottom-3 inset-x-3 z-30 lg:hidden">
+      <div class="bg-[#1E1815] text-white rounded-2xl p-3 shadow-float border border-gold/40 flex items-center justify-between gap-2.5">
+        <div class="min-w-0">
+          <p id="res-mobile-code" class="text-[10px] font-mono font-bold text-[#DFC9A6] uppercase tracking-wider">{CLINIC_CONFIG.bookingCodePrefix}-739</p>
+          <p id="res-mobile-slot" class="text-xs font-semibold text-white truncate mt-0.5">10:00 WIB • Siap Kirim</p>
+        </div>
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button
+            type="button"
+            onclick="scrollToReservationPreview()"
+            class="min-h-10 bg-white/15 hover:bg-white/25 text-white font-semibold text-xs px-3 py-2 rounded-full transition cursor-pointer"
+          >
+            Pratinjau ↓
+          </button>
+          <button
+            type="button"
+            onclick="sendWhatsAppReservation()"
+            class="min-h-10 bg-[#1F7A4C] hover:bg-[#18623D] text-white font-semibold text-xs px-3.5 py-2 rounded-full transition cursor-pointer"
+          >
+            Kirim WA →
+          </button>
+        </div>
+      </div>
+    </div>
+</BaseLayout>

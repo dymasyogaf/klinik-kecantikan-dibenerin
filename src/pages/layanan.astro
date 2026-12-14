@@ -1,0 +1,165 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+---
+<BaseLayout page="layanan">
+<!-- Sticky Mini-Bar Paket (muncul otomatis saat scroll melewati kontrol atas) -->
+<div id="catalog-sticky-bar" class="catalog-sticky-bar fixed top-[78px] inset-x-0 z-30 px-3 sm:px-6">
+  <div class="max-w-3xl mx-auto bg-ivory/95 backdrop-blur-md border border-hairline shadow-float rounded-2xl p-1.5 flex items-center justify-between gap-2">
+    <div class="relative grid grid-cols-3 flex-1 bg-champagne/80 p-1 rounded-xl">
+      <span id="catalog-sticky-pill" aria-hidden="true" class="absolute inset-y-1 left-1 w-[calc((100%-8px)/3)] rounded-lg bg-[#1E1815] shadow-sm transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"></span>
+      <button type="button" data-catalog-pkg="1" onclick="setCatalogPackageTier(1)" class="catalog-pkg-btn relative z-10 py-1.5 px-1 rounded-lg text-[11px] font-semibold transition-colors cursor-pointer text-center">
+        1x Sesi
+      </button>
+      <button type="button" data-catalog-pkg="3" onclick="setCatalogPackageTier(3)" class="catalog-pkg-btn relative z-10 py-1.5 px-1 rounded-lg text-[11px] font-semibold transition-colors cursor-pointer text-center">
+        3x <span class="pkg-sub text-[10px] font-bold">(-15%)</span>
+      </button>
+      <button type="button" data-catalog-pkg="5" onclick="setCatalogPackageTier(5)" class="catalog-pkg-btn relative z-10 py-1.5 px-1 rounded-lg text-[11px] font-semibold transition-colors cursor-pointer text-center">
+        5x <span class="pkg-sub text-[10px] font-bold">(-22%)</span>
+      </button>
+    </div>
+    <button
+      type="button"
+      onclick="focusCatalogSearch()"
+      aria-label="Cari layanan perawatan"
+      class="w-9 h-9 rounded-xl bg-white border border-hairline hover:border-gold text-espresso flex items-center justify-center shrink-0 cursor-pointer transition"
+    >
+      <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11A6 6 0 115 11a6 6 0 0112 0z" />
+      </svg>
+    </button>
+  </div>
+</div>
+
+<section class="page-view active pb-12 sm:pb-16">
+      <PageHeader
+        eyebrow="Katalog Perawatan Medis & Estetika"
+        titlePrefix="Layanan &"
+        titleHighlight="Paket Hemat"
+        subtitle="Bandingkan harga satuan maupun paket hemat 3x dan 5x sesi secara otomatis pada seluruh perawatan."
+        highlights={['8 Perawatan BPOM', 'Hemat Paket s.d. 22%', 'Dokter Ber-SIP']}
+      />
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 space-y-5 sm:space-y-7">
+
+        <!-- Skema Harga Paket (Sliding-Pill 3-Column Segmented Control) -->
+        <div id="catalog-pkg-sentinel" class="bg-champagne/80 rounded-2xl p-3.5 sm:p-5 border border-hairline flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-3.5 sm:gap-4">
+          <div class="min-w-0">
+            <p class="text-[11px] font-bold uppercase tracking-wider text-gold-dark">Pilih Skema Harga</p>
+            <p id="catalog-pkg-desc" class="text-xs sm:text-sm text-espresso font-medium mt-0.5 leading-snug">
+              Menampilkan Paket 3x Sesi (Hemat 15%) — Ideal untuk hasil progresif &amp; penguncian harga promo.
+            </p>
+          </div>
+          <div class="relative grid grid-cols-3 bg-white p-1 rounded-xl sm:rounded-2xl border border-hairline shrink-0 lg:min-w-[390px]">
+            <span id="catalog-pkg-pill" aria-hidden="true" class="absolute inset-y-1 left-1 w-[calc((100%-8px)/3)] rounded-lg sm:rounded-xl bg-[#1E1815] shadow-sm transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"></span>
+            <button type="button" data-catalog-pkg="1" onclick="setCatalogPackageTier(1)" class="catalog-pkg-btn relative z-10 min-h-11 px-2 sm:px-3 py-2 rounded-lg sm:rounded-xl text-xs font-semibold transition-colors cursor-pointer flex flex-col items-center justify-center leading-tight">
+              <span>1x Sesi</span>
+              <span class="pkg-sub text-[10px] font-normal mt-0.5 opacity-80">Satuan</span>
+            </button>
+            <button type="button" data-catalog-pkg="3" onclick="setCatalogPackageTier(3)" class="catalog-pkg-btn relative z-10 min-h-11 px-2 sm:px-3 py-2 rounded-lg sm:rounded-xl text-xs font-semibold transition-colors cursor-pointer flex flex-col items-center justify-center leading-tight">
+              <span>3x Sesi</span>
+              <span class="pkg-sub text-[10px] font-bold mt-0.5">Hemat 15%</span>
+            </button>
+            <button type="button" data-catalog-pkg="5" onclick="setCatalogPackageTier(5)" class="catalog-pkg-btn relative z-10 min-h-11 px-2 sm:px-3 py-2 rounded-lg sm:rounded-xl text-xs font-semibold transition-colors cursor-pointer flex flex-col items-center justify-center leading-tight">
+              <span>5x Sesi</span>
+              <span class="pkg-sub text-[10px] font-bold mt-0.5">Hemat 22%</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Search + Quick Skin Matcher Trigger -->
+        <div class="space-y-3">
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
+            <div class="relative flex-1">
+              <input
+                type="text"
+                id="catalog-search-input"
+                oninput="handleCatalogSearchInput()"
+                placeholder="Cari treatment (misal: Pico, Salmon, Acne)..."
+                class="w-full min-h-11 bg-white border border-hairline rounded-xl pl-10 pr-9 py-2.5 text-xs sm:text-sm text-espresso placeholder:text-cocoa/60 focus:outline-none focus:border-gold transition"
+              />
+              <svg class="w-4 h-4 text-cocoa absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11A6 6 0 115 11a6 6 0 0112 0z" />
+              </svg>
+              <button
+                type="button"
+                id="catalog-search-clear"
+                onclick="clearCatalogSearch()"
+                aria-label="Hapus pencarian"
+                class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 w-6 h-6 rounded-full bg-champagne text-cocoa hover:text-espresso text-xs items-center justify-center cursor-pointer"
+              >
+                ✕
+              </button>
+            </div>
+
+            <button
+              type="button"
+              id="skin-matcher-toggle-btn"
+              onclick="toggleSkinMatcher()"
+              aria-expanded="false"
+              class="min-h-11 px-4 py-2.5 rounded-xl bg-white hover:bg-champagne/70 border border-gold/55 text-xs sm:text-sm font-semibold text-espresso flex items-center justify-center gap-2 shrink-0 transition cursor-pointer shadow-soft"
+            >
+              <span class="text-gold-dark">✦</span>
+              <span>Bantu Pilih Treatment</span>
+            </button>
+          </div>
+
+          <!-- Interactive 2-Tap Quick Skin Matcher Panel -->
+          <div id="skin-matcher-panel" class="hidden bg-white rounded-2xl p-4 sm:p-5 border border-gold/45 shadow-soft space-y-4">
+            <div class="flex items-start justify-between gap-3">
+              <div>
+                <p class="text-[11px] font-bold uppercase tracking-wider text-gold-dark">Pencari Treatment Cepat</p>
+                <p class="text-xs sm:text-sm text-espresso font-medium mt-0.5">Pilih keluhan &amp; kenyamanan downtime Anda untuk rekomendasi paling sesuai.</p>
+              </div>
+              <button type="button" onclick="resetSkinMatcher()" class="text-xs font-semibold text-cocoa hover:text-espresso underline underline-offset-4 shrink-0 cursor-pointer">
+                Reset
+              </button>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+              <div class="space-y-2">
+                <p class="text-[11px] font-bold text-espresso">1. Fokus Keluhan Utama</p>
+                <div class="flex flex-wrap gap-1.5">
+                  <button type="button" data-match-concern="all" onclick="setSkinMatcherConcern('all')" class="matcher-concern-btn px-3 py-1.5 rounded-full text-xs font-semibold border transition cursor-pointer">Semua</button>
+                  <button type="button" data-match-concern="acne" onclick="setSkinMatcherConcern('acne')" class="matcher-concern-btn px-3 py-1.5 rounded-full text-xs font-semibold border transition cursor-pointer">Jerawat &amp; Bopeng</button>
+                  <button type="button" data-match-concern="brightening" onclick="setSkinMatcherConcern('brightening')" class="matcher-concern-btn px-3 py-1.5 rounded-full text-xs font-semibold border transition cursor-pointer">Flek &amp; Kusam</button>
+                  <button type="button" data-match-concern="antiaging" onclick="setSkinMatcherConcern('antiaging')" class="matcher-concern-btn px-3 py-1.5 rounded-full text-xs font-semibold border transition cursor-pointer">Anti-Aging &amp; Tirus</button>
+                  <button type="button" data-match-concern="contour" onclick="setSkinMatcherConcern('contour')" class="matcher-concern-btn px-3 py-1.5 rounded-full text-xs font-semibold border transition cursor-pointer">Hidrasi &amp; Barrier</button>
+                </div>
+              </div>
+              <div class="space-y-2">
+                <p class="text-[11px] font-bold text-espresso">2. Toleransi Downtime</p>
+                <div class="flex flex-wrap gap-1.5">
+                  <button type="button" data-match-downtime="any" onclick="setSkinMatcherDowntime('any')" class="matcher-downtime-btn px-3 py-1.5 rounded-full text-xs font-semibold border transition cursor-pointer">Bebas</button>
+                  <button type="button" data-match-downtime="zero" onclick="setSkinMatcherDowntime('zero')" class="matcher-downtime-btn px-3 py-1.5 rounded-full text-xs font-semibold border transition cursor-pointer">Harus 0 Hari</button>
+                  <button type="button" data-match-downtime="minimal" onclick="setSkinMatcherDowntime('minimal')" class="matcher-downtime-btn px-3 py-1.5 rounded-full text-xs font-semibold border transition cursor-pointer">Boleh 1–3 Hari</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Category Filter Pills (Clean Wrapped Layout, Zero Horizontal Clipping) -->
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" data-cat="all" onclick="setCatalogCategory('all')" class="catalog-cat-btn min-h-10 px-3.5 py-2 rounded-full text-xs font-semibold border transition cursor-pointer">Semua Layanan</button>
+            <button type="button" data-cat="acne" onclick="setCatalogCategory('acne')" class="catalog-cat-btn min-h-10 px-3.5 py-2 rounded-full text-xs font-semibold border transition cursor-pointer">Acne &amp; Scar</button>
+            <button type="button" data-cat="brightening" onclick="setCatalogCategory('brightening')" class="catalog-cat-btn min-h-10 px-3.5 py-2 rounded-full text-xs font-semibold border transition cursor-pointer">Brightening &amp; Laser</button>
+            <button type="button" data-cat="antiaging" onclick="setCatalogCategory('antiaging')" class="catalog-cat-btn min-h-10 px-3.5 py-2 rounded-full text-xs font-semibold border transition cursor-pointer">Anti-Aging &amp; Injectable</button>
+            <button type="button" data-cat="facial" onclick="setCatalogCategory('facial')" class="catalog-cat-btn min-h-10 px-3.5 py-2 rounded-full text-xs font-semibold border transition cursor-pointer">Facial &amp; Hydration</button>
+          </div>
+
+          <div class="flex items-center justify-between text-xs text-cocoa pt-0.5">
+            <p id="catalog-result-count">Menampilkan 8 dari 8 layanan</p>
+          </div>
+        </div>
+
+        <!-- 8 Treatments Grid -->
+        <div id="catalog-treatments-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
+          <!-- Populated dynamically by JS -->
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- PAGE 3: ESTIMASI BIAYA (#estimasi)                                  -->
+    <!-- =================================================================== -->
+</BaseLayout>

@@ -1,0 +1,41 @@
+---
+import '../styles/global.css';
+import { CLINIC_CONFIG } from '../data/clinicConfig';
+import { treatments } from '../data/treatments';
+import { doctors } from '../data/doctors';
+import { beforeAfterPresets } from '../data/beforeAfterPresets';
+import DemoTopBar from '../components/DemoTopBar.astro';
+import Navbar from '../components/Navbar.astro';
+import FloatingEstimatorBar from '../components/FloatingEstimatorBar.astro';
+import ProcedureModal from '../components/ProcedureModal.astro';
+import Footer from '../components/Footer.astro';
+const { page = 'beranda', title = CLINIC_CONFIG.ogTitle, description = CLINIC_CONFIG.ogDescription } = Astro.props;
+const pageUrl = new URL(Astro.url.pathname, CLINIC_CONFIG.siteUrl).href;
+
+const clinicConfigScript = [
+  'window.CLINIC_CONFIG = ' + JSON.stringify(CLINIC_CONFIG) + ';',
+  'window.CLINIC_TREATMENTS = ' + JSON.stringify(treatments) + ';',
+  'window.CLINIC_DOCTORS = ' + JSON.stringify(doctors.map((d) => d.name)) + ';',
+  'window.CLINIC_BA_PRESETS = ' + JSON.stringify(beforeAfterPresets) + ';'
+].join('\n');
+---
+<!doctype html>
+<html lang="id" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title><meta name="description" content={description} />
+    <meta name="robots" content={CLINIC_CONFIG.isDemoMode ? 'noindex, nofollow' : 'index, follow'} />
+    <link rel="canonical" href={pageUrl} />
+    <meta property="og:site_name" content={CLINIC_CONFIG.brandName} /><meta property="og:type" content="website" />
+    <meta property="og:title" content={title} /><meta property="og:description" content={description} /><meta property="og:url" content={pageUrl} />
+    <meta property="og:image" content={CLINIC_CONFIG.siteUrl + '/og-image.jpg'} /><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" /><link rel="icon" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  </head>
+  <body data-page={page} class="antialiased selection:bg-gold/20 selection:text-espresso flex flex-col min-h-screen">
+    <DemoTopBar /><Navbar /><main class="flex-1"><slot /></main><ProcedureModal /><FloatingEstimatorBar /><Footer />
+    <script is:inline set:html={clinicConfigScript}></script>
+    <script is:inline src="/clinic-app.js"></script>
+  </body>
+</html>

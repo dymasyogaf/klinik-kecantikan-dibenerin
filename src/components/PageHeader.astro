@@ -1,0 +1,34 @@
+---
+interface Props {
+  eyebrow: string;
+  titlePrefix: string;
+  titleHighlight: string;
+  subtitle: string;
+  highlights?: readonly string[];
+}
+
+const { eyebrow, titlePrefix, titleHighlight, subtitle } = Astro.props;
+---
+
+<header class="pt-7 pb-6 sm:pt-12 sm:pb-8">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6">
+    <div class="pb-6 sm:pb-8 border-b border-hairline/90 reveal-up is-visible">
+      <div class="max-w-2xl space-y-3 sm:space-y-4">
+        <div class="inline-flex w-fit max-w-full items-center gap-2 bg-white/80 backdrop-blur-sm border border-gold/35 text-gold-dark px-3 sm:px-3.5 py-1.5 rounded-full text-[10px] sm:text-xs font-bold tracking-[0.1em] sm:tracking-[0.14em] uppercase shadow-soft">
+          <span class="relative flex h-2 w-2 shrink-0" aria-hidden="true">
+            <span class="relative inline-flex rounded-full h-2 w-2 bg-gold-dark"></span>
+          </span>
+          <span class="truncate">{eyebrow}</span>
+        </div>
+
+        <h1 class="font-serif text-[27px] min-[390px]:text-3xl sm:text-5xl font-semibold text-espresso leading-[1.12] tracking-tight text-balance">
+          {titlePrefix} <span class="italic font-medium text-gold-dark">{titleHighlight}</span>
+        </h1>
+
+        <p class="text-xs sm:text-base text-cocoa leading-relaxed max-w-xl">
+          {subtitle}
+        </p>
+      </div>
+    </div>
+  </div>
+</header>

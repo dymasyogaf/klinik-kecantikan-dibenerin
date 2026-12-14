@@ -1,0 +1,193 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import { doctors } from '../data/doctors';
+---
+<BaseLayout page="dokter">
+<section class="page-view active pb-12 sm:pb-16">
+      <PageHeader
+        eyebrow="Kredibilitas Medis & Legalitas"
+        titlePrefix="Tim Dokter &"
+        titleHighlight="Standar Klinis"
+        subtitle="Seluruh tindakan diawasi dokter berizin SIP aktif dengan perangkat FDA-cleared dan protokol sterilitas rumah sakit."
+        highlights={['3 Dokter Ber-SIP Aktif', 'Alat FDA Cleared', 'Single-Use Sterile Kit']}
+      />
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 space-y-12 sm:space-y-16">
+
+        <!-- 3 Aesthetic Doctors Grid (Compact horizontal profile on mobile, editorial 3-col on desktop) -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 sm:gap-6">
+          {doctors.map((doc, idx) => (
+            <article class={`luxury-card reveal-up ${idx === 1 ? 'stagger-1' : idx === 2 ? 'stagger-2' : ''} bg-white rounded-2xl p-4 sm:p-6 border border-hairline flex flex-col justify-between space-y-4 sm:space-y-5`}>
+              <div class="space-y-3 sm:space-y-4">
+                <div class="flex lg:block items-start gap-3.5">
+                  <div class="w-24 h-28 sm:w-28 sm:h-32 lg:w-full lg:h-auto lg:aspect-[4/3] rounded-xl lg:rounded-2xl overflow-hidden bg-champagne shrink-0">
+                    <img loading="lazy" decoding="async" data-fallback="/image-fallback.svg"
+                      src={doc.image}
+                      alt={doc.name}
+                      class="card-img w-full h-full object-cover object-top"
+                    />
+                  </div>
+                  <div class="min-w-0 flex-1 lg:mt-4">
+                    <span class="inline-block bg-gold-soft text-gold-dark text-[10.5px] sm:text-[11px] font-bold px-2.5 py-0.5 sm:py-1 rounded-full">{doc.roleBadge}</span>
+                    <h2 class="font-serif text-lg sm:text-xl font-bold text-espresso mt-1.5 sm:mt-2 leading-snug">{doc.name}</h2>
+                    <p class="text-[11px] sm:text-xs font-mono text-cocoa bg-ivory px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-lg inline-block border border-hairline mt-1">
+                      SIP: {doc.sip}
+                    </p>
+                  </div>
+                </div>
+                <p class="text-xs sm:text-sm text-cocoa leading-relaxed">
+                  {doc.bio}
+                </p>
+              </div>
+
+              <div class="space-y-3 pt-3.5 border-t border-hairline">
+                <div class="text-xs flex items-center justify-between gap-2 flex-wrap">
+                  <span class="font-bold text-espresso">Praktik:</span>
+                  <span class="text-cocoa font-medium">{doc.schedule}</span>
+                </div>
+                <button
+                  type="button"
+                  onclick={`bookWithDoctor('${doc.name}')`}
+                  class="btn-luxury w-full min-h-11 bg-[#1E1815] hover:bg-gold-dark text-white text-xs sm:text-sm font-semibold py-3 rounded-full transition cursor-pointer"
+                >
+                  Booking dengan Dokter Ini →
+                </button>
+              </div>
+            </article>
+          ))}
+        </div>
+
+        <!-- Teknologi & Standar Keamanan Medis -->
+        <div class="bg-champagne/80 rounded-2xl p-5 sm:p-10 border border-hairline space-y-5 sm:space-y-6 reveal-up">
+          <div class="max-w-xl">
+            <span class="text-xs font-bold uppercase tracking-[0.2em] text-gold-dark">Perangkat &amp; Protokol</span>
+            <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-espresso mt-1">Teknologi &amp; Standar Keamanan Medis</h2>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5">
+            <div class="bg-white rounded-2xl p-5 border border-hairline space-y-2">
+              <span class="font-serif text-xl font-bold text-gold-dark block">01</span>
+              <h3 class="font-serif font-bold text-lg text-espresso">PicoSecond Laser FDA Cleared</h3>
+              <p class="text-xs sm:text-sm text-cocoa leading-relaxed">
+                Energi pulsa ultra-pendek yang memecah pigmen flek dan bekas jerawat tanpa merusak jaringan kulit sehat di sekitarnya.
+              </p>
+            </div>
+            <div class="bg-white rounded-2xl p-5 border border-hairline space-y-2">
+              <span class="font-serif text-xl font-bold text-gold-dark block">02</span>
+              <h3 class="font-serif font-bold text-lg text-espresso">3D Medical Skin Analyzer</h3>
+              <p class="text-xs sm:text-sm text-cocoa leading-relaxed">
+                Pemindaian multi-spektrum untuk memetakan tingkat hidrasi, sebum, pori, dan pigmen lapisan dermis sebelum tindakan.
+              </p>
+            </div>
+            <div class="bg-white rounded-2xl p-5 border border-hairline space-y-2">
+              <span class="font-serif text-xl font-bold text-gold-dark block">03</span>
+              <h3 class="font-serif font-bold text-lg text-espresso">Sterilisasi &amp; Single-Use Kit</h3>
+              <p class="text-xs sm:text-sm text-cocoa leading-relaxed">
+                Setiap jarum, tip microneedling, dan ampul dibuka langsung di hadapan pasien dengan segel BPOM asli.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Clinical Session Milestones + Smooth FAQ Accordion -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-start">
+
+          <!-- Milestones Timeline (5 Cols) -->
+          <div class="lg:col-span-5 bg-white rounded-2xl p-5 sm:p-7 border border-hairline space-y-5 reveal-up">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-[0.2em] text-gold-dark">Edukasi Progres Klinis</span>
+              <h3 class="font-serif text-2xl font-bold text-espresso mt-1">Tahapan Hasil Paket Sesi</h3>
+            </div>
+            <div class="relative pl-6 space-y-4 before:content-[''] before:absolute before:left-[11px] before:top-3 before:bottom-3 before:w-[2px] before:bg-gold/30">
+              <div class="relative p-4 rounded-2xl bg-ivory border border-hairline">
+                <span class="absolute -left-[25px] top-4 w-6 h-6 rounded-full bg-white border-2 border-gold-dark text-[11px] font-bold text-espresso flex items-center justify-center">1</span>
+                <span class="text-xs font-bold text-gold-dark">Sesi 1 — Kalibrasi &amp; Pembersihan</span>
+                <p class="text-xs sm:text-sm text-cocoa mt-1">Analisa 3D kulit, meredakan inflamasi permukaan, dan mengangkat sel kulit mati kusam.</p>
+              </div>
+              <div class="relative p-4 rounded-2xl bg-ivory border border-hairline">
+                <span class="absolute -left-[25px] top-4 w-6 h-6 rounded-full bg-white border-2 border-gold-dark text-[11px] font-bold text-espresso flex items-center justify-center">3</span>
+                <span class="text-xs font-bold text-gold-dark">Sesi 3 — Perbaikan Tekstur &amp; Pigmen</span>
+                <p class="text-xs sm:text-sm text-cocoa mt-1">Flek dan bekas jerawat mulai memudar signifikan, pori tampak lebih halus, skin barrier stabil.</p>
+              </div>
+              <div class="relative p-4 rounded-2xl bg-gold-soft border border-gold/40">
+                <span class="absolute -left-[25px] top-4 w-6 h-6 rounded-full bg-[#1E1815] border-2 border-gold text-[11px] font-bold text-white flex items-center justify-center">5</span>
+                <span class="text-xs font-bold text-gold-dark">Sesi 5 — Regenerasi Kolagen Optimal</span>
+                <p class="text-xs sm:text-sm text-espresso mt-1">Elastisitas kulit meningkat menyeluruh dengan hasil cerah merata dan tahan jangka panjang.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Smooth FAQ Accordion (7 Cols) -->
+          <div class="lg:col-span-7 space-y-4 reveal-up stagger-1">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-[0.2em] text-gold-dark">Pertanyaan Umum Pasien</span>
+              <h3 class="font-serif text-2xl font-bold text-espresso mt-1">Informasi Sebelum Kunjungan</h3>
+            </div>
+
+            <div class="space-y-3" id="faq-accordion">
+              <div class="faq-item is-open bg-white rounded-2xl border border-gold/45 overflow-hidden transition-colors">
+                <button type="button" onclick="toggleFaq(0)" aria-expanded="true" class="w-full min-h-12 px-5 py-4 text-left flex items-center justify-between gap-4 font-semibold text-sm text-espresso cursor-pointer">
+                  <span>Apakah semua treatment memiliki downtime (kemerahan)?</span>
+                  <span class="faq-plus w-7 h-7 rounded-full bg-champagne text-gold-dark font-bold text-base flex items-center justify-center shrink-0">+</span>
+                </button>
+                <div class="faq-content">
+                  <div class="faq-content-inner">
+                    <div class="px-5 pb-4 text-xs sm:text-sm text-cocoa leading-relaxed border-t border-hairline pt-3">
+                      Tidak semua. Perawatan seperti OxyGeneo Glow Facial, Pico Laser Toning, dan Botanical Barrier Infusion memiliki zero downtime sehingga Anda bisa langsung beraktivitas atau memakai makeup keesokan harinya. Untuk Microneedling RF, kemerahan ringan umumnya mereda dalam 24–48 jam.
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="faq-item bg-white rounded-2xl border border-hairline overflow-hidden transition-colors">
+                <button type="button" onclick="toggleFaq(1)" aria-expanded="false" class="w-full min-h-12 px-5 py-4 text-left flex items-center justify-between gap-4 font-semibold text-sm text-espresso cursor-pointer">
+                  <span>Apakah wajib langsung membeli krim atau paket perawatan?</span>
+                  <span class="faq-plus w-7 h-7 rounded-full bg-champagne text-gold-dark font-bold text-base flex items-center justify-center shrink-0">+</span>
+                </button>
+                <div class="faq-content">
+                  <div class="faq-content-inner">
+                    <div class="px-5 pb-4 text-xs sm:text-sm text-cocoa leading-relaxed border-t border-hairline pt-3">
+                      Sama sekali tidak wajib. Anda bebas memilih perawatan satuan 1x sesi maupun mengambil paket 3x/5x sesi jika ingin harga lebih hemat. Dokter hanya merekomendasikan skincare pendamping bila benar-benar diperlukan.
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="faq-item bg-white rounded-2xl border border-hairline overflow-hidden transition-colors">
+                <button type="button" onclick="toggleFaq(2)" aria-expanded="false" class="w-full min-h-12 px-5 py-4 text-left flex items-center justify-between gap-4 font-semibold text-sm text-espresso cursor-pointer">
+                  <span>Berapa lama masa berlaku Paket 3x dan 5x Sesi?</span>
+                  <span class="faq-plus w-7 h-7 rounded-full bg-champagne text-gold-dark font-bold text-base flex items-center justify-center shrink-0">+</span>
+                </button>
+                <div class="faq-content">
+                  <div class="faq-content-inner">
+                    <div class="px-5 pb-4 text-xs sm:text-sm text-cocoa leading-relaxed border-t border-hairline pt-3">
+                      Paket 3x Sesi berlaku hingga 6 bulan sejak tanggal pembelian, sedangkan Paket 5x Sesi berlaku hingga 12 bulan penuh sehingga Anda bisa mengatur jadwal kunjungan dengan leluasa.
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="faq-item bg-white rounded-2xl border border-hairline overflow-hidden transition-colors">
+                <button type="button" onclick="toggleFaq(3)" aria-expanded="false" class="w-full min-h-12 px-5 py-4 text-left flex items-center justify-between gap-4 font-semibold text-sm text-espresso cursor-pointer">
+                  <span>Metode pembayaran apa saja yang diterima di klinik?</span>
+                  <span class="faq-plus w-7 h-7 rounded-full bg-champagne text-gold-dark font-bold text-base flex items-center justify-center shrink-0">+</span>
+                </button>
+                <div class="faq-content">
+                  <div class="faq-content-inner">
+                    <div class="px-5 pb-4 text-xs sm:text-sm text-cocoa leading-relaxed border-t border-hairline pt-3">
+                      Pembayaran dilakukan langsung di klinik setelah tindakan selesai menggunakan QRIS, Transfer Virtual Account, Debit, maupun Kartu Kredit (tersedia cicilan 0% untuk paket 5x sesi).
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- PAGE 5: RESERVASI & LOKASI (#reservasi)                             -->
+    <!-- =================================================================== -->
+</BaseLayout>

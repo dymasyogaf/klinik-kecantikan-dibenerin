@@ -1,0 +1,135 @@
+---
+import { CLINIC_CONFIG } from '../data/clinicConfig';
+---
+  <!-- SHARED EDITORIAL FOOTER -->
+  <footer class="bg-[#1E1815] text-[#FAF7F2] border-t border-[#C9A46A]/20">
+    <!-- Top 4-Column Editorial Grid -->
+    <div class="max-w-7xl mx-auto px-6 py-14">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10">
+
+        <!-- 1. Brand Column (4 Cols) -->
+        <div class="lg:col-span-4 space-y-5">
+          <a href="/" onclick="navigateTo('beranda')" class="inline-flex items-center gap-3 group">
+            <div class="w-10 h-10 rounded-full bg-[#FAF7F2] text-[#1E1815] flex items-center justify-center font-serif font-bold text-lg border-2 border-[#C9A46A] group-hover:bg-[#C9A46A] group-hover:text-white transition-colors shrink-0">
+              {CLINIC_CONFIG.brandShort.charAt(0)}
+            </div>
+            <div class="leading-none">
+              <span class="font-serif font-bold text-xl tracking-wider text-[#FAF7F2] block whitespace-nowrap">{CLINIC_CONFIG.brandShort}</span>
+              <span class="text-[10px] uppercase tracking-[0.22em] text-[#C9A46A] font-semibold block mt-1 whitespace-nowrap">{CLINIC_CONFIG.brandSub} CLINIC</span>
+            </div>
+          </a>
+
+          <p class="text-sm text-[#C4B8AC] leading-relaxed max-w-sm">
+            Klinik estetika medis berizin dokter spesialis, protokol steril, dan rangkaian perawatan terukur dengan produk terdaftar BPOM.
+          </p>
+
+          <!-- 3 Inline Trust Pills -->
+          <div class="flex flex-wrap items-center gap-2 pt-1">
+            <span class="inline-flex items-center gap-1.5 text-[11px] font-medium text-[#FAF7F2]/90 bg-white/5 border border-white/10 px-3 py-1 rounded-full whitespace-nowrap">
+              <span class="w-1.5 h-1.5 rounded-full bg-[#C9A46A]"></span>
+              Dokter Ber-SIP
+            </span>
+            <span class="inline-flex items-center gap-1.5 text-[11px] font-medium text-[#FAF7F2]/90 bg-white/5 border border-white/10 px-3 py-1 rounded-full whitespace-nowrap">
+              <span class="w-1.5 h-1.5 rounded-full bg-[#C9A46A]"></span>
+              Produk BPOM
+            </span>
+            <span class="inline-flex items-center gap-1.5 text-[11px] font-medium text-[#FAF7F2]/90 bg-white/5 border border-white/10 px-3 py-1 rounded-full whitespace-nowrap">
+              <span class="text-[#C9A46A]">★</span>
+              {CLINIC_CONFIG.googleRating}★ Google Maps
+            </span>
+          </div>
+        </div>
+
+        <!-- 2. Navigasi Column (2 Cols) -->
+        <div class="lg:col-span-2 space-y-4">
+          <h3 class="text-xs font-bold uppercase tracking-[0.2em] text-[#C9A46A]">NAVIGASI</h3>
+          <nav aria-label="Navigasi Footer" class="flex flex-col gap-3">
+            <a href="/" onclick="navigateTo('beranda')" class="text-sm text-[#C4B8AC] hover:text-[#FAF7F2] transition-colors whitespace-nowrap">Beranda</a>
+            <a href="/layanan" onclick="navigateTo('layanan')" class="text-sm text-[#C4B8AC] hover:text-[#FAF7F2] transition-colors whitespace-nowrap">Layanan &amp; Paket</a>
+            <a href="/estimasi" onclick="navigateTo('estimasi')" class="text-sm text-[#C4B8AC] hover:text-[#FAF7F2] transition-colors whitespace-nowrap">Estimasi Biaya</a>
+            <a href="/dokter" onclick="navigateTo('dokter')" class="text-sm text-[#C4B8AC] hover:text-[#FAF7F2] transition-colors whitespace-nowrap">Tim Dokter</a>
+            <a href="/reservasi" onclick="navigateTo('reservasi')" class="text-sm text-[#C4B8AC] hover:text-[#FAF7F2] transition-colors whitespace-nowrap">Lokasi &amp; Reservasi</a>
+          </nav>
+        </div>
+
+        <!-- 3. Perawatan Populer Column (3 Cols) -->
+        <div class="lg:col-span-3 space-y-4">
+          <h3 class="text-xs font-bold uppercase tracking-[0.2em] text-[#C9A46A]">PERAWATAN POPULER</h3>
+          <ul class="flex flex-col gap-3">
+            <li>
+              <button type="button" onclick="navigateToCatalogWithFilter('acne', 3)" class="text-sm text-[#C4B8AC] hover:text-[#FAF7F2] transition-colors text-left">
+                Acne &amp; Post-Acne Care
+              </button>
+            </li>
+            <li>
+              <button type="button" onclick="navigateToCatalogWithFilter('brightening', 3)" class="text-sm text-[#C4B8AC] hover:text-[#FAF7F2] transition-colors text-left">
+                Flek &amp; Brightening Laser
+              </button>
+            </li>
+            <li>
+              <button type="button" onclick="navigateToCatalogWithFilter('antiaging', 3)" class="text-sm text-[#C4B8AC] hover:text-[#FAF7F2] transition-colors text-left">
+                Anti-Aging &amp; Skin Booster
+              </button>
+            </li>
+            <li>
+              <button type="button" onclick="navigateToCatalogWithFilter('all', 5)" class="text-sm text-[#C4B8AC] hover:text-[#FAF7F2] transition-colors text-left inline-flex items-center gap-1.5">
+                <span>Paket Hemat 3x &amp; 5x Sesi</span>
+                <span class="text-[10px] font-bold text-[#1E1815] bg-[#C9A46A] px-2 py-0.5 rounded-full">Hemat 22%</span>
+              </button>
+            </li>
+          </ul>
+        </div>
+
+        <!-- 4. Klinik & Jam Praktik Column (3 Cols) -->
+        <div class="lg:col-span-3 space-y-4">
+          <h3 class="text-xs font-bold uppercase tracking-[0.2em] text-[#C9A46A]">KUNJUNGI KLINIK</h3>
+          <div class="space-y-3.5 text-sm text-[#C4B8AC]">
+            <div class="flex items-start gap-3">
+              <svg class="w-4 h-4 text-[#C9A46A] mt-0.5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+              </svg>
+              <span class="leading-relaxed">{CLINIC_CONFIG.shortAddress}</span>
+            </div>
+
+            <div class="flex items-start gap-3">
+              <svg class="w-4 h-4 text-[#C9A46A] mt-0.5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+              <span>{CLINIC_CONFIG.operatingHours}</span>
+            </div>
+
+            <div class="flex items-start gap-3">
+              <svg class="w-4 h-4 text-[#C9A46A] mt-0.5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+              </svg>
+              <span class="font-medium text-[#FAF7F2]">{CLINIC_CONFIG.clinicPhoneDisplay}</span>
+            </div>
+          </div>
+
+          <div class="pt-2">
+            <button
+              type="button"
+              onclick="navigateTo('reservasi')"
+              class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full border border-[#C9A46A]/60 text-[#C9A46A] hover:bg-[#C9A46A] hover:text-[#1E1815] text-xs font-semibold transition-colors whitespace-nowrap"
+            >
+              <span>Chat Admin via WhatsApp</span>
+              <span>→</span>
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Bottom Copyright Bar -->
+    <div class="border-t border-white/10">
+      <div class="max-w-7xl mx-auto px-6 py-5 pb-24 sm:pb-20 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[#C4B8AC]">
+        <p class="text-center sm:text-left">© {new Date().getFullYear()} {CLINIC_CONFIG.brandName}. Seluruh hak cipta dilindungi.</p>
+        <p class="text-center sm:text-right whitespace-nowrap">
+          Demo Sistem Web Klinik oleh <a href={CLINIC_CONFIG.agencyUrl} target="_blank" rel="noopener noreferrer" class="font-bold text-[#C9A46A] hover:text-[#FAF7F2] transition-colors whitespace-nowrap">{CLINIC_CONFIG.agencyName}</a>
+        </p>
+      </div>
+    </div>
+  </footer>
+

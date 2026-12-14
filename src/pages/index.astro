@@ -1,0 +1,418 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { CLINIC_CONFIG } from '../data/clinicConfig';
+import { doctors } from '../data/doctors';
+import BeforeAfterSlider from '../components/BeforeAfterSlider.astro';
+import LuxuryMarquee from '../components/LuxuryMarquee.astro';
+const leadDoctor = doctors[0];
+---
+<BaseLayout page="beranda">
+<section class="page-view active">
+
+      <!-- Editorial Split-Screen Luxury Hero -->
+      <div class="relative pt-10 pb-16 sm:pt-16 sm:pb-24 overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 relative z-10">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+
+            <!-- Left Hero Copy -->
+            <div class="lg:col-span-7 min-w-0 max-w-full space-y-6 reveal-up is-visible">
+              <div class="inline-flex w-full sm:w-fit max-w-full flex-wrap items-center justify-center gap-2 bg-white/80 backdrop-blur-sm border border-gold/35 text-gold-dark px-2.5 sm:px-4 py-1.5 rounded-full text-[10px] sm:text-xs font-bold tracking-[0.05em] sm:tracking-[0.14em] uppercase shadow-soft">
+                <span class="relative flex h-2 w-2">
+                  <span class="relative inline-flex rounded-full h-2 w-2 bg-gold-dark"></span>
+                </span>
+                <span class="min-w-0 whitespace-normal break-words text-center">KLINIK ESTETIKA MEDIS • DOKTER SPESIALIS BER-SIP</span>
+              </div>
+
+              <h1 class="w-full min-w-0 font-serif text-3xl min-[380px]:text-4xl sm:text-5xl lg:text-[58px] font-semibold text-espresso leading-[1.09] tracking-tight">
+                Kilau Kulit Sehat dengan <span class="italic font-medium text-gold-dark">Sentuhan Medis Presisi</span>
+              </h1>
+
+              <p class="text-cocoa text-base sm:text-lg leading-relaxed max-w-xl">
+                Dirancang seperti klinik butik privat di bawah pengawasan dokter spesialis dermatologi. Cek transparansi paket hemat sebelum berkunjung dan amankan slot antrean otomatis ke WhatsApp.
+              </p>
+
+              <!-- Dual Luxury CTAs -->
+              <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 pt-2">
+                <button
+                  type="button"
+                  onclick="navigateTo('estimasi')"
+                  class="btn-luxury inline-flex items-center justify-center gap-2.5 bg-[#1E1815] hover:bg-gold-dark text-white font-semibold text-sm sm:text-base px-8 py-4 rounded-full shadow-boutique"
+                >
+                  <span>Hitung Estimasi &amp; Paket</span>
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                  </svg>
+                </button>
+                <button
+                  type="button"
+                  onclick="navigateTo('reservasi')"
+                  class="btn-luxury inline-flex items-center justify-center gap-2 bg-white/90 hover:bg-champagne text-espresso border border-gold/40 font-semibold text-sm sm:text-base px-7 py-4 rounded-full shadow-soft"
+                >
+                  <span>Amankan Jadwal Dokter</span>
+                </button>
+              </div>
+
+              <!-- 3 Editorial Trust Metrics -->
+              <div class="pt-7 border-t border-hairline/90 grid grid-cols-3 gap-2 sm:gap-6 max-w-xl">
+                <div>
+                  <p class="font-serif text-2xl sm:text-3xl font-bold text-espresso leading-none">4.9<span class="text-gold text-xl">★</span></p>
+                  <p class="text-[10px] sm:text-xs leading-tight text-cocoa mt-1.5">{CLINIC_CONFIG.googleReviewCount} Ulasan Google Maps</p>
+                </div>
+                <div class="min-w-0 border-l border-hairline pl-2 sm:pl-6">
+                  <p class="font-serif text-2xl sm:text-3xl font-bold text-espresso leading-none">100<span class="text-gold text-xl">%</span></p>
+                  <p class="text-[10px] sm:text-xs leading-tight text-cocoa mt-1.5">Produk BPOM &amp; Alat FDA</p>
+                </div>
+                <div class="min-w-0 border-l border-hairline pl-2 sm:pl-6">
+                  <p class="font-serif text-2xl sm:text-3xl font-bold text-espresso leading-none">22<span class="text-gold text-xl">%</span></p>
+                  <p class="text-[10px] sm:text-xs leading-tight text-cocoa mt-1.5">Hemat Paket Sesi Web</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right Arch-Framed Editorial Portrait Composition -->
+            <div class="lg:col-span-5 flex justify-center reveal-up stagger-1 is-visible">
+              <div class="w-full max-w-[420px]">
+                <!-- Main Portrait Arch -->
+                <div class="relative arch-frame overflow-hidden bg-champagne aspect-[4/5] border border-white/80">
+                  <img loading="eager" fetchpriority="high" decoding="async" data-fallback="/image-fallback.svg"
+                    src="https://images.unsplash.com/photo-1616394584738-fc6e612e71b9?auto=format&fit=crop&w=950&q=85"
+                    alt={`Perawatan wajah estetika medis ${CLINIC_CONFIG.brandName}`}
+                    class="w-full h-full object-cover object-center transition duration-700 hover:scale-105"
+                  />
+                  <div class="absolute inset-0 bg-gradient-to-t from-[#1E1815]/55 via-transparent to-transparent"></div>
+                  <div class="absolute bottom-5 left-5 right-5 flex items-center justify-between text-white">
+                    <div>
+                      <p class="text-[10px] uppercase tracking-[0.2em] text-gold-light font-semibold">Signature Treatment</p>
+                      <p class="font-serif text-base font-semibold">Pico Laser &amp; Salmon DNA</p>
+                    </div>
+                    <button type="button" onclick="navigateTo('layanan')" class="w-11 h-11 rounded-full bg-white/20 border border-white/30 flex items-center justify-center hover:bg-gold transition" aria-label="Lihat Layanan">
+                      →
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Compact editorial details below the portrait -->
+                <div class="mt-3 grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-3">
+                <div class="glass-card rounded-xl p-3">
+                  <div class="flex items-start gap-2.5">
+                    <span class="w-2.5 h-2.5 rounded-full bg-emerald-600 mt-1 shrink-0 ring-4 ring-emerald-600/15"></span>
+                    <div>
+                      <p class="text-xs font-bold text-espresso leading-snug">Gratis 3D Skin Analyzer</p>
+                      <p class="text-[11px] text-cocoa mt-0.5">Senilai Rp 200rb khusus booking web</p>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="bg-white rounded-xl p-3 border border-hairline">
+                  <p class="text-[10px] uppercase tracking-wider font-bold text-gold-dark">Direktur Medis Klinik</p>
+                  <p class="text-xs sm:text-sm font-serif font-bold text-espresso mt-0.5">{leadDoctor.name}</p>
+                  <p class="text-[10.5px] text-cocoa font-mono mt-0.5">SIP: {leadDoctor.sip}</p>
+                </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+      <LuxuryMarquee />
+
+      <BeforeAfterSlider />
+
+      <!-- Interactive Skin Concern Switcher (With Visual Cards) -->
+      <div class="py-16 sm:py-24 bg-champagne/70 border-y border-hairline">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6">
+          <div class="max-w-2xl mx-auto text-center space-y-2.5 reveal-up">
+            <span class="text-xs font-bold uppercase tracking-[0.22em] text-gold-dark">Solusi Berbasis Kondisi Kulit</span>
+            <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-espresso">Pilih Keluhan Kulit Anda</h2>
+            <p class="text-sm sm:text-base text-cocoa">
+              Tidak perlu hafal istilah medis. Pilih fokus perawatan Anda untuk melihat rekomendasi dokter beserta perbandingan tarif satuan &amp; paket hemat.
+            </p>
+          </div>
+
+          <!-- 4 Concern Tabs -->
+          <div class="mt-8 flex flex-wrap items-center justify-center gap-2 sm:gap-2.5 reveal-up stagger-1">
+            <button type="button" data-home-tab="acne" onclick="setHomeConcernTab('acne')" class="home-concern-btn shrink-0 px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold border transition">
+              Jerawat &amp; Bekas
+            </button>
+            <button type="button" data-home-tab="brightening" onclick="setHomeConcernTab('brightening')" class="home-concern-btn shrink-0 px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold border transition">
+              Flek &amp; Kulit Kusam
+            </button>
+            <button type="button" data-home-tab="antiaging" onclick="setHomeConcernTab('antiaging')" class="home-concern-btn shrink-0 px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold border transition">
+              Anti-Aging &amp; Skin Barrier
+            </button>
+            <button type="button" data-home-tab="contour" onclick="setHomeConcernTab('contour')" class="home-concern-btn shrink-0 px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold border transition">
+              Kontur &amp; Hidrasi
+            </button>
+          </div>
+
+          <!-- Filtered Visual Recommendation Cards -->
+          <div id="home-concern-grid" class="mt-9 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+            <!-- Populated by JS -->
+          </div>
+
+          <div class="mt-10 flex justify-center reveal-up">
+            <button
+              type="button"
+              onclick="navigateTo('layanan')"
+              class="group btn-luxury inline-flex items-center justify-center max-w-full bg-white hover:bg-[#1E1815] hover:text-white text-espresso border border-gold/50 hover:border-[#1E1815] text-xs sm:text-sm font-semibold px-5 sm:px-7 py-3.5 rounded-full shadow-soft text-center cursor-pointer"
+            >
+              <span class="leading-snug">
+                Cek 8 Katalog Treatment &amp; Paket Hemat
+                <span aria-hidden="true" class="inline-block ml-1 transition-transform duration-200 group-hover:translate-x-1">→</span>
+              </span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- DARK ESPRESSO LUXURY BAND: STANDAR KLINIK BUTIK -->
+      <div class="py-16 sm:py-24 bg-[#1E1815] text-[#FAF7F2] relative overflow-hidden">
+        <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[620px] h-[280px] bg-gold/10 blur-[110px] pointer-events-none"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 relative z-10">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 reveal-up">
+            <div class="max-w-xl space-y-2">
+              <span class="text-xs font-bold uppercase tracking-[0.22em] text-[#C9A46A]">The {CLINIC_CONFIG.brandShort} Standard</span>
+              <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-white">Mengapa Pasien Memilih {CLINIC_CONFIG.brandShort}</h2>
+            </div>
+            <p class="text-sm text-[#C4B8AC] max-w-md leading-relaxed">
+              Setiap kunjungan dirancang dengan privasi tinggi, transparansi biaya sejak awal, dan pengawasan klinis penuh oleh dokter berizin.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="luxury-card reveal-up bg-white/[0.04] hover:bg-white/[0.07] rounded-3xl p-7 border border-white/10 hover:border-[#C9A46A]/50 space-y-4">
+              <div class="flex items-center justify-between">
+                <span class="font-serif text-3xl font-semibold text-[#C9A46A]">01</span>
+                <span class="text-[10px] uppercase tracking-widest text-[#C4B8AC] border border-white/10 px-2.5 py-1 rounded-full">Dokter Ber-SIP</span>
+              </div>
+              <h3 class="font-serif text-xl font-semibold text-white">Pengawasan Medis Langsung</h3>
+              <p class="text-sm text-[#C4B8AC] leading-relaxed">
+                Seluruh tindakan dilakukan langsung oleh dokter spesialis dermatologi dan estetika tersertifikasi sesuai analisa skin barrier Anda.
+              </p>
+            </div>
+            <div class="luxury-card reveal-up stagger-1 bg-white/[0.04] hover:bg-white/[0.07] rounded-3xl p-7 border border-white/10 hover:border-[#C9A46A]/50 space-y-4">
+              <div class="flex items-center justify-between">
+                <span class="font-serif text-3xl font-semibold text-[#C9A46A]">02</span>
+                <span class="text-[10px] uppercase tracking-widest text-[#C4B8AC] border border-white/10 px-2.5 py-1 rounded-full">Transparan</span>
+              </div>
+              <h3 class="font-serif text-xl font-semibold text-white">Bebas Hard-Selling di Klinik</h3>
+              <p class="text-sm text-[#C4B8AC] leading-relaxed">
+                Hitung sendiri simulasi harga satuan maupun paket 3x/5x sesi langsung di website sebelum datang—tanpa biaya tersembunyi di kasir.
+              </p>
+            </div>
+            <div class="luxury-card reveal-up stagger-2 bg-white/[0.04] hover:bg-white/[0.07] rounded-3xl p-7 border border-white/10 hover:border-[#C9A46A]/50 space-y-4">
+              <div class="flex items-center justify-between">
+                <span class="font-serif text-3xl font-semibold text-[#C9A46A]">03</span>
+                <span class="text-[10px] uppercase tracking-widest text-[#C4B8AC] border border-white/10 px-2.5 py-1 rounded-full">Steril BPOM</span>
+              </div>
+              <h3 class="font-serif text-xl font-semibold text-white">Alat FDA &amp; Ampul Bersegel</h3>
+              <p class="text-sm text-[#C4B8AC] leading-relaxed">
+                Menggunakan perangkat Pico Laser berizin Kemenkes RI, serum injeksi BPOM yang dibuka di depan pasien, dan tip steril sekali pakai.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Google Maps Patient Testimonials + Editorial Bottom CTA -->
+      <div class="py-16 sm:py-24 bg-ivory">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 space-y-16">
+          <div>
+            <div class="text-center max-w-xl mx-auto space-y-2 mb-10 reveal-up">
+              <span class="text-xs font-bold uppercase tracking-[0.22em] text-gold-dark">Testimoni Google Maps (4.9★)</span>
+              <h2 class="font-serif text-[26px] min-[390px]:text-3xl sm:text-4xl font-semibold text-espresso">Pengalaman Pasien Kami</h2>
+            </div>
+
+            <div id="review-viewport" class="overflow-hidden touch-pan-y reveal-up">
+              <div id="review-track" class="flex items-stretch transition-transform duration-500 will-change-transform" style="transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);">
+
+                <div class="review-slide w-full md:w-1/2 lg:w-1/3 shrink-0 px-1 md:px-3">
+                  <article class="luxury-card h-full bg-white rounded-2xl p-6 sm:p-7 border border-hairline flex flex-col justify-between">
+                    <div>
+                      <div class="flex items-center justify-between mb-4">
+                        <span class="text-gold text-sm tracking-widest">★★★★★</span>
+                        <span class="text-[11px] font-medium text-cocoa bg-ivory px-2.5 py-0.5 rounded-full border border-hairline">Google Review</span>
+                      </div>
+                      <p class="text-sm text-espresso/90 leading-relaxed">
+                        "Dari awal buka webnya sudah kelihatan rincian harga Pico Laser dan paket 3x sesinya, jadi pas datang tenang banget. dr. Nadya juga sangat detail jelasin penyebab melasma."
+                      </p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-hairline flex items-center gap-3">
+                      <div class="w-10 h-10 rounded-full bg-gold-soft text-gold-dark font-serif font-bold text-sm flex items-center justify-center border border-gold/25 shrink-0">AK</div>
+                      <div>
+                        <p class="text-xs font-bold text-espresso">Anindita Kusuma</p>
+                        <p class="text-[11px] text-cocoa">Paket 3x Pico Laser Toning</p>
+                      </div>
+                    </div>
+                  </article>
+                </div>
+
+                <div class="review-slide w-full md:w-1/2 lg:w-1/3 shrink-0 px-1 md:px-3">
+                  <article class="luxury-card h-full bg-white rounded-2xl p-6 sm:p-7 border border-hairline flex flex-col justify-between">
+                    <div>
+                      <div class="flex items-center justify-between mb-4">
+                        <span class="text-gold text-sm tracking-widest">★★★★★</span>
+                        <span class="text-[11px] font-medium text-cocoa bg-ivory px-2.5 py-0.5 rounded-full border border-hairline">Google Review</span>
+                      </div>
+                      <p class="text-sm text-espresso/90 leading-relaxed">
+                        "Booking jadwal lewat website langsung dapet kode antrean di WA, nggak perlu nunggu lama di ruang tunggu. Jerawat meradang jauh kalem setelah 2x Medical Acne Peeling."
+                      </p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-hairline flex items-center gap-3">
+                      <div class="w-10 h-10 rounded-full bg-gold-soft text-gold-dark font-serif font-bold text-sm flex items-center justify-center border border-gold/25 shrink-0">MP</div>
+                      <div>
+                        <p class="text-xs font-bold text-espresso">Maharani Putri</p>
+                        <p class="text-[11px] text-cocoa">Medical Acne Peeling</p>
+                      </div>
+                    </div>
+                  </article>
+                </div>
+
+                <div class="review-slide w-full md:w-1/2 lg:w-1/3 shrink-0 px-1 md:px-3">
+                  <article class="luxury-card h-full bg-white rounded-2xl p-6 sm:p-7 border border-hairline flex flex-col justify-between">
+                    <div>
+                      <div class="flex items-center justify-between mb-4">
+                        <span class="text-gold text-sm tracking-widest">★★★★★</span>
+                        <span class="text-[11px] font-medium text-cocoa bg-ivory px-2.5 py-0.5 rounded-full border border-hairline">Google Review</span>
+                      </div>
+                      <p class="text-sm text-espresso/90 leading-relaxed">
+                        "Ambil paket 5x Salmon DNA Skin Booster karena hematnya lumayan banget. Hasilnya kulit kerasa lembap sehat natural, suasananya nyaman kayak butik privat."
+                      </p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-hairline flex items-center gap-3">
+                      <div class="w-10 h-10 rounded-full bg-gold-soft text-gold-dark font-serif font-bold text-sm flex items-center justify-center border border-gold/25 shrink-0">CS</div>
+                      <div>
+                        <p class="text-xs font-bold text-espresso">Clarissa Setiawan</p>
+                        <p class="text-[11px] text-cocoa">Paket 5x Salmon DNA Booster</p>
+                      </div>
+                    </div>
+                  </article>
+                </div>
+
+                <div class="review-slide w-full md:w-1/2 lg:w-1/3 shrink-0 px-1 md:px-3">
+                  <article class="luxury-card h-full bg-white rounded-2xl p-6 sm:p-7 border border-hairline flex flex-col justify-between">
+                    <div>
+                      <div class="flex items-center justify-between mb-4">
+                        <span class="text-gold text-sm tracking-widest">★★★★★</span>
+                        <span class="text-[11px] font-medium text-cocoa bg-ivory px-2.5 py-0.5 rounded-full border border-hairline">Google Review</span>
+                      </div>
+                      <p class="text-sm text-espresso/90 leading-relaxed">
+                        "Awalnya ragu karena bopeng bekas jerawat sudah bertahun-tahun. dr. Kevin cek kulit dulu pakai 3D Skin Analyzer dan nggak pernah maksa nambah treatment di luar paket."
+                      </p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-hairline flex items-center gap-3">
+                      <div class="w-10 h-10 rounded-full bg-gold-soft text-gold-dark font-serif font-bold text-sm flex items-center justify-center border border-gold/25 shrink-0">RW</div>
+                      <div>
+                        <p class="text-xs font-bold text-espresso">Rendra Wijaya</p>
+                        <p class="text-[11px] text-cocoa">Paket 3x Microneedling RF Scar</p>
+                      </div>
+                    </div>
+                  </article>
+                </div>
+
+                <div class="review-slide w-full md:w-1/2 lg:w-1/3 shrink-0 px-1 md:px-3">
+                  <article class="luxury-card h-full bg-white rounded-2xl p-6 sm:p-7 border border-hairline flex flex-col justify-between">
+                    <div>
+                      <div class="flex items-center justify-between mb-4">
+                        <span class="text-gold text-sm tracking-widest">★★★★★</span>
+                        <span class="text-[11px] font-medium text-cocoa bg-ivory px-2.5 py-0.5 rounded-full border border-hairline">Google Review</span>
+                      </div>
+                      <p class="text-sm text-espresso/90 leading-relaxed">
+                        "Pas banget buat persiapan lamaran. Setelah HIFU sama dr. Clara garis rahang kelihatan lebih tegas tanpa bengkak, lalu OxyGeneo Facial bikin kulit langsung glowing."
+                      </p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-hairline flex items-center gap-3">
+                      <div class="w-10 h-10 rounded-full bg-gold-soft text-gold-dark font-serif font-bold text-sm flex items-center justify-center border border-gold/25 shrink-0">NK</div>
+                      <div>
+                        <p class="text-xs font-bold text-espresso">Nadia Kartika</p>
+                        <p class="text-[11px] text-cocoa">HIFU V-Shape &amp; OxyGeneo Facial</p>
+                      </div>
+                    </div>
+                  </article>
+                </div>
+
+              </div>
+            </div>
+
+            <!-- Review Carousel Controls -->
+            <div class="mt-6 flex items-center justify-center gap-3 sm:gap-4 reveal-up stagger-1">
+              <button
+                type="button"
+                onclick="stepReviewSlide(-1)"
+                aria-label="Testimoni sebelumnya"
+                class="min-w-11 min-h-11 w-11 h-11 rounded-full bg-white border border-hairline hover:border-gold hover:text-gold-dark text-espresso flex items-center justify-center shadow-sm transition cursor-pointer"
+              >
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+                </svg>
+              </button>
+
+              <div class="flex items-center gap-1" role="group" aria-label="Pilih slide testimoni">
+                <button type="button" data-review-dot="0" onclick="setReviewSlide(0)" aria-label="Testimoni 1" class="review-dot-btn p-1.5 cursor-pointer">
+                  <span class="review-dot-pill block h-2 w-6 rounded-full bg-[#1E1815] transition-all"></span>
+                </button>
+                <button type="button" data-review-dot="1" onclick="setReviewSlide(1)" aria-label="Testimoni 2" class="review-dot-btn p-1.5 cursor-pointer">
+                  <span class="review-dot-pill block h-2 w-2 rounded-full bg-hairline transition-all"></span>
+                </button>
+                <button type="button" data-review-dot="2" onclick="setReviewSlide(2)" aria-label="Testimoni 3" class="review-dot-btn p-1.5 cursor-pointer">
+                  <span class="review-dot-pill block h-2 w-2 rounded-full bg-hairline transition-all"></span>
+                </button>
+                <button type="button" data-review-dot="3" onclick="setReviewSlide(3)" aria-label="Testimoni 4" class="review-dot-btn p-1.5 cursor-pointer">
+                  <span class="review-dot-pill block h-2 w-2 rounded-full bg-hairline transition-all"></span>
+                </button>
+                <button type="button" data-review-dot="4" onclick="setReviewSlide(4)" aria-label="Testimoni 5" class="review-dot-btn p-1.5 cursor-pointer">
+                  <span class="review-dot-pill block h-2 w-2 rounded-full bg-hairline transition-all"></span>
+                </button>
+              </div>
+
+              <button
+                type="button"
+                onclick="stepReviewSlide(1)"
+                aria-label="Testimoni berikutnya"
+                class="min-w-11 min-h-11 w-11 h-11 rounded-full bg-white border border-hairline hover:border-gold hover:text-gold-dark text-espresso flex items-center justify-center shadow-sm transition cursor-pointer"
+              >
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- Editorial Bottom Banner -->
+          <div class="reveal-up relative overflow-hidden bg-gradient-to-br from-[#2C221E] via-[#1E1815] to-[#2B201A] text-ivory rounded-[32px] p-8 sm:p-12 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-7 border border-gold/35 shadow-boutique">
+            <div class="absolute -right-20 -top-20 w-72 h-72 rounded-full bg-gold/15 blur-3xl pointer-events-none"></div>
+            <div class="space-y-2.5 max-w-xl relative z-10">
+              <span class="text-xs uppercase tracking-[0.22em] text-gold-light font-semibold">Simulasi Biaya Transparan</span>
+              <h3 class="font-serif text-2xl sm:text-4xl font-semibold text-white leading-tight">Rencanakan Perawatan &amp; Cek Hemat Paket Sesi Anda</h3>
+              <p class="text-sm text-ivory/80 leading-relaxed">
+                Bandingkan tarif satuan maupun paket 3x/5x kunjungan secara otomatis sebelum menentukan jadwal kedatangan bersama dokter pilihan Anda.
+              </p>
+            </div>
+            <div class="flex flex-col sm:flex-row gap-3 w-full lg:w-auto relative z-10">
+              <button
+                type="button"
+                onclick="navigateTo('estimasi')"
+                class="btn-luxury bg-gold hover:bg-gold-dark text-white font-semibold text-sm px-7 py-4 rounded-full text-center shadow-soft"
+              >
+                Buka Simulator Biaya
+              </button>
+              <button
+                type="button"
+                onclick="navigateTo('layanan')"
+                class="bg-white/10 hover:bg-white/20 text-white border border-white/20 font-semibold text-sm px-7 py-4 rounded-full transition text-center"
+              >
+                Lihat Semua Layanan
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- PAGE 2: LAYANAN & PAKET (#layanan)                                  -->
+    <!-- =================================================================== -->
+</BaseLayout>
