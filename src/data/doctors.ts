@@ -1,7 +1,6 @@
 export interface DoctorProfile {
   name: string;
   shortName: string;
-  specialty: string;
   roleBadge: string;
   shortFocus: string;
   sip: string;
@@ -14,7 +13,6 @@ export const doctors: DoctorProfile[] = [
   {
     name: 'dr. Nadya Larasati, Sp.DVE',
     shortName: 'dr. Nadya Larasati, Sp.DVE',
-    specialty: 'Spesialis Dermatologi, Venereologi, dan Estetika',
     roleBadge: 'Spesialis Dermatovenereologi',
     shortFocus: 'Acne, Scar & Laser Pigmentasi',
     sip: '446/1892/DKK/2025',
@@ -25,7 +23,6 @@ export const doctors: DoctorProfile[] = [
   {
     name: 'dr. Clara Wijaya, M.Biomed (AAM)',
     shortName: 'dr. Clara Wijaya, M.Biomed',
-    specialty: 'Estetika Medik',
     roleBadge: 'Anti-Aging & Aesthetic Medicine',
     shortFocus: 'Skin Booster & Anti-Aging',
     sip: '446/2104/DKK/2025',
@@ -36,7 +33,6 @@ export const doctors: DoctorProfile[] = [
   {
     name: 'dr. Kevin Pratama, Dipl. AAAM',
     shortName: 'dr. Kevin Pratama, Dipl. AAAM',
-    specialty: 'Estetika Medik',
     roleBadge: 'Laser & Facial Contouring',
     shortFocus: 'Laser & Facial Contouring',
     sip: '446/2487/DKK/2025',

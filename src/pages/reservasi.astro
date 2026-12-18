@@ -4,15 +4,27 @@ import PageHeader from '../components/PageHeader.astro';
 import { CLINIC_CONFIG } from '../data/clinicConfig';
 import { doctors } from '../data/doctors';
 const locationWaUrl = `https://wa.me/${CLINIC_CONFIG.clinicWaNumber}?text=${encodeURIComponent(`Halo Admin ${CLINIC_CONFIG.brandName}, saya ingin tanya lokasi dan konsultasi.`)}`;
+
+const timeSlots = [
+  { time: '10:00', status: 'Tersedia' },
+  { time: '11:30', status: 'Tersedia' },
+  { time: '13:30', status: 'Sisa 1 Slot' },
+  { time: '15:00', status: 'Tersedia' },
+  { time: '16:30', status: 'Sisa 1 Slot' },
+  { time: '18:30', status: 'Tersedia' },
+];
 ---
-<BaseLayout page="reservasi">
-<section class="page-view active pb-28 lg:pb-16">
+<BaseLayout
+  page="reservasi"
+  title={`Reservasi & Lokasi Klinik — ${CLINIC_CONFIG.brandName}`}
+  description={`Amankan jadwal konsultasi dan treatment di ${CLINIC_CONFIG.brandName} (${CLINIC_CONFIG.shortAddress}) dengan format booking WhatsApp otomatis.`}
+>
+<section class="pb-28 lg:pb-16">
       <PageHeader
         eyebrow="Sistem Reservasi Pintar WhatsApp"
         titlePrefix="Amankan"
         titleHighlight="Jadwal Kunjungan"
         subtitle="Lengkapi detail kunjungan di bawah ini untuk menyusun format booking rapi beserta kode antrean instan."
-        highlights={['Kode Antrean Otomatis', 'Konfirmasi Admin Cepat', 'Buka 09.30–20.00 WIB']}
       />
       <div class="max-w-6xl mx-auto px-4 sm:px-6 space-y-8 sm:space-y-12">
 
@@ -45,7 +57,7 @@ const locationWaUrl = `https://wa.me/${CLINIC_CONFIG.clinicWaNumber}?text=${enco
               </label>
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                 {doctors.map((doc) => (
-                  <button type="button" data-book-doc={doc.name} onclick={`selectBookingDoctor('${doc.name}')`} class="book-doc-btn min-h-11 p-3 rounded-2xl border text-left transition cursor-pointer">
+                  <button type="button" data-book-doc={doc.name} onclick="selectBookingDoctor(this.dataset.bookDoc)" class="book-doc-btn min-h-11 p-3 rounded-2xl border text-left transition cursor-pointer">
                     <p class="text-xs font-bold text-espresso">{doc.shortName}</p>
                     <p class="text-[11px] text-cocoa mt-0.5">{doc.shortFocus}</p>
                   </button>
@@ -76,30 +88,12 @@ const locationWaUrl = `https://wa.me/${CLINIC_CONFIG.clinicWaNumber}?text=${enco
                 <div>
                   <span class="text-xs text-cocoa block mb-1.5">Pilih Jam (WIB)</span>
                   <div class="grid grid-cols-3 gap-2">
-                    <button type="button" data-slot="10:00" onclick="selectTimeSlot('10:00')" class="slot-btn min-h-11 p-2 rounded-xl border text-center transition cursor-pointer">
-                      <span class="text-xs font-bold block">10:00</span>
-                      <span class="text-[9px] font-semibold block opacity-80">Tersedia</span>
-                    </button>
-                    <button type="button" data-slot="11:30" onclick="selectTimeSlot('11:30')" class="slot-btn min-h-11 p-2 rounded-xl border text-center transition cursor-pointer">
-                      <span class="text-xs font-bold block">11:30</span>
-                      <span class="text-[9px] font-semibold block opacity-80">Tersedia</span>
-                    </button>
-                    <button type="button" data-slot="13:30" onclick="selectTimeSlot('13:30')" class="slot-btn min-h-11 p-2 rounded-xl border text-center transition cursor-pointer">
-                      <span class="text-xs font-bold block">13:30</span>
-                      <span class="text-[9px] font-semibold block opacity-80">Sisa 1 Slot</span>
-                    </button>
-                    <button type="button" data-slot="15:00" onclick="selectTimeSlot('15:00')" class="slot-btn min-h-11 p-2 rounded-xl border text-center transition cursor-pointer">
-                      <span class="text-xs font-bold block">15:00</span>
-                      <span class="text-[9px] font-semibold block opacity-80">Tersedia</span>
-                    </button>
-                    <button type="button" data-slot="16:30" onclick="selectTimeSlot('16:30')" class="slot-btn min-h-11 p-2 rounded-xl border text-center transition cursor-pointer">
-                      <span class="text-xs font-bold block">16:30</span>
-                      <span class="text-[9px] font-semibold block opacity-80">Sisa 1 Slot</span>
-                    </button>
-                    <button type="button" data-slot="18:30" onclick="selectTimeSlot('18:30')" class="slot-btn min-h-11 p-2 rounded-xl border text-center transition cursor-pointer">
-                      <span class="text-xs font-bold block">18:30</span>
-                      <span class="text-[9px] font-semibold block opacity-80">Tersedia</span>
-                    </button>
+                    {timeSlots.map((slot) => (
+                      <button type="button" data-slot={slot.time} onclick={`selectTimeSlot('${slot.time}')`} class="slot-btn min-h-11 p-2 rounded-xl border text-center transition cursor-pointer">
+                        <span class="text-xs font-bold block">{slot.time}</span>
+                        <span class="text-[9px] font-semibold block opacity-80">{slot.status}</span>
+                      </button>
+                    ))}
                   </div>
                 </div>
               </div>
@@ -156,7 +150,7 @@ const locationWaUrl = `https://wa.me/${CLINIC_CONFIG.clinicWaNumber}?text=${enco
                   <h3 class="font-serif text-xl font-bold text-espresso">Pratinjau Pesan WhatsApp</h3>
                 </div>
                 <span id="res-booking-code" class="text-xs font-mono font-bold bg-gold-soft text-gold-dark px-3 py-1 rounded-full border border-gold/30 shrink-0">
-                  {CLINIC_CONFIG.bookingCodePrefix}-739
+                  {CLINIC_CONFIG.bookingCodePrefix}
                 </span>
               </div>
 
@@ -204,7 +198,7 @@ const locationWaUrl = `https://wa.me/${CLINIC_CONFIG.clinicWaNumber}?text=${enco
         <div class="bg-[#1E1815] text-ivory rounded-2xl p-5 sm:p-10 border border-gold/30 grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-center reveal-up">
           <div class="lg:col-span-7 space-y-3">
             <span class="text-xs uppercase tracking-[0.2em] text-gold-light font-semibold">Lokasi &amp; Jam Operasional Klinik</span>
-            <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-white">{CLINIC_CONFIG.brandName} — Yogyakarta</h2>
+            <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-white">{CLINIC_CONFIG.brandName} — {CLINIC_CONFIG.cityLabel}</h2>
             <p class="text-sm text-ivory/85 leading-relaxed">
               {CLINIC_CONFIG.address}
             </p>
@@ -215,7 +209,7 @@ const locationWaUrl = `https://wa.me/${CLINIC_CONFIG.clinicWaNumber}?text=${enco
               </div>
               <div class="bg-white/5 rounded-2xl p-3.5 border border-white/10">
                 <p class="font-bold text-gold-light">Fasilitas Kenyamanan</p>
-                <p class="mt-1">Parkir Mobil Luas &amp; Ruang Tunggu Privat</p>
+                <p class="mt-1">{CLINIC_CONFIG.facilityNote}</p>
               </div>
             </div>
             <div class="pt-3 flex flex-col sm:flex-row flex-wrap gap-2.5 sm:gap-3">
@@ -253,7 +247,7 @@ const locationWaUrl = `https://wa.me/${CLINIC_CONFIG.clinicWaNumber}?text=${enco
               </div>
               <div class="space-y-1">
                 <p class="font-serif font-bold text-sm sm:text-base text-espresso leading-snug">{CLINIC_CONFIG.shortAddress}</p>
-                <p class="text-xs text-cocoa">5 Menit dari Kampus UGM • Akses Mudah</p>
+                <p class="text-xs text-cocoa">{CLINIC_CONFIG.locationLandmark}</p>
               </div>
               <div class="pt-2 border-t border-hairline flex items-center justify-between gap-2 flex-wrap text-xs text-cocoa">
                 <span>Rating Lokasi: <strong class="text-espresso">{CLINIC_CONFIG.googleRating}★ ({CLINIC_CONFIG.googleReviewCount} Ulasan)</strong></span>
@@ -273,8 +267,8 @@ const locationWaUrl = `https://wa.me/${CLINIC_CONFIG.clinicWaNumber}?text=${enco
     <div id="res-mobile-sticky-bar" class="est-mobile-bar fixed bottom-3 inset-x-3 z-30 lg:hidden">
       <div class="bg-[#1E1815] text-white rounded-2xl p-3 shadow-float border border-gold/40 flex items-center justify-between gap-2.5">
         <div class="min-w-0">
-          <p id="res-mobile-code" class="text-[10px] font-mono font-bold text-[#DFC9A6] uppercase tracking-wider">{CLINIC_CONFIG.bookingCodePrefix}-739</p>
-          <p id="res-mobile-slot" class="text-xs font-semibold text-white truncate mt-0.5">10:00 WIB • Siap Kirim</p>
+          <p id="res-mobile-code" class="text-[10px] font-mono font-bold text-[#DFC9A6] uppercase tracking-wider">{CLINIC_CONFIG.bookingCodePrefix}</p>
+          <p id="res-mobile-slot" class="text-xs font-semibold text-white truncate mt-0.5">13:30 WIB • Isi Nama Pasien</p>
         </div>
         <div class="flex items-center gap-1.5 shrink-0">
           <button

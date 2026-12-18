@@ -9,32 +9,105 @@ import Navbar from '../components/Navbar.astro';
 import FloatingEstimatorBar from '../components/FloatingEstimatorBar.astro';
 import ProcedureModal from '../components/ProcedureModal.astro';
 import Footer from '../components/Footer.astro';
-const { page = 'beranda', title = CLINIC_CONFIG.ogTitle, description = CLINIC_CONFIG.ogDescription } = Astro.props;
+const {
+  page = 'beranda',
+  title = CLINIC_CONFIG.ogTitle,
+  description = CLINIC_CONFIG.ogDescription,
+  noindex = false,
+} = Astro.props;
 const pageUrl = new URL(Astro.url.pathname, CLINIC_CONFIG.siteUrl).href;
+const shouldNoIndex = CLINIC_CONFIG.isDemoMode || noindex;
 
-const clinicConfigScript = [
-  'window.CLINIC_CONFIG = ' + JSON.stringify(CLINIC_CONFIG) + ';',
-  'window.CLINIC_TREATMENTS = ' + JSON.stringify(treatments) + ';',
-  'window.CLINIC_DOCTORS = ' + JSON.stringify(doctors.map((d) => d.name)) + ';',
-  'window.CLINIC_BA_PRESETS = ' + JSON.stringify(beforeAfterPresets) + ';'
-].join('\n');
+const safeJson = (data: unknown) => JSON.stringify(data).replace(/</g, '\\u003c');
+const clinicScriptParts = [
+  'window.CLINIC_CONFIG = ' + safeJson(CLINIC_CONFIG) + ';',
+  'window.CLINIC_TREATMENTS = ' + safeJson(treatments) + ';',
+  'window.CLINIC_DOCTORS = ' + safeJson(doctors.map((d) => d.name)) + ';',
+];
+if (page === 'beranda') {
+  clinicScriptParts.push('window.CLINIC_BA_PRESETS = ' + safeJson(beforeAfterPresets) + ';');
+}
+const clinicConfigScript = clinicScriptParts.join('\n');
+
+const clinicSchemaJson = page === 'beranda' ? safeJson({
+  '@context': 'https://schema.org',
+  '@type': 'MedicalClinic',
+  name: CLINIC_CONFIG.brandName,
+  url: CLINIC_CONFIG.siteUrl,
+  image: CLINIC_CONFIG.siteUrl + CLINIC_CONFIG.ogImagePath,
+  telephone: CLINIC_CONFIG.clinicPhoneDisplay,
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: CLINIC_CONFIG.address,
+    addressLocality: CLINIC_CONFIG.cityLabel,
+    addressCountry: 'ID',
+  },
+  aggregateRating: {
+    '@type': 'AggregateRating',
+    ratingValue: CLINIC_CONFIG.googleRating,
+    reviewCount: CLINIC_CONFIG.googleReviewCount.replace(/[^0-9]/g, '') || '100',
+  },
+}) : null;
 ---
 <!doctype html>
 <html lang="id" class="scroll-smooth">
   <head>
     <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{title}</title><meta name="description" content={description} />
-    <meta name="robots" content={CLINIC_CONFIG.isDemoMode ? 'noindex, nofollow' : 'index, follow'} />
+    <meta name="robots" content={shouldNoIndex ? 'noindex, nofollow' : 'index, follow'} />
     <link rel="canonical" href={pageUrl} />
+    {!CLINIC_CONFIG.isDemoMode && <link rel="sitemap" href="/sitemap.xml" />}
     <meta property="og:site_name" content={CLINIC_CONFIG.brandName} /><meta property="og:type" content="website" />
     <meta property="og:title" content={title} /><meta property="og:description" content={description} /><meta property="og:url" content={pageUrl} />
-    <meta property="og:image" content={CLINIC_CONFIG.siteUrl + '/og-image.jpg'} /><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" />
-    <meta name="twitter:card" content="summary_large_image" /><link rel="icon" href="/favicon.svg" />
+    <meta property="og:image" content={CLINIC_CONFIG.siteUrl + CLINIC_CONFIG.ogImagePath} /><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" /><link rel="icon" type="image/svg+xml" href="/favicon.svg" /><link rel="apple-touch-icon" href={CLINIC_CONFIG.logoPath} />
+    {clinicSchemaJson && <script type="application/ld+json" set:html={clinicSchemaJson}></script>}
     <link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <noscript><style>#aurelia-preloader{display:none!important}</style></noscript>
   </head>
   <body data-page={page} class="antialiased selection:bg-gold/20 selection:text-espresso flex flex-col min-h-screen">
-    <DemoTopBar /><Navbar /><main class="flex-1"><slot /></main><ProcedureModal /><FloatingEstimatorBar /><Footer />
+    <div id="aurelia-top-loader" class="aurelia-top-loader" aria-hidden="true"></div>
+    <div id="aurelia-preloader" class="aurelia-preloader" aria-hidden="true">
+      <div class="flex flex-col items-center gap-4 px-6 text-center">
+        <div class="relative flex items-center justify-center">
+          <span class="aurelia-preloader-ring absolute -inset-2 rounded-full border border-gold/40"></span>
+          <img
+            src={CLINIC_CONFIG.logoPath}
+            alt=""
+            width="64"
+            height="64"
+            decoding="sync"
+            class="relative w-16 h-16 rounded-full object-cover border border-[#C9A46A]/80 shadow-boutique bg-[#231B16]"
+          />
+        </div>
+        <div class="leading-none">
+          <span class="font-serif font-bold text-lg tracking-[0.22em] text-espresso block">{CLINIC_CONFIG.brandShort}</span>
+          <span class="text-[9.5px] uppercase tracking-[0.26em] text-cocoa font-semibold block mt-1.5">{CLINIC_CONFIG.brandSub}</span>
+        </div>
+        <div class="w-36 h-[2px] rounded-full bg-hairline overflow-hidden">
+          <div class="aurelia-preloader-bar"></div>
+        </div>
+      </div>
+    </div>
+    <script is:inline>
+      (function () {
+        try {
+          var isInternalNav = sessionStorage.getItem('aurelia_nav_pending') === '1';
+          sessionStorage.removeItem('aurelia_nav_pending');
+          var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          if (isInternalNav || reduce) {
+            var preloader = document.getElementById('aurelia-preloader');
+            if (preloader) preloader.remove();
+            if (isInternalNav) {
+              var bar = document.getElementById('aurelia-top-loader');
+              if (bar) bar.classList.add('is-active');
+            }
+          }
+        } catch (e) {}
+      })();
+    </script>
+    {CLINIC_CONFIG.isDemoMode && <DemoTopBar />}<Navbar /><main class="flex-1"><slot /></main><ProcedureModal /><FloatingEstimatorBar /><Footer />
     <script is:inline set:html={clinicConfigScript}></script>
     <script is:inline src="/clinic-app.js"></script>
   </body>

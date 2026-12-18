@@ -9,10 +9,16 @@ import { CLINIC_CONFIG } from '../data/clinicConfig';
 
         <!-- 1. Brand Column (4 Cols) -->
         <div class="lg:col-span-4 space-y-5">
-          <a href="/" onclick="navigateTo('beranda')" class="inline-flex items-center gap-3 group">
-            <div class="w-10 h-10 rounded-full bg-[#FAF7F2] text-[#1E1815] flex items-center justify-center font-serif font-bold text-lg border-2 border-[#C9A46A] group-hover:bg-[#C9A46A] group-hover:text-white transition-colors shrink-0">
-              {CLINIC_CONFIG.brandShort.charAt(0)}
-            </div>
+          <a href="/" class="inline-flex items-center gap-3 group">
+            <img
+              src={CLINIC_CONFIG.logoPath}
+              alt={`Logo ${CLINIC_CONFIG.brandName}`}
+              width="44"
+              height="44"
+              loading="lazy"
+              decoding="async"
+              class="w-11 h-11 rounded-full object-cover border border-[#C9A46A]/75 shadow-sm group-hover:border-[#DFC9A6] transition-colors shrink-0 bg-[#231B16]"
+            />
             <div class="leading-none">
               <span class="font-serif font-bold text-xl tracking-wider text-[#FAF7F2] block whitespace-nowrap">{CLINIC_CONFIG.brandShort}</span>
               <span class="text-[10px] uppercase tracking-[0.22em] text-[#C9A46A] font-semibold block mt-1 whitespace-nowrap">{CLINIC_CONFIG.brandSub} CLINIC</span>
@@ -44,11 +50,11 @@ import { CLINIC_CONFIG } from '../data/clinicConfig';
         <div class="lg:col-span-2 space-y-4">
           <h3 class="text-xs font-bold uppercase tracking-[0.2em] text-[#C9A46A]">NAVIGASI</h3>
           <nav aria-label="Navigasi Footer" class="flex flex-col gap-3">
-            <a href="/" onclick="navigateTo('beranda')" class="text-sm text-[#C4B8AC] hover:text-[#FAF7F2] transition-colors whitespace-nowrap">Beranda</a>
-            <a href="/layanan" onclick="navigateTo('layanan')" class="text-sm text-[#C4B8AC] hover:text-[#FAF7F2] transition-colors whitespace-nowrap">Layanan &amp; Paket</a>
-            <a href="/estimasi" onclick="navigateTo('estimasi')" class="text-sm text-[#C4B8AC] hover:text-[#FAF7F2] transition-colors whitespace-nowrap">Estimasi Biaya</a>
-            <a href="/dokter" onclick="navigateTo('dokter')" class="text-sm text-[#C4B8AC] hover:text-[#FAF7F2] transition-colors whitespace-nowrap">Tim Dokter</a>
-            <a href="/reservasi" onclick="navigateTo('reservasi')" class="text-sm text-[#C4B8AC] hover:text-[#FAF7F2] transition-colors whitespace-nowrap">Lokasi &amp; Reservasi</a>
+            <a href="/" class="text-sm text-[#C4B8AC] hover:text-[#FAF7F2] transition-colors whitespace-nowrap">Beranda</a>
+            <a href="/layanan" class="text-sm text-[#C4B8AC] hover:text-[#FAF7F2] transition-colors whitespace-nowrap">Layanan &amp; Paket</a>
+            <a href="/estimasi" class="text-sm text-[#C4B8AC] hover:text-[#FAF7F2] transition-colors whitespace-nowrap">Estimasi Biaya</a>
+            <a href="/dokter" class="text-sm text-[#C4B8AC] hover:text-[#FAF7F2] transition-colors whitespace-nowrap">Tim Dokter</a>
+            <a href="/reservasi" class="text-sm text-[#C4B8AC] hover:text-[#FAF7F2] transition-colors whitespace-nowrap">Lokasi &amp; Reservasi</a>
           </nav>
         </div>
 
@@ -127,7 +133,7 @@ import { CLINIC_CONFIG } from '../data/clinicConfig';
       <div class="max-w-7xl mx-auto px-6 py-5 pb-24 sm:pb-20 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[#C4B8AC]">
         <p class="text-center sm:text-left">© {new Date().getFullYear()} {CLINIC_CONFIG.brandName}. Seluruh hak cipta dilindungi.</p>
         <p class="text-center sm:text-right whitespace-nowrap">
-          Demo Sistem Web Klinik oleh <a href={CLINIC_CONFIG.agencyUrl} target="_blank" rel="noopener noreferrer" class="font-bold text-[#C9A46A] hover:text-[#FAF7F2] transition-colors whitespace-nowrap">{CLINIC_CONFIG.agencyName}</a>
+          {CLINIC_CONFIG.isDemoMode ? 'Demo Sistem Web Klinik oleh ' : 'Dikembangkan oleh '}<a href={CLINIC_CONFIG.agencyUrl} target="_blank" rel="noopener noreferrer" class="font-bold text-[#C9A46A] hover:text-[#FAF7F2] transition-colors whitespace-nowrap">{CLINIC_CONFIG.agencyName}</a>
         </p>
       </div>
     </div>

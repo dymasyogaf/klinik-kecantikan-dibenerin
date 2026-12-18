@@ -2,15 +2,26 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHeader from '../components/PageHeader.astro';
 import { CLINIC_CONFIG } from '../data/clinicConfig';
+
+const estCategories = [
+  { key: 'all', label: 'Semua' },
+  { key: 'acne', label: 'Acne & Scar' },
+  { key: 'brightening', label: 'Laser & Brightening' },
+  { key: 'antiaging', label: 'Anti-Aging' },
+  { key: 'facial', label: 'Facial & Barrier' },
+];
 ---
-<BaseLayout page="estimasi">
-<section class="page-view active pb-28 lg:pb-16">
+<BaseLayout
+  page="estimasi"
+  title={`Simulator Estimasi Biaya — ${CLINIC_CONFIG.brandName}`}
+  description="Hitung simulasi total biaya perawatan dan penghematan paket 1x, 3x, atau 5x sesi secara transparan sebelum berkunjung."
+>
+<section class="pb-28 lg:pb-16">
       <PageHeader
         eyebrow="Simulator Investasi Perawatan"
         titlePrefix="Hitung"
         titleHighlight="Estimasi Biaya"
         subtitle="Atur kombinasi treatment dan jumlah sesi secara mandiri untuk melihat total penghematan sebelum reservasi."
-        highlights={['Gratis 3D Skin Analyzer', 'Kalkulasi 1x / 3x / 5x', 'Tanpa Biaya Tersembunyi']}
       />
       <div class="max-w-6xl mx-auto px-4 sm:px-6 space-y-6 sm:space-y-8">
 
@@ -72,11 +83,9 @@ import { CLINIC_CONFIG } from '../data/clinicConfig';
 
               <!-- Quick Category Filter Chips -->
               <div class="flex flex-wrap gap-1.5">
-                <button type="button" data-est-cat="all" onclick="setEstimatorCategory('all')" class="est-cat-btn px-3 py-1.5 rounded-full text-[11px] font-semibold border transition cursor-pointer">Semua</button>
-                <button type="button" data-est-cat="acne" onclick="setEstimatorCategory('acne')" class="est-cat-btn px-3 py-1.5 rounded-full text-[11px] font-semibold border transition cursor-pointer">Acne &amp; Scar</button>
-                <button type="button" data-est-cat="brightening" onclick="setEstimatorCategory('brightening')" class="est-cat-btn px-3 py-1.5 rounded-full text-[11px] font-semibold border transition cursor-pointer">Laser &amp; Brightening</button>
-                <button type="button" data-est-cat="antiaging" onclick="setEstimatorCategory('antiaging')" class="est-cat-btn px-3 py-1.5 rounded-full text-[11px] font-semibold border transition cursor-pointer">Anti-Aging</button>
-                <button type="button" data-est-cat="facial" onclick="setEstimatorCategory('facial')" class="est-cat-btn px-3 py-1.5 rounded-full text-[11px] font-semibold border transition cursor-pointer">Facial &amp; Barrier</button>
+                {estCategories.map((cat) => (
+                  <button type="button" data-est-cat={cat.key} onclick={`setEstimatorCategory('${cat.key}')`} class="est-cat-btn px-3 py-1.5 rounded-full text-[11px] font-semibold border transition cursor-pointer">{cat.label}</button>
+                ))}
               </div>
 
               <div id="estimator-builder-list" class="space-y-3">
@@ -102,7 +111,7 @@ import { CLINIC_CONFIG } from '../data/clinicConfig';
 
               <!-- Patient Benefit Note -->
               <div id="est-patient-benefit" class="bg-emerald-50 border border-emerald-200 rounded-2xl p-3 text-xs text-emerald-900 font-medium">
-                ✓ Termasuk Gratis 3D Skin Analyzer &amp; Konsultasi Dokter
+                ✓ Termasuk Gratis 3D Skin Analyzer &amp; Konsultasi Awal Dokter
               </div>
 
               <!-- Itemized List -->
@@ -178,8 +187,4 @@ import { CLINIC_CONFIG } from '../data/clinicConfig';
         </div>
       </div>
     </div>
-
-    <!-- =================================================================== -->
-    <!-- PAGE 4: TIM DOKTER & KLINIK (#dokter)                               -->
-    <!-- =================================================================== -->
 </BaseLayout>

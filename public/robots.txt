@@ -1,3 +1,0 @@
-# Demo mode blocks indexing. Remove Disallow for a production client site.
-User-agent: *
-Disallow: /

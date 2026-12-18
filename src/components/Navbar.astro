@@ -2,14 +2,19 @@
 import { CLINIC_CONFIG } from '../data/clinicConfig';
 ---
   <!-- STICKY EDITORIAL NAVBAR -->
-  <header class="sticky top-0 z-40 bg-[#FAF7F2]/95 backdrop-blur-md border-b border-[#E5DDD0]">
+  <header class="sticky top-0 z-40 bg-[#FAF7F2]/98 border-b border-[#E5DDD0]">
     <div class="max-w-7xl mx-auto px-3 sm:px-6 h-[74px] flex items-center justify-between gap-2 sm:gap-4">
 
       <!-- Brand Mark -->
-      <a href="/" onclick="navigateTo('beranda')" class="shrink-0 flex items-center gap-2 sm:gap-2.5 group">
-        <div class="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-[#231B16] text-[#A6824E] flex items-center justify-center font-serif font-bold text-base border border-[#A6824E]/40 group-hover:bg-[#3A2E26] transition-colors shrink-0">
-          {CLINIC_CONFIG.brandShort.charAt(0)}
-        </div>
+      <a href="/" class="shrink-0 flex items-center gap-2 sm:gap-2.5 group">
+        <img
+          src={CLINIC_CONFIG.logoPath}
+          alt={`Logo ${CLINIC_CONFIG.brandName}`}
+          width="40"
+          height="40"
+          decoding="async"
+          class="w-9 h-9 sm:w-10 sm:h-10 rounded-full object-cover border border-[#C9A46A]/65 shadow-sm group-hover:border-[#B08D57] transition-colors shrink-0 bg-[#231B16]"
+        />
         <div class="leading-none">
           <span class="font-serif font-bold text-base sm:text-lg tracking-wider text-[#231B16] block whitespace-nowrap">{CLINIC_CONFIG.brandShort}</span>
           <span class="text-[8px] sm:text-[9.5px] uppercase tracking-[0.18em] sm:tracking-[0.22em] text-[#7C6D60] font-semibold block mt-1 whitespace-nowrap">{CLINIC_CONFIG.brandSub}</span>
@@ -18,11 +23,11 @@ import { CLINIC_CONFIG } from '../data/clinicConfig';
 
       <!-- Desktop 5-Page Navigation (Strictly Single-Line) -->
       <nav aria-label="Navigasi Utama" class="hidden xl:flex items-center gap-1 shrink-0">
-        <a href="/" data-nav="beranda" onclick="navigateTo('beranda')" class="nav-link text-[13.5px] font-medium px-3.5 py-2 rounded-full leading-none whitespace-nowrap shrink-0 transition-colors">Beranda</a>
-        <a href="/layanan" data-nav="layanan" onclick="navigateTo('layanan')" class="nav-link text-[13.5px] font-medium px-3.5 py-2 rounded-full leading-none whitespace-nowrap shrink-0 transition-colors">Layanan</a>
-        <a href="/estimasi" data-nav="estimasi" onclick="navigateTo('estimasi')" class="nav-link text-[13.5px] font-medium px-3.5 py-2 rounded-full leading-none whitespace-nowrap shrink-0 transition-colors">Estimasi</a>
-        <a href="/dokter" data-nav="dokter" onclick="navigateTo('dokter')" class="nav-link text-[13.5px] font-medium px-3.5 py-2 rounded-full leading-none whitespace-nowrap shrink-0 transition-colors">Dokter</a>
-        <a href="/reservasi" data-nav="reservasi" onclick="navigateTo('reservasi')" class="nav-link text-[13.5px] font-medium px-3.5 py-2 rounded-full leading-none whitespace-nowrap shrink-0 transition-colors">Lokasi</a>
+        <a href="/" data-nav="beranda" class="nav-link text-[13.5px] font-medium px-3.5 py-2 rounded-full leading-none whitespace-nowrap shrink-0 transition-colors">Beranda</a>
+        <a href="/layanan" data-nav="layanan" class="nav-link text-[13.5px] font-medium px-3.5 py-2 rounded-full leading-none whitespace-nowrap shrink-0 transition-colors">Layanan</a>
+        <a href="/estimasi" data-nav="estimasi" class="nav-link text-[13.5px] font-medium px-3.5 py-2 rounded-full leading-none whitespace-nowrap shrink-0 transition-colors">Estimasi</a>
+        <a href="/dokter" data-nav="dokter" class="nav-link text-[13.5px] font-medium px-3.5 py-2 rounded-full leading-none whitespace-nowrap shrink-0 transition-colors">Dokter</a>
+        <a href="/reservasi" data-nav="reservasi" class="nav-link text-[13.5px] font-medium px-3.5 py-2 rounded-full leading-none whitespace-nowrap shrink-0 transition-colors">Lokasi</a>
       </nav>
 
       <!-- Action Buttons + Mobile Menu Toggle -->
@@ -52,6 +57,8 @@ import { CLINIC_CONFIG } from '../data/clinicConfig';
           type="button"
           id="mobile-menu-btn"
           onclick="toggleMobileMenu()"
+          aria-expanded="false"
+          aria-controls="mobile-nav-drawer"
           aria-label="Buka Menu Navigasi"
           class="xl:hidden shrink-0 w-11 h-11 rounded-xl bg-white border border-[#E5DDD0] flex items-center justify-center text-[#231B16] hover:bg-[#F3ECE2] transition-colors"
         >
@@ -62,13 +69,13 @@ import { CLINIC_CONFIG } from '../data/clinicConfig';
       </div>
     </div>
 
-    <!-- Mobile Dropdown Navigation -->
-    <div id="mobile-nav-drawer" class="hidden xl:hidden bg-[#FAF7F2] border-b border-[#E5DDD0] px-4 pt-2 pb-5 space-y-1.5 shadow-boutique">
-      <a href="/" data-mobile-nav="beranda" onclick="navigateTo('beranda'); closeMobileMenu();" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-sm font-semibold whitespace-nowrap">Beranda</a>
-      <a href="/layanan" data-mobile-nav="layanan" onclick="navigateTo('layanan'); closeMobileMenu();" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-sm font-semibold whitespace-nowrap">Layanan</a>
-      <a href="/estimasi" data-mobile-nav="estimasi" onclick="navigateTo('estimasi'); closeMobileMenu();" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-sm font-semibold whitespace-nowrap">Estimasi</a>
-      <a href="/dokter" data-mobile-nav="dokter" onclick="navigateTo('dokter'); closeMobileMenu();" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-sm font-semibold whitespace-nowrap">Dokter</a>
-      <a href="/reservasi" data-mobile-nav="reservasi" onclick="navigateTo('reservasi'); closeMobileMenu();" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-sm font-semibold whitespace-nowrap">Lokasi</a>
+    <!-- Mobile Dropdown Navigation (Overlay, tidak mendorong konten halaman) -->
+    <div id="mobile-nav-drawer" class="hidden xl:hidden absolute top-full inset-x-0 bg-[#FAF7F2] border-b border-[#E5DDD0] px-4 pt-2 pb-5 space-y-1.5 shadow-boutique max-h-[calc(100dvh-75px)] overflow-y-auto">
+      <a href="/" data-mobile-nav="beranda" onclick="closeMobileMenu()" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-sm font-semibold whitespace-nowrap">Beranda</a>
+      <a href="/layanan" data-mobile-nav="layanan" onclick="closeMobileMenu()" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-sm font-semibold whitespace-nowrap">Layanan</a>
+      <a href="/estimasi" data-mobile-nav="estimasi" onclick="closeMobileMenu()" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-sm font-semibold whitespace-nowrap">Estimasi</a>
+      <a href="/dokter" data-mobile-nav="dokter" onclick="closeMobileMenu()" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-sm font-semibold whitespace-nowrap">Dokter</a>
+      <a href="/reservasi" data-mobile-nav="reservasi" onclick="closeMobileMenu()" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-sm font-semibold whitespace-nowrap">Lokasi</a>
       <div class="pt-2">
         <button
           type="button"
