@@ -339,7 +339,7 @@ function syncGlobalCountersAndFloatBar() {
     if (floatTotal) floatTotal.textContent = formatRupiah(summary.finalTotal);
     if (floatSavings) {
       if (summary.totalSavings > 0) {
-        floatSavings.textContent = `Hemat ${formatRupiah(summary.totalSavings)}`;
+        floatSavings.textContent = `• Hemat ${formatRupiah(summary.totalSavings)}`;
         floatSavings.classList.remove('hidden');
       } else {
         floatSavings.classList.add('hidden');
@@ -875,7 +875,7 @@ function syncEstimatorMobileBar(summary) {
   if (countEl) countEl.textContent = `${summary.count} Treatment`;
   if (savingsEl) {
     if (summary.totalSavings > 0) {
-      savingsEl.textContent = `Hemat ${formatRupiah(summary.totalSavings)}`;
+      savingsEl.textContent = `• Hemat ${formatRupiah(summary.totalSavings)}`;
       savingsEl.classList.remove('hidden');
     } else {
       savingsEl.classList.add('hidden');

@@ -201,9 +201,11 @@ const estCategories = [
       <div class="min-w-0 leading-tight">
         <div class="flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-[0.1em] whitespace-nowrap">
           <span id="est-mobile-count" class="text-[#E45570] font-bold">1 Treatment</span>
-          <span id="est-mobile-savings" class="text-[#6F3E49] normal-case tracking-normal hidden">Hemat Rp 0</span>
+          <span class="hidden sm:inline text-[#6F3E49] normal-case tracking-normal font-medium">
+            <span id="est-mobile-savings" class="hidden">• Hemat Rp 0</span>
+          </span>
         </div>
-        <p id="est-mobile-total" data-numeric-price="0" class="font-[family-name:var(--font-display)] text-base font-bold text-[#4A0E1B] mt-0.5 leading-none tabular-nums">Rp 0</p>
+        <p id="est-mobile-total" data-numeric-price="0" class="font-[family-name:var(--font-display)] text-base font-bold text-[#4A0E1B] mt-0.5 leading-none tabular-nums whitespace-nowrap">Rp 0</p>
       </div>
       <div class="flex items-center gap-1.5 shrink-0">
         <button
