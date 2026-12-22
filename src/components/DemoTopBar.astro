@@ -1,14 +1,18 @@
 ---
 import { CLINIC_CONFIG } from '../data/clinicConfig';
 ---
-  <!-- TOP DEMO NOTICE BAR -->
-  <div class="bg-espresso text-ivory/90 text-[9px] min-[400px]:text-[10px] sm:text-xs leading-tight py-2 px-2 sm:px-4 text-center border-b border-gold/25">
-    <span class="flex w-full max-w-full flex-col sm:flex-row items-center justify-center gap-x-1.5 gap-y-1">
-      <span class="inline-flex w-full sm:w-auto max-w-full items-center justify-center gap-1.5">
-        <span class="w-1.5 h-1.5 rounded-full bg-gold inline-block"></span>
-        <span class="min-w-0 whitespace-normal break-words text-center">{CLINIC_CONFIG.demoBannerText}</span>
-      </span>
-      <a href={CLINIC_CONFIG.agencyUrl} target="_blank" rel="noopener noreferrer" class="text-gold-light font-semibold underline decoration-gold/60 hover:text-white transition">{CLINIC_CONFIG.agencyName}</a>
-    </span>
-  </div>
-
+<!-- Minimalist Demo Watermark Top Bar (consistent with simpel-kecantikan, diteduhin & f8b-cafe1) -->
+<a
+  href={CLINIC_CONFIG.agencyUrl}
+  target="_blank"
+  rel="noopener noreferrer"
+  class="relative z-50 flex w-full items-center justify-center gap-1.5 bg-[#380914] px-4 py-1.5 text-[10.5px] tracking-wide text-[#FCE6ED]/85 transition-colors hover:text-white sm:text-[11px]"
+>
+  <span aria-hidden="true" class="h-1.5 w-1.5 shrink-0 rounded-full bg-[#E45570]"></span>
+  <span>
+    {CLINIC_CONFIG.demoBannerText}{' '}
+    <strong class="font-semibold text-white underline decoration-white/35 underline-offset-2">
+      {CLINIC_CONFIG.agencyName}
+    </strong>
+  </span>
+</a>

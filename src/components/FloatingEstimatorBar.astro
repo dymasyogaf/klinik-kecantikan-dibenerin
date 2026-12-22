@@ -1,29 +1,45 @@
-  <!-- FLOATING QUICK ESTIMATOR BAR (Visible when not on Estimasi/Reservasi page and >= 1 item selected) -->
-  <div id="floating-est-bar" class="fixed bottom-4 inset-x-4 z-30 max-w-3xl mx-auto hidden">
-    <div class="bg-espresso text-white rounded-2xl p-3 sm:px-6 sm:py-3 shadow-float border border-gold/40 flex items-center justify-between gap-3 sm:gap-4">
-      <div class="min-w-0">
-        <div class="flex items-center gap-2 flex-wrap">
-          <span id="float-bar-count" class="text-xs font-bold bg-gold text-white px-2.5 py-0.5 rounded-full">1 Treatment</span>
-          <span id="float-bar-savings" class="text-[11px] text-emerald-300 font-semibold hidden">Hemat Rp 0</span>
+<!-- SLEEK FROSTED GLASS FLOATING ESTIMATOR DOCK -->
+<div
+  id="floating-est-bar"
+  class="fixed bottom-[max(1rem,env(safe-area-inset-bottom))] inset-x-3 z-30 flex justify-center pointer-events-none hidden"
+>
+  <div class="pointer-events-auto w-full sm:w-auto max-w-[600px] bg-[#FFF8FA]/88 backdrop-blur-xl rounded-full pl-3.5 sm:pl-5 pr-2 py-2 border border-[#4A0E1B]/12 shadow-[0_20px_44px_-16px_rgba(74,14,27,0.28),0_2px_6px_rgba(74,14,27,0.06)] flex items-center justify-between gap-3 sm:gap-5">
+
+    <!-- Left: Coral Dot + Compact Count, Savings & Total -->
+    <div class="flex items-center gap-2.5 sm:gap-3 min-w-0">
+      <span class="relative hidden sm:flex h-2.5 w-2.5 shrink-0" aria-hidden="true">
+        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#E45570] opacity-55"></span>
+        <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-[#E45570]"></span>
+      </span>
+
+      <div class="min-w-0 leading-tight">
+        <div class="flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-[0.12em] whitespace-nowrap">
+          <span id="float-bar-count" class="text-[#E45570] font-bold">1 Treatment</span>
+          <span id="float-bar-savings" class="hidden sm:inline text-[#6F3E49] normal-case tracking-normal font-medium">• Hemat Rp 0</span>
         </div>
-        <p id="float-bar-total" class="text-base sm:text-lg font-bold text-white mt-0.5">Rp 0</p>
-      </div>
-      <div class="flex items-center gap-2 shrink-0">
-        <button
-          type="button"
-          onclick="navigateTo('estimasi')"
-          class="bg-white/15 hover:bg-white/25 text-white font-semibold text-xs sm:text-sm px-4 py-2.5 rounded-full transition"
-        >
-          Simulasi
-        </button>
-        <button
-          type="button"
-          onclick="navigateTo('reservasi')"
-          class="bg-gold hover:bg-gold-dark text-white font-semibold text-xs sm:text-sm px-4 sm:px-5 py-2.5 rounded-full transition"
-        >
-          Booking WA →
-        </button>
+        <p id="float-bar-total" class="font-[family-name:var(--font-display)] text-sm sm:text-base font-bold text-[#4A0E1B] tabular-nums mt-0.5 leading-none">
+          Rp 0
+        </p>
       </div>
     </div>
-  </div>
 
+    <!-- Divider + Actions -->
+    <div class="flex items-center gap-1.5 sm:gap-2 pl-3 sm:pl-4 border-l border-[#4A0E1B]/12 shrink-0">
+      <button
+        type="button"
+        onclick="navigateTo('estimasi')"
+        class="px-3 sm:px-3.5 py-2 rounded-full text-[#4A0E1B] hover:bg-[#FCE8EE] font-semibold text-[11.5px] sm:text-xs transition-colors whitespace-nowrap"
+      >
+        Simulasi
+      </button>
+      <button
+        type="button"
+        onclick="navigateTo('reservasi')"
+        class="btn-sheen bg-[#4A0E1B] hover:bg-[#E45570] text-white font-semibold text-[11.5px] sm:text-xs px-4 sm:px-5 py-2.5 rounded-full transition-colors whitespace-nowrap shadow-sm"
+      >
+        Booking WA →
+      </button>
+    </div>
+
+  </div>
+</div>

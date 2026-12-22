@@ -1,0 +1,405 @@
+---
+import { treatments } from '../data/treatments';
+import { CLINIC_CONFIG } from '../data/clinicConfig';
+
+const spotlightItems = treatments.filter((t) => t.spotlight).map((t) => ({
+  id: t.id,
+  name: t.name,
+  shortTitle: t.shortTitle,
+  categoryLabel: t.categoryLabel,
+  duration: t.duration,
+  downtime: t.downtime,
+  priceFormatted: 'Rp ' + t.singlePrice.toLocaleString('id-ID'),
+  pkg3Formatted: 'Rp ' + (Math.round((t.singlePrice * 3 * 0.85) / 1000) * 1000).toLocaleString('id-ID'),
+  summary: t.indication,
+  image: t.image,
+  accentBg: t.accentBg,
+}));
+
+const initial = spotlightItems[0];
+const spotlightDataJson = JSON.stringify(spotlightItems);
+---
+<!-- SPLIT INTERACTIVE "REKOMENDASI" WITH NANJAKIN-INSPIRED CURVED ORBITAL STAGE -->
+<section id="rekomendasi" class="bg-[#FDF0F3] border-b border-[#EED5DC] overflow-hidden">
+  <div class="grid grid-cols-1 md:grid-cols-12 min-h-[560px] lg:min-h-[700px]">
+
+    <!-- Left: Tall Editorial Beauty Portrait -->
+    <div data-curtain data-curtain-radius="0px" class="md:col-span-5 relative bg-[#F4D9E0] overflow-hidden w-full aspect-[4/3] md:aspect-auto md:min-h-full">
+      <img
+        src="/images/editorial/model-glassskin.webp"
+        alt={`Perawatan pilihan dokter ${CLINIC_CONFIG.brandName}`}
+        loading="lazy"
+        decoding="async"
+        class="w-full h-full object-cover object-[50%_24%]"
+      />
+      <div class="absolute inset-0 bg-gradient-to-t from-[#4A0E1B]/55 via-transparent to-transparent"></div>
+      <div class="absolute bottom-6 left-6 right-6 flex items-center justify-between gap-3">
+        <div class="bg-white/90 backdrop-blur-sm rounded-2xl px-4 py-3 border border-white/60 shadow-sm">
+          <p class="text-[10px] font-bold uppercase tracking-[0.16em] text-[#E45570]">Pilihan Favorit Pasien</p>
+          <p class="font-[family-name:var(--font-display)] font-bold text-sm sm:text-base text-[#4A0E1B] mt-0.5">
+            Rekomendasi Dokter Estetika
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right: Persistent Curved Orbital Product Stage (Nanjakin Physics) -->
+    <div id="orbital-touch-area" class="md:col-span-7 relative flex flex-col justify-between p-6 md:p-8 lg:p-14 bg-[#FFF7F9] overflow-hidden select-none">
+
+      <div
+        id="spotlight-glow"
+        class="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[360px] h-[360px] sm:w-[500px] sm:h-[500px] rounded-full blur-[78px] opacity-90 transition-colors duration-700"
+        style={`background-color: ${initial.accentBg};`}
+      ></div>
+
+      <!-- Top Row -->
+      <div class="relative z-30 flex items-center justify-between gap-4">
+        <h2 class="font-[family-name:var(--font-display)] font-semibold text-2xl sm:text-3xl tracking-[-0.02em] text-[#4A0E1B]">
+          Rekomendasi
+        </h2>
+
+        <div class="flex items-center gap-2.5">
+          <button type="button" id="spotlight-prev" data-magnetic aria-label="Treatment sebelumnya" class="w-10 h-10 rounded-full bg-white/90 hover:bg-[#4A0E1B] text-[#4A0E1B] hover:text-white border border-[#EED5DC] flex items-center justify-center transition-colors shadow-sm">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+            </svg>
+          </button>
+
+          <div class="flex items-center gap-1 sm:gap-1.5 px-0.5 sm:px-1" role="group" aria-label="Indikator rekomendasi">
+            {spotlightItems.map((item, idx) => (
+              <button type="button" data-spotlight-dot={idx} aria-label={`Lihat ${item.shortTitle}`} class="spotlight-dot p-0.5 sm:p-1">
+                <span class={`spotlight-dot-pill block h-1.5 rounded-full transition-all duration-300 ${idx === 0 ? 'w-5 sm:w-6 bg-[#4A0E1B]' : 'w-1.5 bg-[#D9B6BF] hover:bg-[#A66A78]'}`}></span>
+              </button>
+            ))}
+          </div>
+
+          <button type="button" id="spotlight-next" data-magnetic aria-label="Treatment berikutnya" class="w-10 h-10 rounded-full bg-[#4A0E1B] hover:bg-[#E45570] text-white flex items-center justify-center transition-colors shadow-sm">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Middle Row: Tabs + Persistent 3D Orbital Stage -->
+      <div class="relative z-20 my-6 sm:my-4 grid grid-cols-1 sm:grid-cols-12 items-center gap-6">
+        <div class="sm:col-span-4 relative z-30 flex flex-nowrap sm:flex-col gap-2 overflow-x-auto sm:overflow-visible no-scrollbar -mx-1 px-1 pb-1 sm:pb-0" role="tablist" aria-label="Pilih treatment rekomendasi">
+          {spotlightItems.map((item, idx) => (
+            <button
+              type="button"
+              role="tab"
+              aria-selected={idx === 0 ? 'true' : 'false'}
+              data-spotlight-idx={idx}
+              class={`spotlight-tab shrink-0 whitespace-nowrap text-left px-4 py-2 sm:py-2.5 rounded-full text-xs font-semibold transition-all duration-300 ${idx === 0 ? 'bg-[#4A0E1B] text-white shadow-sm' : 'bg-white/85 text-[#6F3E49] hover:bg-white border border-[#EED5DC]'}`}
+            >
+              {item.shortTitle}
+            </button>
+          ))}
+        </div>
+
+        <div class="sm:col-span-8 flex items-center justify-center relative">
+          <div id="orbital-stage" class="relative w-[200px] h-[220px] min-[420px]:w-[235px] min-[420px]:h-[255px] md:w-[230px] md:h-[255px] lg:w-[270px] lg:h-[290px] xl:w-[320px] xl:h-[330px]">
+            {spotlightItems.map((item, idx) => (
+              <div
+                class="orbital-item absolute inset-0"
+                data-orbital-idx={idx}
+                data-role={idx === 0 ? 'center' : idx === 1 ? 'preview' : idx === spotlightItems.length - 1 ? 'exit' : 'hidden'}
+                title={idx === 1 ? `Lihat ${item.shortTitle}` : undefined}
+                style="transform-origin: center center; will-change: transform, opacity;"
+              >
+                <div class={`orbital-inner relative w-full h-full flex items-center justify-center ${idx === 0 ? 'orbital-product-float' : ''}`}>
+                  <img
+                    src={item.image}
+                    alt={item.name}
+                    draggable="false"
+                    decoding="async"
+                    class="max-h-[92%] max-w-[92%] w-auto h-auto object-contain drop-shadow-[0_24px_30px_rgba(74,14,27,0.2)]"
+                  />
+                </div>
+                <div
+                  aria-hidden="true"
+                  class={`orbital-shadow pointer-events-none absolute left-1/2 bottom-[1%] w-[62%] h-[8%] rounded-full bg-[#4A0E1B]/45 blur-[14px] ${idx === 0 ? 'orbital-shadow-breath' : '-translate-x-1/2 opacity-30'}`}
+                ></div>
+              </div>
+            ))}
+
+            <span id="orbital-next-hint" class="pointer-events-none hidden sm:inline-flex items-center gap-1 absolute -bottom-2 right-0 text-[10px] font-semibold uppercase tracking-[0.16em] text-[#8A5461] border-b border-[#8A5461]/30 pb-0.5">
+              Next ↗
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Row: Title + Prices + Quick Estimator Actions -->
+      <div class="relative z-30 space-y-4">
+        <div class="border-t border-[#EED5DC] pt-5 space-y-2 max-w-lg">
+          <p id="spotlight-cat" class="text-[11px] font-bold uppercase tracking-[0.18em] text-[#E45570]">
+            {initial.categoryLabel} • {initial.duration} • {initial.downtime}
+          </p>
+          <span class="spotlight-title-mask">
+            <h3 id="spotlight-title" class="font-[family-name:var(--font-display)] font-bold text-3xl min-[400px]:text-4xl sm:text-5xl xl:text-6xl tracking-[-0.04em] leading-[1.02] text-[#4A0E1B] will-change-transform">
+              {initial.shortTitle}
+            </h3>
+          </span>
+          <p id="spotlight-summary" class="text-sm text-[#6F3E49] leading-relaxed">
+            {initial.summary}
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-4 pt-1">
+          <div class="flex items-baseline gap-3 flex-wrap">
+            <div>
+              <span class="text-[10.5px] uppercase tracking-[0.14em] text-[#9A6370] font-semibold block">Paket 3x (-15%)</span>
+              <span id="spotlight-price" class="font-[family-name:var(--font-display)] font-bold text-2xl text-[#4A0E1B] tabular-nums">
+                {initial.pkg3Formatted}
+              </span>
+            </div>
+            <span id="spotlight-single" class="text-xs text-[#8A5461] tabular-nums">Satuan {initial.priceFormatted}</span>
+          </div>
+
+          <button
+            type="button"
+            id="spotlight-book-btn"
+            data-spotlight-id={initial.id}
+            data-magnetic
+            class="btn-sheen inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#4A0E1B] hover:bg-[#E45570] text-white text-xs sm:text-sm font-semibold transition-colors shadow-sm"
+          >
+            <span>Simulasikan &amp; Booking</span>
+            <span aria-hidden="true">→</span>
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<script>
+  import gsap from 'gsap';
+  import { CustomEase } from 'gsap/CustomEase';
+
+  gsap.registerPlugin(CustomEase);
+  const orbitEaseX = CustomEase.create('orbitEaseX', '0.32, 0.04, 0.18, 1');
+  const orbitEaseY = CustomEase.create('orbitEaseY', '0.18, 0.92, 0.28, 1');
+
+  type SpotlightItem = {
+    id: string;
+    name: string;
+    shortTitle: string;
+    categoryLabel: string;
+    duration: string;
+    downtime: string;
+    priceFormatted: string;
+    pkg3Formatted: string;
+    summary: string;
+    image: string;
+    accentBg: string;
+  };
+
+  function initOrbitalSpotlight() {
+    const dataEl = document.getElementById('spotlight-orbital-data');
+    const stage = document.getElementById('orbital-stage');
+    if (!dataEl || !stage) return;
+
+    let items: SpotlightItem[] = [];
+    try { items = JSON.parse(dataEl.textContent || '[]'); } catch { return; }
+    const count = items.length;
+    if (count < 2) return;
+
+    const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    const nodes = Array.from(stage.querySelectorAll<HTMLElement>('.orbital-item'));
+    const tabs = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-spotlight-idx]'));
+    const dots = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-spotlight-dot]'));
+    const titleEl = document.getElementById('spotlight-title');
+    const catEl = document.getElementById('spotlight-cat');
+    const summaryEl = document.getElementById('spotlight-summary');
+    const priceEl = document.getElementById('spotlight-price');
+    const singleEl = document.getElementById('spotlight-single');
+    const bookBtn = document.getElementById('spotlight-book-btn');
+    const glowEl = document.getElementById('spotlight-glow');
+    const prevBtn = document.getElementById('spotlight-prev');
+    const nextBtn = document.getElementById('spotlight-next');
+    const touchArea = document.getElementById('orbital-touch-area');
+    const hintEl = document.getElementById('orbital-next-hint');
+
+    let activeIndex = 0;
+
+    function getRole(slot: number) {
+      if (slot === 0) return 'center';
+      if (slot === 1) return 'preview';
+      if (slot === count - 1) return 'exit';
+      return 'hidden';
+    }
+
+    function getRoleStyle(role: string) {
+      const w = window.innerWidth;
+      const isTiny = w < 420;
+      const isMob = w >= 420 && w < 768;
+      const isTablet = w >= 768 && w < 1024;
+      const isLaptop = w >= 1024 && w < 1280;
+
+      const px = isTiny ? 88 : isMob ? 108 : isTablet ? 98 : isLaptop ? 162 : 210;
+      const py = isTiny ? 56 : isMob ? 64 : isTablet ? 74 : isLaptop ? 94 : 112;
+      const cx = isTiny ? -14 : isMob ? -16 : isTablet ? -16 : -18;
+
+      switch (role) {
+        case 'center':
+          return { x: cx, y: 0, scale: 1, opacity: 1, rotation: 0, zIndex: 20 };
+        case 'preview':
+          return { x: px, y: py, scale: isTiny ? 0.36 : 0.35, opacity: 1, rotation: 6, zIndex: 22 };
+        case 'hidden':
+          return { x: px + (isTiny || isMob ? 72 : 120), y: py + (isTiny || isMob ? 40 : 68), scale: 0.14, opacity: 0, rotation: 10, zIndex: 6 };
+        case 'exit':
+        default:
+          return { x: isTiny ? -92 : isMob ? -115 : -170, y: isTiny ? -98 : isMob ? -120 : -175, scale: 0.5, opacity: 0, rotation: -10, zIndex: 10 };
+      }
+    }
+
+    function applyOrbit(prevIdx: number, instant = false) {
+      nodes.forEach((node, idx) => {
+        const slot = (idx - activeIndex + count) % count;
+        const prevSlot = (idx - prevIdx + count) % count;
+        const role = getRole(slot);
+        const prevRole = getRole(prevSlot);
+
+        const isHiddenTeleport =
+          instant || prefersReduced ||
+          (prevRole === 'exit' && role === 'hidden') ||
+          (prevRole === 'hidden' && role === 'exit') ||
+          (count === 3 && ((prevRole === 'exit' && role === 'preview') || (prevRole === 'preview' && role === 'exit')));
+
+        const target = getRoleStyle(role);
+        node.dataset.role = role;
+        node.style.zIndex = String(target.zIndex);
+        node.style.pointerEvents = role === 'preview' ? 'auto' : 'none';
+        if (role === 'preview') node.setAttribute('title', `Lihat ${items[idx].shortTitle}`);
+        else node.removeAttribute('title');
+
+        const inner = node.querySelector('.orbital-inner');
+        const shadow = node.querySelector('.orbital-shadow');
+        if (inner) inner.classList.toggle('orbital-product-float', role === 'center');
+        if (shadow) {
+          shadow.classList.toggle('orbital-shadow-breath', role === 'center');
+          shadow.classList.toggle('opacity-30', role !== 'center');
+          shadow.classList.toggle('-translate-x-1/2', role !== 'center');
+        }
+
+        gsap.killTweensOf(node);
+        if (isHiddenTeleport) {
+          gsap.set(node, target);
+        } else {
+          gsap.to(node, { x: target.x, duration: 0.78, ease: orbitEaseX, overwrite: false });
+          gsap.to(node, { y: target.y, duration: 0.78, ease: orbitEaseY, overwrite: false });
+          gsap.to(node, { scale: target.scale, rotation: target.rotation, duration: 0.78, ease: 'power3.out', overwrite: false });
+          gsap.to(node, { opacity: target.opacity, duration: role === 'exit' || role === 'hidden' ? 0.42 : 0.6, ease: 'power1.out', overwrite: false });
+        }
+      });
+
+      if (hintEl) {
+        const nextItem = items[(activeIndex + 1) % count];
+        hintEl.textContent = `${nextItem.shortTitle} ↗`;
+      }
+    }
+
+    function updateUi(instant = false) {
+      const item = items[activeIndex];
+      tabs.forEach((btn, i) => {
+        const active = i === activeIndex;
+        btn.setAttribute('aria-selected', String(active));
+        btn.className = 'spotlight-tab shrink-0 whitespace-nowrap text-left px-4 py-2 sm:py-2.5 rounded-full text-xs font-semibold transition-all duration-300 ' +
+          (active ? 'bg-[#4A0E1B] text-white shadow-sm' : 'bg-white/85 text-[#6F3E49] hover:bg-white border border-[#EED5DC]');
+      });
+      dots.forEach((btn, i) => {
+        const pill = btn.querySelector('.spotlight-dot-pill');
+        const active = i === activeIndex;
+        btn.setAttribute('aria-current', active ? 'true' : 'false');
+        if (pill) {
+          pill.className = 'spotlight-dot-pill block h-1.5 rounded-full transition-all duration-300 ' +
+            (active ? 'w-5 sm:w-6 bg-[#4A0E1B]' : 'w-1.5 bg-[#D9B6BF] hover:bg-[#A66A78]');
+        }
+      });
+
+      if (glowEl) glowEl.style.backgroundColor = item.accentBg;
+      if (bookBtn) bookBtn.dataset.spotlightId = item.id;
+
+      const applyText = () => {
+        if (titleEl) titleEl.textContent = item.shortTitle;
+        if (catEl) catEl.textContent = `${item.categoryLabel} • ${item.duration} • ${item.downtime}`;
+        if (summaryEl) summaryEl.textContent = item.summary;
+        if (priceEl) priceEl.textContent = item.pkg3Formatted;
+        if (singleEl) singleEl.textContent = `Satuan ${item.priceFormatted}`;
+      };
+
+      if (instant || prefersReduced) {
+        applyText();
+        return;
+      }
+
+      const tl = gsap.timeline();
+      if (titleEl) tl.to(titleEl, { yPercent: -105, opacity: 0, duration: 0.2, ease: 'power2.in' }, 0);
+      if (catEl) tl.to(catEl, { y: -8, opacity: 0, duration: 0.16, ease: 'power2.in' }, 0);
+      if (summaryEl) tl.to(summaryEl, { opacity: 0, duration: 0.16 }, 0);
+      if (priceEl) tl.to(priceEl, { opacity: 0, y: -4, duration: 0.16 }, 0);
+      tl.add(applyText);
+      if (titleEl) tl.fromTo(titleEl, { yPercent: 105, opacity: 0 }, { yPercent: 0, opacity: 1, duration: 0.56, ease: 'power4.out' });
+      if (catEl) tl.fromTo(catEl, { y: 10, opacity: 0 }, { y: 0, opacity: 1, duration: 0.42, ease: 'power3.out' }, '<0.04');
+      if (summaryEl) tl.fromTo(summaryEl, { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.45, ease: 'power3.out' }, '<0.05');
+      if (priceEl) tl.fromTo(priceEl, { opacity: 0, y: 6 }, { opacity: 1, y: 0, duration: 0.4, ease: 'power3.out' }, '<');
+    }
+
+    function goTo(nextIdx: number) {
+      const normalized = ((nextIdx % count) + count) % count;
+      if (normalized === activeIndex) return;
+      const prev = activeIndex;
+      activeIndex = normalized;
+      applyOrbit(prev, false);
+      updateUi(false);
+    }
+
+    nodes.forEach((node) => {
+      node.addEventListener('click', () => {
+        if (node.dataset.role === 'preview') goTo(activeIndex + 1);
+      });
+    });
+    tabs.forEach((btn) => btn.addEventListener('click', () => goTo(Number(btn.dataset.spotlightIdx || 0))));
+    dots.forEach((btn) => btn.addEventListener('click', () => goTo(Number(btn.dataset.spotlightDot || 0))));
+    if (prevBtn) prevBtn.addEventListener('click', () => goTo(activeIndex - 1));
+    if (nextBtn) nextBtn.addEventListener('click', () => goTo(activeIndex + 1));
+
+    if (bookBtn) {
+      bookBtn.addEventListener('click', () => {
+        const id = bookBtn.dataset.spotlightId || items[0].id;
+        const w = window as unknown as { quickBookTreatment?: (id: string, tier: number) => void };
+        if (typeof w.quickBookTreatment === 'function') w.quickBookTreatment(id, 3);
+      });
+    }
+
+    if (touchArea) {
+      let sx = 0;
+      touchArea.addEventListener('touchstart', (e) => { sx = e.touches[0].clientX; }, { passive: true });
+      touchArea.addEventListener('touchend', (e) => {
+        const dx = e.changedTouches[0].clientX - sx;
+        if (dx < -45) goTo(activeIndex + 1);
+        if (dx > 45) goTo(activeIndex - 1);
+      }, { passive: true });
+    }
+
+    let rTimer: ReturnType<typeof setTimeout> | null = null;
+    window.addEventListener('resize', () => {
+      if (rTimer) clearTimeout(rTimer);
+      rTimer = setTimeout(() => applyOrbit(activeIndex, true), 120);
+    }, { passive: true });
+
+    applyOrbit(0, true);
+    updateUi(true);
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initOrbitalSpotlight, { once: true });
+  } else {
+    initOrbitalSpotlight();
+  }
+</script>
+
+<script type="application/json" id="spotlight-orbital-data" set:html={spotlightDataJson}></script>

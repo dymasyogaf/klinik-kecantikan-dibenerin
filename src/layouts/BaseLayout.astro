@@ -9,6 +9,7 @@ import Navbar from '../components/Navbar.astro';
 import FloatingEstimatorBar from '../components/FloatingEstimatorBar.astro';
 import ProcedureModal from '../components/ProcedureModal.astro';
 import Footer from '../components/Footer.astro';
+
 const {
   page = 'beranda',
   title = CLINIC_CONFIG.ogTitle,
@@ -50,42 +51,50 @@ const clinicSchemaJson = page === 'beranda' ? safeJson({
 }) : null;
 ---
 <!doctype html>
-<html lang="id" class="scroll-smooth">
+<html lang="id">
   <head>
-    <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>{title}</title><meta name="description" content={description} />
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
     <meta name="robots" content={shouldNoIndex ? 'noindex, nofollow' : 'index, follow'} />
     <link rel="canonical" href={pageUrl} />
     {!CLINIC_CONFIG.isDemoMode && <link rel="sitemap" href="/sitemap.xml" />}
-    <meta property="og:site_name" content={CLINIC_CONFIG.brandName} /><meta property="og:type" content="website" />
-    <meta property="og:title" content={title} /><meta property="og:description" content={description} /><meta property="og:url" content={pageUrl} />
-    <meta property="og:image" content={CLINIC_CONFIG.siteUrl + CLINIC_CONFIG.ogImagePath} /><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" />
-    <meta name="twitter:card" content="summary_large_image" /><link rel="icon" type="image/svg+xml" href="/favicon.svg" /><link rel="apple-touch-icon" href={CLINIC_CONFIG.logoPath} />
+    <meta property="og:site_name" content={CLINIC_CONFIG.brandName} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={pageUrl} />
+    <meta property="og:image" content={CLINIC_CONFIG.siteUrl + CLINIC_CONFIG.ogImagePath} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href={CLINIC_CONFIG.logoPath} />
     {clinicSchemaJson && <script type="application/ld+json" set:html={clinicSchemaJson}></script>}
-    <link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=Playfair+Display:ital,wght@0,500;0,600;1,400;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
     <noscript><style>#aurelia-preloader{display:none!important}</style></noscript>
   </head>
-  <body data-page={page} class="antialiased selection:bg-gold/20 selection:text-espresso flex flex-col min-h-screen">
+  <body data-page={page} class="antialiased selection:bg-[#FAD3DF] selection:text-[#4A0E1B] flex flex-col min-h-screen">
+    <div id="scroll-progress" class="scroll-progress-bar" aria-hidden="true"></div>
     <div id="aurelia-top-loader" class="aurelia-top-loader" aria-hidden="true"></div>
     <div id="aurelia-preloader" class="aurelia-preloader" aria-hidden="true">
-      <div class="flex flex-col items-center gap-4 px-6 text-center">
+      <div class="flex flex-col items-center gap-3 px-6 text-center">
         <div class="relative flex items-center justify-center">
-          <span class="aurelia-preloader-ring absolute -inset-2 rounded-full border border-gold/40"></span>
-          <img
-            src={CLINIC_CONFIG.logoPath}
-            alt=""
-            width="64"
-            height="64"
-            decoding="sync"
-            class="relative w-16 h-16 rounded-full object-cover border border-[#C9A46A]/80 shadow-boutique bg-[#231B16]"
-          />
+          <span class="aurelia-preloader-ring absolute -inset-3 rounded-full border border-[#E45570]/35"></span>
+          <span class="font-[family-name:var(--font-display)] font-extrabold text-4xl sm:text-5xl tracking-[-0.05em] text-[#4A0E1B]">
+            {CLINIC_CONFIG.brandShort}
+          </span>
         </div>
-        <div class="leading-none">
-          <span class="font-serif font-bold text-lg tracking-[0.22em] text-espresso block">{CLINIC_CONFIG.brandShort}</span>
-          <span class="text-[9.5px] uppercase tracking-[0.26em] text-cocoa font-semibold block mt-1.5">{CLINIC_CONFIG.brandSub}</span>
-        </div>
-        <div class="w-36 h-[2px] rounded-full bg-hairline overflow-hidden">
+        <span class="text-[9.5px] uppercase tracking-[0.26em] text-[#A06A76] font-semibold">
+          {CLINIC_CONFIG.brandSub}
+        </span>
+        <div class="w-36 h-[2.5px] rounded-full bg-[#F4D9E0] overflow-hidden mt-1">
           <div class="aurelia-preloader-bar"></div>
         </div>
       </div>
@@ -95,8 +104,17 @@ const clinicSchemaJson = page === 'beranda' ? safeJson({
         try {
           var isInternalNav = sessionStorage.getItem('aurelia_nav_pending') === '1';
           sessionStorage.removeItem('aurelia_nav_pending');
+          var navEntries = window.performance && window.performance.getEntriesByType
+            ? window.performance.getEntriesByType('navigation')
+            : [];
+          var isBackForward = navEntries.length > 0 && navEntries[0].type === 'back_forward';
+          var isReload = navEntries.length > 0 && navEntries[0].type === 'reload';
           var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-          if (isInternalNav || reduce) {
+          var skipHeroReplay = !isReload && (isInternalNav || isBackForward);
+          if (skipHeroReplay) {
+            document.documentElement.dataset.internalNav = '1';
+          }
+          if (skipHeroReplay || reduce) {
             var preloader = document.getElementById('aurelia-preloader');
             if (preloader) preloader.remove();
             if (isInternalNav) {
@@ -107,8 +125,21 @@ const clinicSchemaJson = page === 'beranda' ? safeJson({
         } catch (e) {}
       })();
     </script>
-    {CLINIC_CONFIG.isDemoMode && <DemoTopBar />}<Navbar /><main class="flex-1"><slot /></main><ProcedureModal /><FloatingEstimatorBar /><Footer />
+    {CLINIC_CONFIG.isDemoMode && <DemoTopBar />}
+    <Navbar />
+    <main class="flex-1"><slot /></main>
+    <ProcedureModal />
+    <FloatingEstimatorBar />
+    <Footer />
     <script is:inline set:html={clinicConfigScript}></script>
     <script is:inline src="/clinic-app.js"></script>
+    <script>
+      import { initAureliaMotion } from '../scripts/motion';
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initAureliaMotion, { once: true });
+      } else {
+        initAureliaMotion();
+      }
+    </script>
   </body>
 </html>

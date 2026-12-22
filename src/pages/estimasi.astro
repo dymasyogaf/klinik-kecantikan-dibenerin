@@ -16,175 +16,211 @@ const estCategories = [
   title={`Simulator Estimasi Biaya — ${CLINIC_CONFIG.brandName}`}
   description="Hitung simulasi total biaya perawatan dan penghematan paket 1x, 3x, atau 5x sesi secara transparan sebelum berkunjung."
 >
-<section class="pb-28 lg:pb-16">
-      <PageHeader
-        eyebrow="Simulator Investasi Perawatan"
-        titlePrefix="Hitung"
-        titleHighlight="Estimasi Biaya"
-        subtitle="Atur kombinasi treatment dan jumlah sesi secara mandiri untuk melihat total penghematan sebelum reservasi."
-      />
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 space-y-6 sm:space-y-8">
+  <section class="pb-28 lg:pb-20 bg-[#FFF6F8]">
+    <PageHeader
+      eyebrow="Simulator Investasi Perawatan"
+      titlePrefix="Hitung"
+      titleHighlight="Estimasi Biaya"
+      subtitle="Atur kombinasi treatment dan jumlah sesi secara mandiri untuk melihat total penghematan sebelum reservasi."
+    />
 
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-start">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 space-y-6 sm:space-y-8 pt-2">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-10 items-start">
 
-          <!-- Left Builder Panel (7 Cols) -->
-          <div class="lg:col-span-7 space-y-5 sm:space-y-6">
+        <!-- Left Builder Column (7 Cols) -->
+        <div class="lg:col-span-7 space-y-8">
 
-            <!-- Patient Status Toggle -->
-            <div class="bg-white rounded-2xl p-4 sm:p-6 border border-hairline space-y-3">
-              <label class="text-xs font-bold uppercase tracking-wider text-espresso block">Status Kunjungan Pasien</label>
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-3">
-                <button
-                  type="button"
-                  id="status-new-btn"
-                  onclick="setPatientStatus('new')"
-                  class="p-3.5 sm:p-4 rounded-2xl border text-left transition cursor-pointer"
-                >
-                  <div class="flex items-center justify-between gap-2">
-                    <span class="text-xs sm:text-sm font-bold text-espresso">Pasien Baru</span>
-                    <span class="text-[10px] font-bold bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded-full">GRATIS</span>
-                  </div>
-                  <p class="text-xs text-cocoa mt-1 leading-relaxed">Gratis 3D Skin Analyzer &amp; Konsultasi Awal Dokter (Senilai Rp 200.000)</p>
-                </button>
-                <button
-                  type="button"
-                  id="status-returning-btn"
-                  onclick="setPatientStatus('returning')"
-                  class="p-3.5 sm:p-4 rounded-2xl border text-left transition cursor-pointer"
-                >
-                  <div class="flex items-center justify-between gap-2">
-                    <span class="text-xs sm:text-sm font-bold text-espresso">Pasien Lama</span>
-                    <span class="text-[10px] font-bold bg-champagne text-cocoa px-2 py-0.5 rounded-full">Kontrol</span>
-                  </div>
-                  <p class="text-xs text-cocoa mt-1 leading-relaxed">Gratis evaluasi progres &amp; penyesuaian dosis lanjutan</p>
-                </button>
-              </div>
+          <!-- 01. Status Kunjungan (Minimalist Editorial Hairline Selector) -->
+          <div class="space-y-3.5">
+            <div class="flex items-center gap-2.5">
+              <span class="font-[family-name:var(--font-serif)] italic text-sm text-[#E45570]">01</span>
+              <span class="text-[11px] font-bold uppercase tracking-[0.18em] text-[#4A0E1B]">Status Kunjungan Pasien</span>
             </div>
 
-            <!-- Interactive Checklist & Per-Item Session Adjuster -->
-            <div class="bg-white rounded-2xl p-4 sm:p-6 border border-hairline space-y-4">
-              <div class="flex flex-wrap items-center justify-between gap-2">
-                <div>
-                  <h2 class="font-serif text-lg sm:text-xl font-bold text-espresso">Pilih &amp; Sesuaikan Sesi Treatment</h2>
-                  <p class="text-[11px] sm:text-xs text-cocoa mt-0.5">Centang treatment lalu pilih paket sesi (1x / 3x / 5x)</p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <button
+                type="button"
+                id="status-new-btn"
+                onclick="setPatientStatus('new')"
+                class="p-4 sm:p-5 rounded-2xl border text-left transition-all cursor-pointer"
+              >
+                <div class="flex items-center justify-between gap-2">
+                  <span class="font-[family-name:var(--font-display)] text-sm sm:text-base font-bold text-[#4A0E1B]">Pasien Baru</span>
+                  <span class="text-[9.5px] font-bold uppercase tracking-[0.14em] bg-[#4A0E1B] text-[#FAD3DF] px-2.5 py-1 rounded-full">Gratis</span>
                 </div>
-                <div class="flex items-center gap-2">
-                  <span id="est-selected-badge" class="text-[11px] font-bold bg-gold-soft text-gold-dark px-2.5 py-1 rounded-full">1 Dipilih</span>
-                  <button
-                    type="button"
-                    id="est-clear-all-btn"
-                    onclick="clearAllEstimatorSelections()"
-                    class="text-[11px] font-semibold text-cocoa hover:text-espresso underline underline-offset-4 cursor-pointer"
-                  >
-                    Reset
-                  </button>
+                <p class="text-xs text-[#6F3E49] mt-1.5 leading-relaxed">Gratis 3D Skin Analyzer &amp; konsultasi awal dokter (senilai Rp 200.000).</p>
+              </button>
+
+              <button
+                type="button"
+                id="status-returning-btn"
+                onclick="setPatientStatus('returning')"
+                class="p-4 sm:p-5 rounded-2xl border text-left transition-all cursor-pointer"
+              >
+                <div class="flex items-center justify-between gap-2">
+                  <span class="font-[family-name:var(--font-display)] text-sm sm:text-base font-bold text-[#4A0E1B]">Pasien Lama</span>
+                  <span class="text-[9.5px] font-bold uppercase tracking-[0.14em] bg-[#EFE5F7] text-[#4A0E1B] px-2.5 py-1 rounded-full">Kontrol</span>
                 </div>
-              </div>
-
-              <!-- Quick Category Filter Chips -->
-              <div class="flex flex-wrap gap-1.5">
-                {estCategories.map((cat) => (
-                  <button type="button" data-est-cat={cat.key} onclick={`setEstimatorCategory('${cat.key}')`} class="est-cat-btn px-3 py-1.5 rounded-full text-[11px] font-semibold border transition cursor-pointer">{cat.label}</button>
-                ))}
-              </div>
-
-              <div id="estimator-builder-list" class="space-y-3">
-                <!-- Populated dynamically by JS -->
-              </div>
+                <p class="text-xs text-[#6F3E49] mt-1.5 leading-relaxed">Gratis evaluasi progres kulit &amp; penyesuaian dosis lanjutan.</p>
+              </button>
             </div>
-
           </div>
 
-          <!-- Right Sticky Receipt Summary Card (5 Cols) -->
-          <div id="est-receipt-card" class="lg:col-span-5 lg:sticky lg:top-24 scroll-mt-24">
-            <div class="bg-white rounded-2xl p-5 sm:p-7 border border-gold/40 shadow-soft space-y-5">
-              <div class="border-b border-hairline pb-4 flex items-center justify-between gap-2">
+          <!-- 02. Interactive Checklist & Session Builder -->
+          <div class="space-y-4 pt-2 border-t border-[#EED5DC]">
+            <div class="flex flex-wrap items-end justify-between gap-3 pt-4">
+              <div class="space-y-1">
+                <div class="flex items-center gap-2.5">
+                  <span class="font-[family-name:var(--font-serif)] italic text-sm text-[#E45570]">02</span>
+                  <span class="text-[11px] font-bold uppercase tracking-[0.18em] text-[#4A0E1B]">Pilih Treatment</span>
+                </div>
+                <h2 class="font-[family-name:var(--font-display)] text-2xl sm:text-3xl font-bold tracking-[-0.03em] text-[#4A0E1B]">
+                  Sesuaikan Sesi Anda
+                </h2>
+              </div>
+
+              <div class="flex items-center gap-3 text-xs">
+                <span id="est-selected-badge" class="font-bold text-[#E45570] uppercase tracking-[0.1em]">1 Dipilih</span>
+                <span class="text-[#EED5DC]">|</span>
+                <button
+                  type="button"
+                  id="est-clear-all-btn"
+                  onclick="clearAllEstimatorSelections()"
+                  class="font-semibold text-[#6F3E49] hover:text-[#4A0E1B] underline decoration-[#EED5DC] underline-offset-4 cursor-pointer transition-colors"
+                >
+                  Reset
+                </button>
+              </div>
+            </div>
+
+            <!-- Subtle Category Filter Tabs (Single-Row Swipe Rail on Mobile) -->
+            <div class="flex flex-nowrap sm:flex-wrap gap-2 overflow-x-auto sm:overflow-visible no-scrollbar -mx-4 px-4 sm:mx-0 sm:px-0 pb-0.5 sm:pb-0">
+              {estCategories.map((cat) => (
+                <button
+                  type="button"
+                  data-est-cat={cat.key}
+                  onclick={`setEstimatorCategory('${cat.key}')`}
+                  class="est-cat-btn shrink-0 whitespace-nowrap px-3.5 py-2 rounded-full text-xs font-semibold border transition cursor-pointer"
+                >
+                  {cat.label}
+                </button>
+              ))}
+            </div>
+
+            <div id="estimator-builder-list" class="space-y-3 pt-1">
+              <!-- Populated dynamically by JS -->
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Right Sticky Luxury Boutique Receipt (5 Cols) -->
+        <div id="est-receipt-card" class="lg:col-span-5 lg:sticky lg:top-32 scroll-mt-32">
+          <div class="bg-white rounded-3xl overflow-hidden border border-[#EED5DC] shadow-[0_24px_56px_-26px_rgba(74,14,27,0.22)]">
+
+            <!-- Soft Blush Boutique Header Band -->
+            <div class="bg-gradient-to-br from-[#FCE8EE] via-[#FFF4F6] to-[#F4ECFC] px-6 sm:px-7 py-6 border-b border-[#EED5DC]">
+              <div class="flex items-start justify-between gap-3">
                 <div>
-                  <span class="text-[10px] font-bold uppercase tracking-[0.2em] text-gold-dark block">Rincian Estimasi</span>
-                  <h3 class="font-serif text-xl sm:text-2xl font-bold text-espresso">Ringkasan Biaya</h3>
+                  <span class="text-[10px] font-bold uppercase tracking-[0.2em] text-[#E45570] block">Rincian Estimasi</span>
+                  <h3 class="font-[family-name:var(--font-display)] text-2xl sm:text-3xl font-bold tracking-[-0.03em] text-[#4A0E1B] mt-1">
+                    Ringkasan Biaya
+                  </h3>
                 </div>
-                <div class="flex items-center gap-1.5 shrink-0">
-                  <span id="est-savings-pct-badge" class="hidden text-[10px] font-bold bg-emerald-100 text-emerald-800 px-2.5 py-1 rounded-full">Hemat 15%</span>
-                  <span class="text-xs font-mono text-cocoa bg-ivory px-2.5 py-1 rounded-lg border border-hairline">{CLINIC_CONFIG.brandShort}</span>
+                <div class="flex flex-col items-end gap-1.5 shrink-0">
+                  <span class="font-[family-name:var(--font-display)] font-extrabold text-sm tracking-[-0.04em] text-[#4A0E1B]">
+                    {CLINIC_CONFIG.brandShort}
+                  </span>
+                  <span id="est-savings-pct-badge" class="hidden text-[10px] font-bold bg-[#4A0E1B] text-[#FAD3DF] px-2.5 py-0.5 rounded-full tracking-wide">
+                    Hemat 15%
+                  </span>
                 </div>
               </div>
 
-              <!-- Patient Benefit Note -->
-              <div id="est-patient-benefit" class="bg-emerald-50 border border-emerald-200 rounded-2xl p-3 text-xs text-emerald-900 font-medium">
-                ✓ Termasuk Gratis 3D Skin Analyzer &amp; Konsultasi Awal Dokter
+              <!-- Cohesive Blush/Lilac Benefit Strip (zero jarring mint green!) -->
+              <div id="est-patient-benefit" class="mt-4 pt-3.5 border-t border-[#4A0E1B]/10 text-xs text-[#4A0E1B] font-medium flex items-start gap-2">
+                <span class="text-[#E45570] font-bold">✦</span>
+                <span>Termasuk Gratis 3D Skin Analyzer &amp; Konsultasi Awal Dokter</span>
               </div>
+            </div>
 
+            <!-- Body -->
+            <div class="p-6 sm:p-7 space-y-5">
               <!-- Itemized List -->
               <div id="est-receipt-items" class="space-y-3 max-h-64 overflow-y-auto pr-1">
                 <!-- Populated by JS -->
               </div>
 
-              <!-- Totals -->
-              <div class="border-t border-dashed border-hairline pt-4 space-y-2 text-sm">
-                <div class="flex items-center justify-between text-cocoa">
-                  <span>Subtotal Harga Normal</span>
-                  <span id="est-subtotal-normal">Rp 0</span>
+              <!-- Totals Ledger -->
+              <div class="border-t border-dashed border-[#DFC2CA] pt-4 space-y-2.5 text-sm">
+                <div class="flex items-center justify-between text-[#6F3E49]">
+                  <span>Subtotal Normal</span>
+                  <span id="est-subtotal-normal" class="tabular-nums">Rp 0</span>
                 </div>
-                <div class="flex items-center justify-between text-emerald-700 font-semibold">
-                  <span>Hemat Diskon Paket Sesi</span>
-                  <span id="est-total-savings">- Rp 0</span>
+                <div class="flex items-center justify-between text-[#E45570] font-semibold">
+                  <span>Hemat Diskon Paket</span>
+                  <span id="est-total-savings" class="tabular-nums">- Rp 0</span>
                 </div>
-                <div class="flex items-center justify-between text-cocoa text-xs">
-                  <span>Estimasi Durasi Perawatan</span>
-                  <span id="est-total-duration">0 Menit</span>
+                <div class="flex items-center justify-between text-[#8A5A65] text-xs">
+                  <span>Estimasi Durasi</span>
+                  <span id="est-total-duration" class="tabular-nums">0 Menit</span>
                 </div>
-                <div class="pt-3 border-t border-hairline flex items-baseline justify-between gap-2">
-                  <span class="font-bold text-espresso">Estimasi Total Investasi</span>
-                  <span id="est-grand-total" data-numeric-price="0" class="text-2xl font-bold text-gold-dark">Rp 0</span>
+
+                <div class="pt-4 mt-2 border-t border-[#EED5DC] flex items-baseline justify-between gap-2">
+                  <span class="text-xs font-bold uppercase tracking-[0.14em] text-[#6F3E49]">Total Estimasi</span>
+                  <span id="est-grand-total" data-numeric-price="0" class="font-[family-name:var(--font-display)] text-3xl font-bold tracking-[-0.03em] text-[#4A0E1B] tabular-nums">
+                    Rp 0
+                  </span>
                 </div>
               </div>
 
-              <p class="text-[11px] text-cocoa leading-relaxed">
-                *Estimasi biaya bersifat transparan dan dapat disesuaikan kembali setelah analisa kulit bersama dokter di klinik.
+              <p class="text-[11px] text-[#8A5A65] leading-relaxed">
+                *Estimasi dapat disesuaikan kembali setelah analisa kulit bersama dokter di klinik.
               </p>
 
               <button
                 type="button"
                 onclick="navigateTo('reservasi')"
-                class="btn-luxury w-full bg-[#1E1815] hover:bg-gold-dark text-white font-semibold text-sm py-4 px-5 rounded-full transition shadow-soft flex items-center justify-center gap-2 cursor-pointer"
+                class="btn-sheen w-full bg-[#4A0E1B] hover:bg-[#E45570] text-white font-semibold text-sm py-4 px-5 rounded-full transition-colors shadow-[0_14px_30px_-14px_rgba(74,14,27,0.45)] flex items-center justify-center gap-2 cursor-pointer"
               >
-                <span>Kunci Estimasi &amp; Lanjut Booking WA</span>
-                <span>→</span>
+                <span>Kunci Estimasi &amp; Booking WA</span>
+                <span aria-hidden="true">→</span>
               </button>
             </div>
+
           </div>
-
         </div>
 
-      </div>
-    </section>
-
-    <!-- Mobile Sticky Live Summary Bar (tampil di mobile saat struk belum terlihat di layar) -->
-    <div id="est-mobile-sticky-bar" class="est-mobile-bar fixed bottom-3 inset-x-3 z-30 lg:hidden">
-      <div class="bg-[#1E1815] text-white rounded-2xl p-3 shadow-float border border-gold/40 flex items-center justify-between gap-2.5">
-        <div class="min-w-0">
-          <div class="flex items-center gap-1.5 flex-wrap">
-            <span id="est-mobile-count" class="text-[10.5px] font-bold bg-gold text-white px-2 py-0.5 rounded-full">1 Treatment</span>
-            <span id="est-mobile-savings" class="text-[10.5px] text-emerald-300 font-semibold hidden">Hemat Rp 0</span>
-          </div>
-          <p id="est-mobile-total" data-numeric-price="0" class="text-base font-bold text-white mt-0.5 leading-tight">Rp 0</p>
-        </div>
-        <div class="flex items-center gap-1.5 shrink-0">
-          <button
-            type="button"
-            onclick="scrollToEstimatorReceipt()"
-            class="min-h-10 bg-white/15 hover:bg-white/25 text-white font-semibold text-xs px-3 py-2 rounded-full transition cursor-pointer"
-          >
-            Rincian ↓
-          </button>
-          <button
-            type="button"
-            onclick="navigateTo('reservasi')"
-            class="min-h-10 bg-gold hover:bg-gold-dark text-white font-semibold text-xs px-3.5 py-2 rounded-full transition cursor-pointer"
-          >
-            Booking →
-          </button>
-        </div>
       </div>
     </div>
+  </section>
+
+  <!-- Mobile Sticky Live Summary Bar (Frosted Blush Glass) -->
+  <div id="est-mobile-sticky-bar" class="est-mobile-bar fixed bottom-[max(0.75rem,env(safe-area-inset-bottom))] inset-x-3 z-30 lg:hidden">
+    <div class="bg-[#FFF8FA]/92 backdrop-blur-xl rounded-full pl-4 pr-2 py-2 shadow-[0_18px_40px_-16px_rgba(74,14,27,0.3)] border border-[#4A0E1B]/12 flex items-center justify-between gap-2.5">
+      <div class="min-w-0 leading-tight">
+        <div class="flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-[0.1em] whitespace-nowrap">
+          <span id="est-mobile-count" class="text-[#E45570] font-bold">1 Treatment</span>
+          <span id="est-mobile-savings" class="text-[#6F3E49] normal-case tracking-normal hidden">Hemat Rp 0</span>
+        </div>
+        <p id="est-mobile-total" data-numeric-price="0" class="font-[family-name:var(--font-display)] text-base font-bold text-[#4A0E1B] mt-0.5 leading-none tabular-nums">Rp 0</p>
+      </div>
+      <div class="flex items-center gap-1.5 shrink-0">
+        <button
+          type="button"
+          onclick="scrollToEstimatorReceipt()"
+          class="px-3 py-2 rounded-full text-[#4A0E1B] hover:bg-[#FCE8EE] font-semibold text-xs transition cursor-pointer"
+        >
+          Rincian ↓
+        </button>
+        <button
+          type="button"
+          onclick="navigateTo('reservasi')"
+          class="bg-[#4A0E1B] hover:bg-[#E45570] text-white font-semibold text-xs px-4 py-2.5 rounded-full transition cursor-pointer"
+        >
+          Booking →
+        </button>
+      </div>
+    </div>
+  </div>
 </BaseLayout>

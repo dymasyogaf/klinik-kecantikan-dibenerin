@@ -67,7 +67,7 @@ function updateDotIndicators(btnSelector, pillSelector, isActiveFn, maxActiveIdx
     if (!pill) return;
     const active = Boolean(isActiveFn(btn, idx));
     pill.classList.toggle('w-6', active);
-    pill.classList.toggle('bg-[#1E1815]', active);
+    pill.classList.toggle('bg-[#4A0E1B]', active);
     pill.classList.toggle('w-2', !active);
     pill.classList.toggle('bg-hairline', !active);
   });
@@ -382,17 +382,16 @@ function renderHomeConcernGrid() {
     return `
       <article class="luxury-card bg-white rounded-2xl overflow-hidden border ${isSelected ? 'border-gold ring-2 ring-gold/25' : 'border-hairline'} flex flex-col justify-between">
         <div>
-          <div class="relative aspect-[16/10] bg-champagne overflow-hidden">
+          <div class="relative aspect-[4/3] overflow-hidden flex items-center justify-center p-6" style="background-color: ${escapeHtml(t.accentBg || '#FCE8EE')};">
             <img data-fallback="/image-fallback.svg"
               src="${escapeHtml(t.image)}"
               alt="${escapeHtml(t.name)}"
               loading="lazy"
               decoding="async"
-              class="card-img w-full h-full object-cover object-center"
+              class="editorial-float product-drop-sm h-[86%] w-auto max-w-[78%] object-contain"
             />
-            <div class="absolute inset-0 bg-gradient-to-t from-[#1E1815]/55 via-transparent to-transparent"></div>
-            <span class="absolute top-3.5 left-3.5 text-[10px] font-bold uppercase tracking-wider text-white bg-[#1E1815]/85 px-3 py-1 rounded-full border border-white/15">${escapeHtml(t.categoryLabel)}</span>
-            <span class="absolute bottom-3 left-3.5 text-[11px] font-medium text-white/95 bg-black/50 px-2.5 py-0.5 rounded-full">${escapeHtml(t.duration)} • ${escapeHtml(t.downtime)}</span>
+            <span class="absolute top-3.5 left-3.5 text-[9.5px] font-bold uppercase tracking-[0.14em] text-[#4A0E1B] bg-white/85 backdrop-blur-sm px-2.5 py-1 rounded-full border border-[#4A0E1B]/10">${escapeHtml(t.categoryLabel)}</span>
+            <span class="absolute bottom-3 left-3.5 text-[10.5px] font-semibold text-[#6F3E49]">${escapeHtml(t.duration)} • ${escapeHtml(t.downtime)}</span>
           </div>
 
           <div class="p-6 pb-4 space-y-2.5">
@@ -408,7 +407,7 @@ function renderHomeConcernGrid() {
               <span class="text-sm font-bold text-espresso">${formatRupiah(t.singlePrice)}</span>
             </div>
             <div class="text-right">
-              <span class="text-[10px] font-bold text-emerald-800 bg-emerald-100/90 px-2 py-0.5 rounded-full">Paket 3x Hemat 15%</span>
+              <span class="text-[10px] font-bold text-[#4A0E1B] bg-[#FCE4EC] px-2 py-0.5 rounded-full">Paket 3x Hemat 15%</span>
               <span class="text-base font-bold text-gold-dark block mt-0.5">${formatRupiah(pkg3.perVisit)}<span class="text-[11px] font-normal text-cocoa">/sesi</span></span>
             </div>
           </div>
@@ -427,7 +426,7 @@ function renderHomeConcernGrid() {
               data-action="toggle-treatment"
               data-id="${idAttr}"
               data-tier="3"
-              class="btn-luxury px-3 py-2.5 rounded-full text-xs font-semibold ${isSelected ? 'bg-gold text-white hover:bg-gold-dark' : 'bg-[#1E1815] text-white hover:bg-gold-dark'}"
+              class="btn-luxury px-3 py-2.5 rounded-full text-xs font-semibold ${isSelected ? 'bg-gold text-white hover:bg-gold-dark' : 'bg-[#4A0E1B] text-white hover:bg-gold-dark'}"
             >
               ${isSelected ? '✓ Di Estimasi' : '+ Pilih Paket'}
             </button>
@@ -461,7 +460,7 @@ function matchesSkinMatcher(treatment) {
 }
 
 function syncSkinMatcherButtons() {
-  const activeCls = ['bg-[#1E1815]', 'text-white', 'border-[#1E1815]'];
+  const activeCls = ['bg-[#4A0E1B]', 'text-white', 'border-[#4A0E1B]'];
   const inactiveCls = ['bg-ivory', 'text-espresso', 'border-hairline'];
   toggleButtonGroup('.matcher-concern-btn', (btn) => btn.dataset.matchConcern === skinMatcherState.concern, activeCls, inactiveCls);
   toggleButtonGroup('.matcher-downtime-btn', (btn) => btn.dataset.matchDowntime === skinMatcherState.downtime, activeCls, inactiveCls);
@@ -572,11 +571,11 @@ function syncCatalogPackageTierUI() {
 
     const sub = btn.querySelector('.pkg-sub');
     if (sub) {
-      sub.classList.remove('text-gold-dark', 'text-emerald-700', 'text-[#DFC9A6]', 'text-emerald-300');
+      sub.classList.remove('text-gold-dark', 'text-[#E45570]', 'text-[#FAD3DF]', 'text-[#FAD3DF]');
       if (btnTier === 3) {
-        sub.classList.add(isActive ? 'text-[#DFC9A6]' : 'text-gold-dark');
+        sub.classList.add(isActive ? 'text-[#FAD3DF]' : 'text-gold-dark');
       } else if (btnTier === 5) {
-        sub.classList.add(isActive ? 'text-emerald-300' : 'text-emerald-700');
+        sub.classList.add(isActive ? 'text-[#FAD3DF]' : 'text-[#E45570]');
       }
     }
   });
@@ -592,7 +591,7 @@ function syncCatalogCategoryButtons() {
   toggleButtonGroup(
     '.catalog-cat-btn',
     (btn) => btn.dataset.cat === appState.catalogCategory,
-    ['bg-[#1E1815]', 'text-white', 'border-[#1E1815]'],
+    ['bg-[#4A0E1B]', 'text-white', 'border-[#4A0E1B]'],
     ['bg-white', 'text-espresso', 'border-hairline', 'hover:border-gold']
   );
 }
@@ -605,7 +604,7 @@ function setCatalogCategory(catKey) {
 
 function renderPriceBadgeHtml(cost, animatePrices) {
   if (cost.savings > 0) {
-    return `<span class="inline-block text-[10.5px] sm:text-[11px] font-bold text-emerald-800 bg-emerald-100 px-2 sm:px-2.5 py-0.5 rounded-full ${animatePrices ? 'badge-pop' : ''}">Hemat ${formatRupiah(cost.savings)}</span>
+    return `<span class="inline-block text-[10.5px] sm:text-[11px] font-bold text-[#4A0E1B] bg-[#FCE4EC] px-2 sm:px-2.5 py-0.5 rounded-full ${animatePrices ? 'badge-pop' : ''}">Hemat ${formatRupiah(cost.savings)}</span>
        <p class="text-[10.5px] sm:text-[11px] text-gold-dark font-semibold mt-0.5">${formatRupiah(cost.perVisit)} / sesi</p>`;
   }
   return `<span class="inline-block text-[10.5px] sm:text-[11px] font-medium text-cocoa bg-champagne px-2 sm:px-2.5 py-0.5 rounded-full">Harga Normal</span>`;
@@ -734,19 +733,19 @@ function renderCatalogGrid(forceRebuild = false, animatePrices = false) {
               data-action="open-modal"
               data-id="${idAttr}"
               aria-label="Lihat detail ${escapeHtml(t.name)}"
-              class="relative w-24 h-24 sm:w-full sm:h-auto sm:aspect-[16/9] rounded-xl sm:rounded-none bg-champagne overflow-hidden shrink-0 cursor-pointer block text-left"
+              style="background-color: ${escapeHtml(t.accentBg || '#FCE8EE')};"
+              class="group relative w-24 h-24 sm:w-full sm:h-auto sm:aspect-[16/9] rounded-xl sm:rounded-none overflow-hidden shrink-0 cursor-pointer flex items-center justify-center p-2.5 sm:p-5 text-left"
             >
               <img data-fallback="/image-fallback.svg"
                 src="${escapeHtml(t.image)}"
                 alt="${escapeHtml(t.name)}"
                 loading="lazy"
                 decoding="async"
-                class="card-img w-full h-full object-cover object-center"
+                class="editorial-float product-drop-sm h-[90%] w-auto max-w-[85%] object-contain"
               />
-              <div class="hidden sm:block absolute inset-0 bg-gradient-to-t from-[#1E1815]/55 via-transparent to-transparent"></div>
-              <span class="hidden sm:inline-block absolute top-3.5 left-3.5 text-[10.5px] font-bold uppercase tracking-wider text-white bg-[#1E1815]/85 px-3 py-1 rounded-full border border-white/15">${escapeHtml(t.categoryLabel)}</span>
-              ${matcherActive ? `<span class="hidden sm:inline-block absolute top-3.5 right-3.5 text-[10.5px] font-bold text-[#1E1815] bg-[#DFC9A6] px-2.5 py-1 rounded-full shadow-sm">✦ Paling Cocok</span>` : ''}
-              <div class="hidden sm:flex absolute bottom-3 left-3.5 items-center gap-2 text-[11px] font-medium text-white/95 bg-black/50 px-2.5 py-0.5 rounded-full">
+              <span class="hidden sm:inline-block absolute top-3.5 left-3.5 text-[9.5px] font-bold uppercase tracking-[0.14em] text-[#4A0E1B] bg-white/85 backdrop-blur-sm px-2.5 py-1 rounded-full border border-[#4A0E1B]/10">${escapeHtml(t.categoryLabel)}</span>
+              ${matcherActive ? `<span class="hidden sm:inline-block absolute top-3.5 right-3.5 text-[10px] font-bold text-white bg-[#E45570] px-2.5 py-1 rounded-full shadow-sm">✦ Paling Cocok</span>` : ''}
+              <div class="hidden sm:flex absolute bottom-3 left-3.5 items-center gap-1.5 text-[10.5px] font-semibold text-[#6F3E49]">
                 <span>${escapeHtml(t.duration)}</span>
                 <span>•</span>
                 <span>${escapeHtml(t.downtime)}</span>
@@ -756,7 +755,7 @@ function renderCatalogGrid(forceRebuild = false, animatePrices = false) {
             <div class="min-w-0 flex-1 sm:p-6 sm:pb-3 space-y-1.5 sm:space-y-2">
               <div class="flex sm:hidden flex-wrap items-center gap-1.5">
                 <span class="text-[10px] font-bold uppercase tracking-wider text-gold-dark bg-gold-soft px-2 py-0.5 rounded-full">${escapeHtml(t.categoryLabel)}</span>
-                ${matcherActive ? `<span class="text-[10px] font-bold text-[#1E1815] bg-[#DFC9A6] px-2 py-0.5 rounded-full">✦ Cocok</span>` : ''}
+                ${matcherActive ? `<span class="text-[10px] font-bold text-[#4A0E1B] bg-[#FAD3DF] px-2 py-0.5 rounded-full">✦ Cocok</span>` : ''}
               </div>
               <h3 class="font-serif text-lg sm:text-2xl font-bold text-espresso leading-snug">
                 <button type="button" data-action="open-modal" data-id="${idAttr}" class="text-left hover:text-gold-dark transition cursor-pointer">
@@ -815,7 +814,7 @@ function renderCatalogGrid(forceRebuild = false, animatePrices = false) {
               data-action="quick-book"
               data-id="${idAttr}"
               data-tier="${tier}"
-              class="btn-luxury min-h-11 px-3 py-2.5 rounded-full bg-[#1E1815] hover:bg-gold-dark text-white text-xs font-semibold cursor-pointer"
+              class="btn-luxury min-h-11 px-3 py-2.5 rounded-full bg-[#4A0E1B] hover:bg-gold-dark text-white text-xs font-semibold cursor-pointer"
             >
               Booking WA →
             </button>
@@ -830,9 +829,9 @@ function initCatalogStickyBar() {
   const stickyBar = document.getElementById('catalog-sticky-bar');
   if (!stickyBar) return;
   observeStickyBar('catalog-pkg-sentinel', (entry) => {
-    const passed = !entry.isIntersecting && entry.boundingClientRect.top < 80;
+    const passed = !entry.isIntersecting && entry.boundingClientRect.top < 120;
     stickyBar.classList.toggle('is-visible', passed);
-  }, { threshold: 0, rootMargin: '-80px 0px 0px 0px' });
+  }, { threshold: 0, rootMargin: '-120px 0px 0px 0px' });
 }
 
 // =========================================================================
@@ -845,7 +844,7 @@ function syncEstimatorCategoryButtons() {
   toggleButtonGroup(
     '.est-cat-btn',
     (btn) => btn.dataset.estCat === activeEstCategory,
-    ['bg-[#1E1815]', 'text-white', 'border-[#1E1815]'],
+    ['bg-[#4A0E1B]', 'text-white', 'border-[#4A0E1B]'],
     ['bg-ivory', 'text-espresso', 'border-hairline']
   );
 }
@@ -901,8 +900,8 @@ function syncPatientStatusUI() {
   const newBtn = document.getElementById('status-new-btn');
   const retBtn = document.getElementById('status-returning-btn');
   const benefitEl = document.getElementById('est-patient-benefit');
-  const activeCls = ['border-gold', 'bg-gold-soft/60', 'ring-1', 'ring-gold/30'];
-  const inactiveCls = ['border-hairline', 'bg-white', 'hover:border-gold/50'];
+  const activeCls = ['border-[#4A0E1B]/45', 'bg-[#FCE8EE]/70', 'shadow-sm'];
+  const inactiveCls = ['border-[#EED5DC]', 'bg-white/80', 'hover:bg-white', 'hover:border-[#4A0E1B]/25'];
 
   if (newBtn && retBtn) {
     const isNew = appState.patientStatus === 'new';
@@ -918,8 +917,8 @@ function syncPatientStatusUI() {
 
   if (benefitEl) {
     benefitEl.textContent = appState.patientStatus === 'new'
-      ? '✓ Termasuk Gratis 3D Skin Analyzer & Konsultasi Awal Dokter'
-      : '✓ Termasuk Gratis Evaluasi Progres & Penyesuaian Dosis Lanjutan';
+      ? '✦ Termasuk Gratis 3D Skin Analyzer & Konsultasi Awal Dokter'
+      : '✦ Termasuk Gratis Evaluasi Progres & Penyesuaian Dosis Lanjutan';
   }
 }
 
@@ -958,27 +957,30 @@ function renderEstimatorPage() {
       const idAttr = escapeHtml(t.id);
 
       return `
-        <div class="rounded-2xl p-3.5 sm:p-4 border transition ${isSelected ? 'border-gold bg-gold-soft/35 ring-1 ring-gold/25' : 'border-hairline bg-ivory/60 hover:border-gold/50'}">
-          <div class="flex items-start justify-between gap-2.5 sm:gap-3">
+        <div class="rounded-2xl p-4 sm:p-5 border transition-all ${isSelected ? 'border-[#4A0E1B]/30 bg-white shadow-[0_14px_30px_-22px_rgba(74,14,27,0.28)]' : 'border-[#EED5DC] bg-white/70 hover:bg-white hover:border-[#4A0E1B]/20'}">
+          <div class="flex items-start justify-between gap-3">
             <button
               type="button"
               data-action="toggle-treatment"
               data-id="${idAttr}"
               data-tier="${activeTier}"
-              class="flex items-start gap-3 text-left flex-1 min-w-0 cursor-pointer"
+              class="flex items-center gap-3 text-left flex-1 min-w-0 cursor-pointer"
             >
-              <span class="w-6 h-6 mt-0.5 rounded-lg border flex items-center justify-center shrink-0 text-xs font-bold transition ${isSelected ? 'bg-[#1E1815] border-[#1E1815] text-white badge-pop' : 'bg-white border-cocoa/35 text-transparent'}">
+              <span class="w-5 h-5 rounded-md border flex items-center justify-center shrink-0 text-[11px] font-bold transition ${isSelected ? 'bg-[#4A0E1B] border-[#4A0E1B] text-white badge-pop' : 'bg-white border-[#C9A4AF] text-transparent'}">
                 ✓
               </span>
+              <span class="hidden sm:flex w-11 h-12 rounded-xl items-center justify-center p-1.5 shrink-0" style="background-color: ${escapeHtml(t.accentBg || '#FCE8EE')};">
+                <img src="${escapeHtml(t.image)}" alt="" aria-hidden="true" loading="lazy" class="max-h-full w-auto object-contain" />
+              </span>
               <div class="min-w-0">
-                <p class="font-serif font-bold text-sm sm:text-base text-espresso leading-snug">${escapeHtml(t.name)}</p>
+                <p class="font-[family-name:var(--font-display)] font-bold text-sm sm:text-base text-[#4A0E1B] leading-snug tracking-[-0.015em]">${escapeHtml(t.name)}</p>
                 <p class="text-[11px] text-cocoa mt-0.5">${escapeHtml(t.categoryLabel)} • ${escapeHtml(t.duration)}</p>
                 <p class="text-[11px] text-cocoa/80 mt-0.5">Satuan ${formatRupiah(t.singlePrice)}</p>
               </div>
             </button>
             <div class="text-right shrink-0">
               <p class="text-sm sm:text-base font-bold ${isSelected ? 'text-gold-dark' : 'text-espresso'}">${formatRupiah(isSelected ? cost.finalTotal : t.singlePrice)}</p>
-              ${isSelected && cost.savings > 0 ? `<span class="inline-block text-[10px] font-bold text-emerald-800 bg-emerald-100 px-2 py-0.5 rounded-full mt-0.5">Hemat ${formatRupiah(cost.savings)}</span>` : ''}
+              ${isSelected && cost.savings > 0 ? `<span class="inline-block text-[10px] font-bold text-[#4A0E1B] bg-[#FCE4EC] px-2 py-0.5 rounded-full mt-0.5">Hemat ${formatRupiah(cost.savings)}</span>` : ''}
             </div>
           </div>
 
@@ -998,7 +1000,7 @@ function renderEstimatorPage() {
                       data-action="set-est-tier"
                       data-id="${idAttr}"
                       data-tier="${tierOpt}"
-                      class="min-h-10 px-2 py-1.5 rounded-xl text-[11px] font-semibold border transition cursor-pointer ${activeBtn ? 'bg-[#1E1815] text-white border-[#1E1815] shadow-sm' : 'bg-white text-espresso border-hairline hover:border-gold'}"
+                      class="min-h-10 px-2 py-1.5 rounded-xl text-[11px] font-semibold border transition cursor-pointer ${activeBtn ? 'bg-[#4A0E1B] text-white border-[#4A0E1B] shadow-sm' : 'bg-white text-espresso border-hairline hover:border-gold'}"
                     >
                       ${label}
                     </button>
@@ -1029,7 +1031,7 @@ function renderEstimatorPage() {
           </div>
           <div class="text-right shrink-0">
             <p class="text-xs font-bold text-espresso">${formatRupiah(cost.finalTotal)}</p>
-            ${cost.savings > 0 ? `<p class="text-[10px] text-emerald-700 font-semibold">-${formatRupiah(cost.savings)}</p>` : ''}
+            ${cost.savings > 0 ? `<p class="text-[10px] text-[#E45570] font-semibold">-${formatRupiah(cost.savings)}</p>` : ''}
           </div>
           <button
             type="button"
@@ -1146,8 +1148,8 @@ function renderReservationPage() {
   toggleButtonGroup(
     '.book-doc-btn',
     (btn) => btn.dataset.bookDoc === appState.selectedDoctor,
-    ['border-gold', 'bg-gold-soft/60', 'ring-1', 'ring-gold/30'],
-    ['border-hairline', 'bg-white', 'hover:border-gold/50']
+    ['border-[#4A0E1B]/45', 'bg-[#FCE8EE]/70', 'shadow-sm'],
+    ['border-[#EED5DC]', 'bg-white/80', 'hover:bg-white', 'hover:border-[#4A0E1B]/25']
   );
 
   toggleButtonGroup(
@@ -1774,13 +1776,13 @@ function initApp() {
     toggleButtonGroup(
       '.nav-link',
       (link) => link.dataset.nav === appState.currentPage,
-      ['bg-[#231B16]', 'text-[#FAF7F2]'],
-      ['text-[#6A5B53]']
+      ['is-active', 'bg-[#4A0E1B]', 'text-white'],
+      ['text-[#5C2230]']
     );
     toggleButtonGroup(
       '.mobile-nav-link',
       (link) => link.dataset.mobileNav === appState.currentPage,
-      ['bg-[#231B16]', 'text-[#FAF7F2]'],
+      ['is-active', 'bg-[#4A0E1B]', 'text-white'],
       []
     );
 
@@ -1796,7 +1798,7 @@ function initApp() {
       if (link && !event.defaultPrevented && event.button === 0 && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) {
         const href = link.getAttribute('href') || '';
         if (href.startsWith('/') && !href.startsWith('//') && link.target !== '_blank') {
-          const targetPath = href.split('?')[0].replace(/\/+$/, '') || '/';
+          const targetPath = href.split('#')[0].split('?')[0].replace(/\/+$/, '') || '/';
           const currentPath = location.pathname.replace(/\/+$/, '') || '/';
           if (targetPath !== currentPath) startTopLoader();
         }

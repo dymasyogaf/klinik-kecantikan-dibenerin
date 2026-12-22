@@ -1,56 +1,55 @@
-  <div id="procedure-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-proc-title" class="proc-backdrop fixed inset-0 bg-espresso/60 z-50 hidden items-end sm:items-center justify-center p-0 sm:p-4">
-    <div class="proc-sheet bg-ivory rounded-t-3xl sm:rounded-2xl max-w-lg w-full p-5 pt-3 sm:p-7 border-t sm:border border-hairline shadow-boutique space-y-5 max-h-[88vh] sm:max-h-[90vh] overflow-y-auto">
-      <!-- Mobile Bottom-Sheet Drag Handle -->
-      <div class="sm:hidden flex justify-center pb-1" aria-hidden="true">
-        <span class="w-10 h-1 rounded-full bg-espresso/20"></span>
-      </div>
+<div id="procedure-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-proc-title" class="proc-backdrop fixed inset-0 bg-[#330812]/55 backdrop-blur-xs z-50 hidden items-end sm:items-center justify-center p-0 sm:p-4">
+  <div class="proc-sheet bg-[#FFF8FA] rounded-t-3xl sm:rounded-3xl max-w-lg w-full p-5 pt-3 sm:p-7 pb-[max(1.25rem,env(safe-area-inset-bottom))] border-t sm:border border-[#EED5DC] shadow-boutique space-y-5 max-h-[88vh] sm:max-h-[90vh] overflow-y-auto">
+    <!-- Mobile Bottom-Sheet Drag Handle -->
+    <div class="sm:hidden flex justify-center pb-1" aria-hidden="true">
+      <span class="w-10 h-1 rounded-full bg-[#4A0E1B]/20"></span>
+    </div>
 
-      <div class="flex items-start justify-between gap-4 border-b border-hairline pb-4">
-        <div>
-          <span id="modal-proc-cat" class="text-[11px] font-bold uppercase tracking-wider text-gold-dark bg-gold-soft px-2.5 py-0.5 rounded-full">Kategori</span>
-          <h3 id="modal-proc-title" class="font-serif text-xl sm:text-2xl font-bold text-espresso mt-2">Nama Treatment</h3>
-        </div>
-        <button id="modal-close-btn" type="button" onclick="closeProcedureModal()" aria-label="Tutup detail prosedur" class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-white border border-hairline flex items-center justify-center text-espresso hover:bg-champagne shrink-0 cursor-pointer">✕</button>
+    <div class="flex items-start justify-between gap-4 border-b border-[#EED5DC] pb-4">
+      <div>
+        <span id="modal-proc-cat" class="text-[10.5px] font-bold uppercase tracking-[0.16em] text-[#E45570]">Kategori</span>
+        <h3 id="modal-proc-title" class="font-[family-name:var(--font-display)] text-xl sm:text-2xl font-bold text-[#4A0E1B] mt-1 tracking-[-0.02em]">Nama Treatment</h3>
       </div>
+      <button id="modal-close-btn" type="button" onclick="closeProcedureModal()" aria-label="Tutup detail prosedur" class="w-10 h-10 rounded-full bg-white border border-[#EED5DC] flex items-center justify-center text-[#4A0E1B] hover:bg-[#4A0E1B] hover:text-white transition shrink-0 cursor-pointer">✕</button>
+    </div>
 
-      <div class="grid grid-cols-3 gap-2 text-center">
-        <div class="bg-white p-3 rounded-2xl border border-hairline">
-          <p class="text-[10px] text-cocoa uppercase">Durasi</p>
-          <p id="modal-proc-duration" class="text-xs font-bold text-espresso mt-0.5">45 Menit</p>
-        </div>
-        <div class="bg-white p-3 rounded-2xl border border-hairline">
-          <p class="text-[10px] text-cocoa uppercase">Downtime</p>
-          <p id="modal-proc-downtime" class="text-xs font-bold text-espresso mt-0.5">Minimal</p>
-        </div>
-        <div class="bg-white p-3 rounded-2xl border border-hairline">
-          <p class="text-[10px] text-cocoa uppercase">Pelaksana</p>
-          <p class="text-xs font-bold text-gold-dark mt-0.5">Dokter SIP</p>
-        </div>
+    <div class="grid grid-cols-3 border-y border-[#EED5DC] py-3.5 text-center">
+      <div class="px-2">
+        <p class="text-[10px] font-bold uppercase tracking-[0.14em] text-[#A06A76]">Durasi</p>
+        <p id="modal-proc-duration" class="text-xs font-bold text-[#4A0E1B] mt-0.5">45 Menit</p>
       </div>
-
-      <div class="space-y-3 text-xs sm:text-sm">
-        <div>
-          <p class="font-bold text-espresso">Indikasi &amp; Manfaat Utama:</p>
-          <p id="modal-proc-indication" class="text-cocoa mt-1 leading-relaxed"></p>
-        </div>
-        <div>
-          <p class="font-bold text-espresso">Tahapan Prosedur Klinis:</p>
-          <p id="modal-proc-steps" class="text-cocoa mt-1 leading-relaxed"></p>
-        </div>
-        <div>
-          <p class="font-bold text-espresso">Perawatan Setelah Tindakan (Aftercare):</p>
-          <p id="modal-proc-aftercare" class="text-cocoa mt-1 leading-relaxed"></p>
-        </div>
+      <div class="px-2 border-x border-[#EED5DC]">
+        <p class="text-[10px] font-bold uppercase tracking-[0.14em] text-[#A06A76]">Downtime</p>
+        <p id="modal-proc-downtime" class="text-xs font-bold text-[#4A0E1B] mt-0.5">Minimal</p>
       </div>
-
-      <div class="pt-3 border-t border-hairline flex flex-col sm:flex-row gap-2.5">
-        <button type="button" id="modal-add-est-btn" class="flex-1 bg-white hover:bg-champagne text-espresso border border-hairline font-semibold text-xs sm:text-sm py-3 rounded-full transition">
-          + Masuk Estimasi
-        </button>
-        <button type="button" id="modal-book-now-btn" class="flex-1 bg-espresso hover:bg-gold-dark text-white font-semibold text-xs sm:text-sm py-3 rounded-full transition">
-          Booking Sekarang
-        </button>
+      <div class="px-2">
+        <p class="text-[10px] font-bold uppercase tracking-[0.14em] text-[#A06A76]">Pelaksana</p>
+        <p class="text-xs font-bold text-[#E45570] mt-0.5">Dokter SIP</p>
       </div>
     </div>
-  </div>
 
+    <div class="space-y-3.5 text-xs sm:text-sm">
+      <div>
+        <p class="font-bold text-[#4A0E1B]">Indikasi &amp; Manfaat Utama:</p>
+        <p id="modal-proc-indication" class="text-[#6F3E49] mt-1 leading-relaxed"></p>
+      </div>
+      <div>
+        <p class="font-bold text-[#4A0E1B]">Tahapan Prosedur Klinis:</p>
+        <p id="modal-proc-steps" class="text-[#6F3E49] mt-1 leading-relaxed"></p>
+      </div>
+      <div>
+        <p class="font-bold text-[#4A0E1B]">Perawatan Setelah Tindakan (Aftercare):</p>
+        <p id="modal-proc-aftercare" class="text-[#6F3E49] mt-1 leading-relaxed"></p>
+      </div>
+    </div>
+
+    <div class="pt-3 border-t border-[#EED5DC] flex flex-col sm:flex-row gap-2.5">
+      <button type="button" id="modal-add-est-btn" class="flex-1 bg-white hover:bg-[#FCE8EE] text-[#4A0E1B] border border-[#EED5DC] font-semibold text-xs sm:text-sm py-3 rounded-full transition">
+        + Masuk Estimasi
+      </button>
+      <button type="button" id="modal-book-now-btn" class="btn-sheen flex-1 bg-[#4A0E1B] hover:bg-[#E45570] text-white font-semibold text-xs sm:text-sm py-3 rounded-full transition">
+        Booking Sekarang
+      </button>
+    </div>
+  </div>
+</div>

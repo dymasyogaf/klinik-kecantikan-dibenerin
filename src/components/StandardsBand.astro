@@ -1,0 +1,122 @@
+---
+import { CLINIC_CONFIG } from '../data/clinicConfig';
+import { doctors } from '../data/doctors';
+---
+<!-- 4-COLUMN ASYMMETRIC FEATURE GRID -->
+<section class="bg-[#FFF5F7] border-y border-[#EED5DC]">
+  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4">
+
+    <div data-curtain data-curtain-radius="0px" class="group relative w-full aspect-[4/3] sm:aspect-[4/5] lg:aspect-[3/4] overflow-hidden bg-[#F5DADF]">
+      <img
+        src="/images/editorial/model-acne.webp"
+        alt="Konsultasi kulit privat"
+        loading="lazy"
+        decoding="async"
+        class="w-full h-full object-cover object-[50%_24%] transition duration-700 group-hover:scale-105"
+      />
+      <div class="absolute inset-0 bg-gradient-to-t from-[#4A0E1B]/70 via-[#4A0E1B]/10 to-transparent"></div>
+      <div class="absolute bottom-6 left-6 right-6 text-white">
+        <p class="text-[10.5px] uppercase tracking-[0.18em] text-[#FAD3DF] font-semibold">Privasi Penuh</p>
+        <p class="font-[family-name:var(--font-display)] text-xl sm:text-2xl font-semibold leading-tight mt-1">
+          Bebas hard-selling &amp; kode antrean rapi
+        </p>
+      </div>
+    </div>
+
+    <div class="group relative sm:aspect-[4/5] lg:aspect-[3/4] min-h-[255px] bg-[#4A0E1B] text-white p-6 xl:p-8 flex flex-row sm:flex-col items-center sm:items-stretch justify-between gap-4 overflow-hidden">
+      <div class="pointer-events-none absolute -right-10 -bottom-10 w-56 h-56 rounded-full bg-[radial-gradient(circle,rgba(228,85,112,0.34)_0%,transparent_70%)]"></div>
+
+      <div class="relative z-10 flex flex-col justify-between h-full sm:h-auto space-y-4 sm:space-y-2 max-w-[58%] sm:max-w-none">
+        <div class="space-y-1.5">
+          <span class="block text-[10px] font-bold uppercase tracking-[0.18em] text-[#E9A6B5]">02 / Trust</span>
+          <p class="font-[family-name:var(--font-display)] font-bold text-5xl xl:text-7xl leading-none tracking-[-0.04em] text-[#FCE6ED]">
+            <span data-counter={CLINIC_CONFIG.googleRating} data-counter-decimals="1">{CLINIC_CONFIG.googleRating}</span><span class="text-[#E45570] text-2xl xl:text-3xl align-top">★</span>
+          </p>
+          <p class="text-xs xl:text-sm text-[#FAD3DF]/90 leading-snug max-w-[190px]">
+            Dipercaya {CLINIC_CONFIG.googleReviewCount} ulasan pasien di Google Maps
+          </p>
+        </div>
+        <div class="sm:hidden pt-1">
+          <a href="#ulasan" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white text-[#4A0E1B] hover:bg-[#FAD3DF] text-xs font-bold transition-colors">
+            <span>Baca Ulasan</span><span aria-hidden="true">→</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="relative z-10 sm:hidden w-[38%] flex items-center justify-center shrink-0">
+        <img src="/images/editorial/prod-coral-serum.webp" alt="" aria-hidden="true" loading="lazy" class="h-[175px] w-auto object-contain rotate-[8deg] drop-shadow-[0_18px_22px_rgba(0,0,0,0.42)]" />
+      </div>
+
+      <img
+        src="/images/editorial/prod-coral-serum.webp"
+        alt="" aria-hidden="true" loading="lazy"
+        data-scrub-y="-38" data-scrub-rot="14"
+        class="hidden sm:block editorial-float absolute right-4 xl:right-6 bottom-12 lg:bottom-14 xl:bottom-16 h-[46%] xl:h-[52%] w-auto object-contain rotate-[10deg] opacity-95 drop-shadow-[0_24px_28px_rgba(0,0,0,0.38)] will-change-transform"
+      />
+
+      <div class="hidden sm:block relative z-10">
+        <a href="#ulasan" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white text-[#4A0E1B] hover:bg-[#FAD3DF] text-xs font-bold transition-colors">
+          <span>Baca Ulasan</span><span aria-hidden="true">→</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="group relative sm:aspect-[4/5] lg:aspect-[3/4] min-h-[255px] bg-[#DFCFF2] text-[#4A0E1B] p-6 xl:p-8 flex flex-row sm:flex-col items-center sm:items-stretch justify-between gap-4 overflow-hidden">
+      <div class="pointer-events-none absolute -right-10 -bottom-10 w-56 h-56 rounded-full bg-[radial-gradient(circle,rgba(255,255,255,0.65)_0%,transparent_70%)]"></div>
+
+      <div class="relative z-10 flex flex-col justify-between h-full sm:h-auto space-y-4 sm:space-y-1.5 max-w-[58%] sm:max-w-none">
+        <div class="space-y-1.5">
+          <span class="block text-[10px] font-bold uppercase tracking-[0.18em] text-[#6E4799]">03 / Process</span>
+          <p class="font-[family-name:var(--font-display)] font-bold text-3xl xl:text-4xl tracking-[-0.03em] leading-none">
+            Step one
+          </p>
+          <p class="text-xs xl:text-sm text-[#4A0E1B]/85 max-w-[200px] leading-snug font-medium">
+            Dimulai dari analisa kulit &amp; rekomendasi {doctors.length} dokter ber-SIP.
+          </p>
+        </div>
+        <div class="sm:hidden pt-1">
+          <a href="/dokter" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#4A0E1B] text-white hover:bg-[#330812] text-xs font-bold transition-colors">
+            <span>Kenali Dokter</span><span aria-hidden="true">→</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="relative z-10 sm:hidden w-[38%] flex items-center justify-center shrink-0">
+        <img src="/images/editorial/prod-lilac-ampoule.webp" alt="" aria-hidden="true" loading="lazy" class="h-[180px] w-auto object-contain -rotate-[8deg] product-drop" />
+      </div>
+
+      <img
+        src="/images/editorial/prod-lilac-ampoule.webp"
+        alt="" aria-hidden="true" loading="lazy"
+        data-scrub-y="-44" data-scrub-rot="-10"
+        class="hidden sm:block editorial-float absolute right-5 xl:right-7 bottom-12 xl:bottom-14 h-[48%] xl:h-[54%] w-auto object-contain -rotate-[8deg] product-drop will-change-transform"
+      />
+
+      <div class="hidden sm:block relative z-10">
+        <a href="/dokter" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#4A0E1B] text-white hover:bg-[#330812] text-xs font-bold transition-colors">
+          <span>Kenali Dokter</span><span aria-hidden="true">→</span>
+        </a>
+      </div>
+    </div>
+
+    <div data-curtain data-curtain-radius="0px" class="group relative w-full aspect-[4/3] sm:aspect-[4/5] lg:aspect-[3/4] overflow-hidden bg-[#F7E0E6]">
+      <img
+        src="/images/editorial/doc-clara.webp"
+        alt="Dokter estetika Aurelia Skin Clinic"
+        loading="lazy"
+        decoding="async"
+        class="w-full h-full object-cover object-[50%_18%] transition duration-700 group-hover:scale-105"
+      />
+      <div class="absolute inset-0 bg-gradient-to-t from-[#4A0E1B]/60 via-transparent to-transparent"></div>
+      <div class="absolute bottom-5 left-5 right-5 flex items-end justify-between gap-2">
+        <span class="bg-white/90 backdrop-blur-sm text-[#4A0E1B] font-[family-name:var(--font-display)] font-extrabold text-xl tracking-[-0.04em] px-4 py-1.5 rounded-xl">
+          {CLINIC_CONFIG.brandShort}
+        </span>
+        <span class="text-[10.5px] font-semibold uppercase tracking-[0.14em] text-white/95">
+          Ber-SIP Aktif
+        </span>
+      </div>
+    </div>
+
+  </div>
+</section>

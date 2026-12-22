@@ -111,7 +111,7 @@ const faqs = [
                   type="button"
                   data-doctor={doc.name}
                   onclick="bookWithDoctor(this.dataset.doctor)"
-                  class="btn-luxury w-full min-h-11 bg-[#1E1815] hover:bg-gold-dark text-white text-xs sm:text-sm font-semibold py-3 rounded-full transition cursor-pointer"
+                  class="btn-sheen w-full min-h-11 bg-[#4A0E1B] hover:bg-[#E45570] text-white text-xs sm:text-sm font-semibold py-3 rounded-full transition cursor-pointer"
                 >
                   Booking dengan Dokter Ini →
                 </button>
@@ -149,7 +149,7 @@ const faqs = [
             <div class="relative pl-6 space-y-4 before:content-[''] before:absolute before:left-[11px] before:top-3 before:bottom-3 before:w-[2px] before:bg-gold/30">
               {milestones.map((m) => (
                 <div class={`relative p-4 rounded-2xl border ${m.highlight ? 'bg-gold-soft border-gold/40' : 'bg-ivory border-hairline'}`}>
-                  <span class={`absolute -left-[25px] top-4 w-6 h-6 rounded-full border-2 text-[11px] font-bold flex items-center justify-center ${m.highlight ? 'bg-[#1E1815] border-gold text-white' : 'bg-white border-gold-dark text-espresso'}`}>{m.step}</span>
+                  <span class={`absolute -left-[25px] top-4 w-6 h-6 rounded-full border-2 text-[11px] font-bold flex items-center justify-center ${m.highlight ? 'bg-[#4A0E1B] border-[#E45570] text-white' : 'bg-white border-[#E45570] text-[#4A0E1B]'}`}>{m.step}</span>
                   <span class="text-xs font-bold text-gold-dark">{m.title}</span>
                   <p class={`text-xs sm:text-sm mt-1 ${m.highlight ? 'text-espresso' : 'text-cocoa'}`}>{m.desc}</p>
                 </div>

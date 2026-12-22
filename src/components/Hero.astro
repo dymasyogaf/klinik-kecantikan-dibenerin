@@ -1,0 +1,120 @@
+---
+import { CLINIC_CONFIG } from '../data/clinicConfig';
+---
+<!-- FULL-BLEED EDITORIAL WORDMARK HERO (5-Page Smart Sistem) -->
+<section id="beranda" class="relative overflow-hidden bg-gradient-to-b from-[#FFF9FA] via-[#FFF4F6] to-[#FCE8EE] pt-10 sm:pt-14 pb-24 sm:pb-24 min-h-[560px] sm:min-h-[680px] lg:min-h-[760px] flex flex-col justify-between">
+
+  <!-- Soft ambient coral & lilac glow orbs -->
+  <div class="absolute top-16 left-1/4 w-[420px] h-[420px] rounded-full bg-[radial-gradient(circle,rgba(228,85,112,0.12)_0%,transparent_70%)] pointer-events-none"></div>
+  <div class="absolute bottom-8 right-1/5 w-[380px] h-[380px] rounded-full bg-[radial-gradient(circle,rgba(217,200,240,0.32)_0%,transparent_70%)] pointer-events-none"></div>
+
+  <!-- Editorial Masthead Metadata Row -->
+  <div class="max-w-[1440px] w-full mx-auto px-4 sm:px-8 relative z-20 flex items-center justify-between gap-4 pt-5 sm:pt-7">
+    <div data-hero-top class="inline-flex items-center gap-2.5 text-[10.5px] sm:text-[11px] font-semibold tracking-[0.14em] uppercase text-[#4A0E1B] border-b border-[#4A0E1B]/18 pb-1.5">
+      <span class="relative flex h-2 w-2 shrink-0">
+        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#E45570] opacity-60"></span>
+        <span class="relative inline-flex rounded-full h-2 w-2 bg-[#E45570]"></span>
+      </span>
+      <span>Gratis 3D Skin Analyzer</span>
+      <span class="hidden sm:inline text-[#4A0E1B]/30 font-normal">|</span>
+      <span class="hidden sm:inline font-medium tracking-[0.06em] normal-case text-[#7A4450]">Booking Web • Hemat hingga 22%</span>
+    </div>
+
+    <a
+      href="#ulasan"
+      data-hero-top
+      class="group inline-flex items-center gap-1.5 sm:gap-2.5 text-[#4A0E1B] border-b border-[#4A0E1B]/18 hover:border-[#E45570] pb-1.5 transition-colors shrink-0"
+    >
+      <span class="font-[family-name:var(--font-serif)] italic font-semibold text-sm sm:text-base leading-none text-[#E45570]">★</span>
+      <span class="font-[family-name:var(--font-display)] font-bold text-xs sm:text-sm leading-none tracking-[-0.02em] tabular-nums">{CLINIC_CONFIG.googleRating}</span>
+      <span class="hidden sm:inline text-[#4A0E1B]/30 text-xs">/</span>
+      <span class="hidden sm:inline text-[10.5px] font-semibold uppercase tracking-[0.14em] text-[#7A4450] group-hover:text-[#4A0E1B] transition-colors">
+        {CLINIC_CONFIG.googleReviewCount} Google Reviews
+      </span>
+    </a>
+  </div>
+
+  <!-- CENTER LAYERED COMPOSITION: Giant Wordmark + Bottom-Faded Cutout Model -->
+  <div class="relative flex-1 flex items-center justify-center w-full mt-2 sm:mt-0">
+    <p
+      aria-hidden="true"
+      data-hero-wordmark
+      class="pointer-events-none select-none absolute inset-x-0 top-1/2 -translate-y-1/2 text-center font-[family-name:var(--font-display)] font-extrabold leading-[0.82] tracking-[-0.06em] whitespace-nowrap text-transparent bg-clip-text bg-gradient-to-b from-[#F4C4D1] via-[#EBB0C1] to-[#E29AB0] text-[24vw] sm:text-[23vw] lg:text-[21vw] z-0 will-change-transform"
+    >
+      {CLINIC_CONFIG.brandShort}
+    </p>
+
+    <h1 class="sr-only">
+      {CLINIC_CONFIG.brandName} — Kilau Kulit Sehat, Simulasi Paket &amp; Reservasi WhatsApp di {CLINIC_CONFIG.cityLabel}
+    </h1>
+
+    <div data-hero-model class="relative z-10 flex items-end justify-center w-full max-w-[540px] sm:max-w-[600px] lg:max-w-[640px] mx-auto px-4 pt-6 sm:pt-4 will-change-transform">
+      <img
+        src="/images/editorial/melasma-model-cutout.webp"
+        alt={`Kulit sehat bercahaya pasien ${CLINIC_CONFIG.brandName}`}
+        width="747"
+        height="823"
+        loading="eager"
+        fetchpriority="high"
+        decoding="async"
+        style="-webkit-mask-image: linear-gradient(to bottom, #000 84%, transparent 100%); mask-image: linear-gradient(to bottom, #000 84%, transparent 100%);"
+        class="w-[88%] sm:w-[78%] lg:w-[82%] max-h-[480px] sm:max-h-[540px] object-contain object-bottom drop-shadow-[0_24px_32px_rgba(74,14,27,0.14)] select-none"
+      />
+    </div>
+  </div>
+
+  <!-- BOTTOM CONTROLS: Separated Wrappers for Zero Transform Conflict -->
+  <div class="max-w-[1440px] w-full mx-auto px-4 sm:px-8 relative z-20 flex flex-col lg:flex-row items-stretch lg:items-end justify-between gap-5 lg:gap-4 mt-2 lg:-mt-12">
+
+    <div data-hero-badge class="w-full lg:w-auto lg:max-w-xs">
+      <button
+        type="button"
+        onclick="navigateTo('estimasi')"
+        data-magnetic
+        class="group flex items-center justify-between gap-3.5 bg-[#FFF8FA]/82 hover:bg-white backdrop-blur-md border border-[#4A0E1B]/12 hover:border-[#E45570]/45 rounded-2xl p-2.5 pr-3.5 shadow-[0_18px_38px_-22px_rgba(74,14,27,0.22)] transition-colors w-full text-left"
+      >
+        <div class="flex items-center gap-3.5 min-w-0">
+          <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-[#FDE1E8] to-[#F3E6FA] border border-white/80 flex items-center justify-center shrink-0 overflow-visible">
+            <img
+              src="/images/editorial/prod-coral-serum.webp"
+              alt="Simulasi Paket Perawatan"
+              class="idle-float h-11 w-auto object-contain"
+            />
+          </div>
+          <div class="leading-tight min-w-0">
+            <span class="block text-[9.5px] font-bold uppercase tracking-[0.16em] text-[#E45570]">Smart Estimator</span>
+            <span class="block text-sm font-bold text-[#4A0E1B] mt-0.5 truncate">Simulasi Paket 3x / 5x</span>
+            <span class="block text-[11px] text-[#6F3E49] mt-0.5">Hemat otomatis s/d 22%</span>
+          </div>
+        </div>
+        <span aria-hidden="true" class="w-8 h-8 rounded-full bg-[#4A0E1B]/8 group-hover:bg-[#4A0E1B] text-[#4A0E1B] group-hover:text-white flex items-center justify-center shrink-0 transition-colors text-xs font-semibold">→</span>
+      </button>
+    </div>
+
+    <div data-hero-cta class="flex flex-col items-center lg:items-end gap-3 text-center lg:text-right">
+      <p class="font-[family-name:var(--font-display)] font-semibold text-xl sm:text-2xl text-[#4A0E1B] tracking-[-0.02em] leading-snug">
+        Kilau sehat, <span class="font-[family-name:var(--font-serif)] italic font-medium text-[#E45570]">setiap hari.</span>
+      </p>
+      <div class="grid grid-cols-2 sm:flex items-center gap-2.5 w-full sm:w-auto lg:justify-end">
+        <button
+          type="button"
+          onclick="navigateTo('estimasi')"
+          data-magnetic
+          class="inline-flex items-center justify-center px-5 py-3 sm:py-2.5 rounded-full bg-white/90 hover:bg-white border border-[#4A0E1B]/15 text-[#4A0E1B] text-xs sm:text-sm font-semibold whitespace-nowrap transition-colors"
+        >
+          Hitung Estimasi
+        </button>
+        <button
+          type="button"
+          onclick="navigateTo('reservasi')"
+          data-magnetic
+          class="btn-sheen inline-flex items-center justify-center gap-2 px-5 sm:px-6 py-3 sm:py-2.5 rounded-full bg-[#4A0E1B] hover:bg-[#E45570] text-white text-xs sm:text-sm font-semibold whitespace-nowrap shadow-[0_12px_26px_-12px_rgba(74,14,27,0.45)] transition-colors"
+        >
+          <span>Amankan Jadwal</span>
+          <span aria-hidden="true">→</span>
+        </button>
+      </div>
+    </div>
+
+  </div>
+</section>

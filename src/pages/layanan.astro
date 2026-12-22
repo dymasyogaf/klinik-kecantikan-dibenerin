@@ -37,10 +37,10 @@ const catalogCategories = [
   description="Bandingkan harga perawatan satuan, paket 3x sesi (-15%), dan paket 5x sesi (-22%) untuk acne, brightening laser, anti-aging, dan facial."
 >
 <!-- Sticky Mini-Bar Paket (muncul otomatis saat scroll melewati kontrol atas) -->
-<div id="catalog-sticky-bar" class="catalog-sticky-bar fixed top-[78px] inset-x-0 z-30 px-3 sm:px-6">
-  <div class="max-w-3xl mx-auto bg-ivory/98 border border-hairline shadow-float rounded-2xl p-1.5 flex items-center justify-between gap-2">
-    <div class="relative grid grid-cols-3 flex-1 bg-champagne/80 p-1 rounded-xl">
-      <span id="catalog-sticky-pill" aria-hidden="true" class="absolute inset-y-1 left-1 w-[calc((100%-8px)/3)] rounded-lg bg-[#1E1815] shadow-sm transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"></span>
+<div id="catalog-sticky-bar" class="catalog-sticky-bar fixed top-[112px] md:top-[128px] inset-x-0 z-30 px-3 sm:px-6">
+  <div class="max-w-3xl mx-auto bg-[#FFF8FA]/95 backdrop-blur-md border border-[#EED5DC] shadow-float rounded-2xl p-1.5 flex items-center justify-between gap-2">
+    <div class="relative grid grid-cols-3 flex-1 bg-[#FCE8EE] p-1 rounded-xl">
+      <span id="catalog-sticky-pill" aria-hidden="true" class="absolute inset-y-1 left-1 w-[calc((100%-8px)/3)] rounded-lg bg-[#4A0E1B] shadow-sm transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"></span>
       {packageTiers.map((item) => (
         <button type="button" data-catalog-pkg={item.tier} onclick={`setCatalogPackageTier(${item.tier})`} class="catalog-pkg-btn relative z-10 py-1.5 px-1 rounded-lg text-[11px] font-semibold transition-colors cursor-pointer text-center">
           {item.stickyTitle} {item.stickySub && <span class="pkg-sub text-[10px] font-bold">{item.stickySub}</span>}
@@ -78,7 +78,7 @@ const catalogCategories = [
             </p>
           </div>
           <div class="relative grid grid-cols-3 bg-white p-1 rounded-xl sm:rounded-2xl border border-hairline shrink-0 lg:min-w-[390px]">
-            <span id="catalog-pkg-pill" aria-hidden="true" class="absolute inset-y-1 left-1 w-[calc((100%-8px)/3)] rounded-lg sm:rounded-xl bg-[#1E1815] shadow-sm transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"></span>
+            <span id="catalog-pkg-pill" aria-hidden="true" class="absolute inset-y-1 left-1 w-[calc((100%-8px)/3)] rounded-lg sm:rounded-xl bg-[#4A0E1B] shadow-sm transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"></span>
             {packageTiers.map((item) => (
               <button type="button" data-catalog-pkg={item.tier} onclick={`setCatalogPackageTier(${item.tier})`} class="catalog-pkg-btn relative z-10 min-h-11 px-2 sm:px-3 py-2 rounded-lg sm:rounded-xl text-xs font-semibold transition-colors cursor-pointer flex flex-col items-center justify-center leading-tight">
                 <span>{item.title}</span>
@@ -157,10 +157,10 @@ const catalogCategories = [
             </div>
           </div>
 
-          <!-- Category Filter Pills (Clean Wrapped Layout, Zero Horizontal Clipping) -->
-          <div class="flex flex-wrap items-center gap-2">
+          <!-- Category Filter Pills (Single-Row Swipe Rail on Mobile, Clean Wrap on Desktop) -->
+          <div class="flex flex-nowrap sm:flex-wrap items-center gap-2 overflow-x-auto sm:overflow-visible no-scrollbar -mx-4 px-4 sm:mx-0 sm:px-0 pb-0.5 sm:pb-0">
             {catalogCategories.map((cat) => (
-              <button type="button" data-cat={cat.key} onclick={`setCatalogCategory('${cat.key}')`} class="catalog-cat-btn min-h-10 px-3.5 py-2 rounded-full text-xs font-semibold border transition cursor-pointer">{cat.label}</button>
+              <button type="button" data-cat={cat.key} onclick={`setCatalogCategory('${cat.key}')`} class="catalog-cat-btn shrink-0 whitespace-nowrap min-h-9 sm:min-h-10 px-3.5 py-2 rounded-full text-xs font-semibold border transition cursor-pointer">{cat.label}</button>
             ))}
           </div>
 

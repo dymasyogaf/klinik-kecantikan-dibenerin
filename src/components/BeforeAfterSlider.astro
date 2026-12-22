@@ -18,9 +18,9 @@ const trackSlides = [
       <section class="py-16 sm:py-24 bg-ivory relative overflow-hidden">
         <!-- Centered Header -->
         <div class="max-w-3xl mx-auto px-4 sm:px-6 text-center space-y-2.5 reveal-up">
-          <span class="text-xs font-bold uppercase tracking-[0.22em] text-gold-dark">Progres Klinis Terukur</span>
-          <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-espresso leading-tight">
-            Hasil Nyata yang Terlihat Sejak <span class="italic text-gold-dark">Kunjungan Pertama</span>
+          <span class="inline-flex items-center gap-2 text-[10.5px] font-bold uppercase tracking-[0.2em] text-[#E45570]">Progres Klinis Terukur</span>
+          <h2 class="font-[family-name:var(--font-display)] text-3xl sm:text-5xl font-semibold text-[#4A0E1B] leading-[1.08] tracking-[-0.03em]">
+            Hasil Nyata Sejak <span class="font-[family-name:var(--font-serif)] italic font-medium text-[#E45570]">Kunjungan Pertama</span>
           </h2>
         </div>
 
@@ -52,7 +52,7 @@ const trackSlides = [
                         width="1152"
                         height="864"
                         alt={`${slide.title} - Hasil setelah perawatan`}
-                        class="w-full h-full object-cover object-center pointer-events-none"
+                        class="w-full h-full object-cover object-[50%_24%] pointer-events-none"
                       />
 
                       <!-- BEFORE LAYER (Clipped dynamically by slider) -->
@@ -65,12 +65,12 @@ const trackSlides = [
                           width="1152"
                           height="864"
                           alt={`${slide.title} - Kondisi sebelum perawatan`}
-                          class="w-full h-full object-cover object-center pointer-events-none"
+                          class="w-full h-full object-cover object-[50%_24%] pointer-events-none"
                         />
                       </div>
 
                       <!-- Before/After Labels (visible when active) -->
-                      <span class="ba-slide-badge absolute top-2.5 left-2.5 sm:top-3.5 sm:left-3.5 z-10 bg-[#1E1815]/90 text-[#FAF7F2] text-[10px] sm:text-[11px] font-bold uppercase tracking-wider px-2.5 sm:px-3 py-1 rounded-full border border-white/15 pointer-events-none">
+                      <span class="ba-slide-badge absolute top-2.5 left-2.5 sm:top-3.5 sm:left-3.5 z-10 bg-[#4A0E1B]/90 text-[#FFF6F8] text-[10px] sm:text-[11px] font-bold uppercase tracking-wider px-2.5 sm:px-3 py-1 rounded-full border border-white/15 pointer-events-none">
                         Sebelum Sesi 1
                       </span>
                       <span class="ba-slide-badge absolute top-2.5 right-2.5 sm:top-3.5 sm:right-3.5 z-10 bg-gold text-white text-[10px] sm:text-[11px] font-bold uppercase tracking-wider px-2.5 sm:px-3 py-1 rounded-full shadow-sm pointer-events-none">
@@ -78,8 +78,8 @@ const trackSlides = [
                       </span>
 
                       <!-- Side Peek Label (visible on desktop/tablet when inactive) -->
-                      <div class="ba-peek-label hidden sm:flex absolute inset-x-0 bottom-0 p-3 bg-gradient-to-t from-[#1E1815]/75 via-[#1E1815]/25 to-transparent items-end z-10">
-                        <span class="text-xs font-semibold text-[#FAF7F2] leading-tight">
+                      <div class="ba-peek-label hidden sm:flex absolute inset-x-0 bottom-0 p-3 bg-gradient-to-t from-[#4A0E1B]/80 via-[#4A0E1B]/25 to-transparent items-end z-10">
+                        <span class="text-xs font-semibold text-[#FFF6F8] leading-tight">
                           {slide.shortTitle}
                         </span>
                       </div>
@@ -135,11 +135,11 @@ const trackSlides = [
                 </svg>
               </button>
 
-              <div class="min-w-[190px] sm:min-w-[240px]">
+              <div class="min-w-0 flex-1 max-w-[260px]">
                 <span id="ba-active-count" class="block text-[10px] font-bold uppercase tracking-[0.2em] text-gold-dark">
                   1 / 3
                 </span>
-                <p id="ba-active-title" class="font-serif text-lg sm:text-xl font-semibold text-espresso leading-snug transition-opacity duration-200">
+                <p id="ba-active-title" class="font-serif text-base sm:text-xl font-semibold text-espresso leading-snug transition-opacity duration-200 truncate">
                   Flek &amp; Melasma (3x Pico)
                 </p>
               </div>
@@ -159,7 +159,7 @@ const trackSlides = [
             <!-- Slide Indicator Dots -->
             <div class="flex items-center justify-center gap-1.5" role="group" aria-label="Pilih slide kasus kulit">
               <button type="button" data-ba-preset="melasma" onclick="setBaPreset('melasma')" aria-label="Flek & Melasma (3x Pico)" class="ba-dot-btn p-1.5 cursor-pointer">
-                <span class="ba-dot-pill block h-2 w-6 rounded-full bg-[#1E1815] transition-all"></span>
+                <span class="ba-dot-pill block h-2 w-6 rounded-full bg-[#4A0E1B] transition-all"></span>
               </button>
               <button type="button" data-ba-preset="acne" onclick="setBaPreset('acne')" aria-label="Jerawat & Bekas (3x Peeling)" class="ba-dot-btn p-1.5 cursor-pointer">
                 <span class="ba-dot-pill block h-2 w-2 rounded-full bg-hairline transition-all"></span>
@@ -197,7 +197,7 @@ const trackSlides = [
               type="button"
               id="ba-cta-btn"
               onclick="quickBookTreatment('pico-laser', 3)"
-              class="btn-luxury bg-[#1E1815] hover:bg-gold-dark text-white text-xs sm:text-sm font-semibold px-6 py-3.5 rounded-full shadow-soft"
+              class="btn-sheen bg-[#4A0E1B] hover:bg-[#E45570] text-white text-xs sm:text-sm font-semibold px-6 py-3.5 rounded-full shadow-soft transition-colors"
             >
               Simulasikan Paket Ini →
             </button>

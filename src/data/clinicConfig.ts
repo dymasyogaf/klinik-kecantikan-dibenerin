@@ -2,7 +2,7 @@ export const CLINIC_CONFIG = {
   isDemoMode: true,
   siteUrl: 'https://klinik-kecantikan.dibenerin.com',
   brandName: 'Aurelia Skin & Aesthetic Clinic',
-  brandShort: 'AURELIA',
+  brandShort: 'aurelia',
   brandSub: 'SKIN & AESTHETIC',
   agencyName: 'dibenerin.com',
   agencyUrl: 'https://dibenerin.com',
@@ -23,6 +23,6 @@ export const CLINIC_CONFIG = {
   ogImagePath: '/og-image.jpg',
   ogTitle: 'Aurelia Skin & Aesthetic — Sistem Web & Reservasi Klinik Kecantikan',
   ogDescription: 'Simulasi estimasi paket perawatan 3x/5x sesi, jadwal dokter estetika ber-SIP, dan booking otomatis terintegrasi WhatsApp.',
-  demoBannerText: 'Demo Paket Smart Sistem (5 Halaman Lengkap) untuk Klinik Kecantikan —',
+  demoBannerText: 'Demo by',
   baSimulationNote: '*Visualisasi simulasi progres klinis (siap diganti dokumentasi Before/After asli klinik Anda).',
 } as const;

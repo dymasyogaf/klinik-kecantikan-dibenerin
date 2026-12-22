@@ -8,23 +8,21 @@ interface Props {
 
 const { eyebrow, titlePrefix, titleHighlight, subtitle } = Astro.props;
 ---
-
-<header class="pt-7 pb-6 sm:pt-12 sm:pb-8">
+<header class="pt-14 pb-7 sm:pt-20 sm:pb-10 bg-gradient-to-b from-[#FFF9FA] to-[#FFF6F8]">
   <div class="max-w-6xl mx-auto px-4 sm:px-6">
-    <div class="pb-6 sm:pb-8 border-b border-hairline/90 reveal-up is-visible">
+    <div class="pb-7 sm:pb-9 border-b border-[#EED5DC] reveal-up is-visible">
       <div class="max-w-2xl space-y-3 sm:space-y-4">
-        <div class="inline-flex w-fit max-w-full items-center gap-2 bg-white/95 border border-gold/35 text-gold-dark px-3 sm:px-3.5 py-1.5 rounded-full text-[10px] sm:text-xs font-bold tracking-[0.1em] sm:tracking-[0.14em] uppercase shadow-soft">
-          <span class="relative flex h-2 w-2 shrink-0" aria-hidden="true">
-            <span class="relative inline-flex rounded-full h-2 w-2 bg-gold-dark"></span>
-          </span>
-          <span class="truncate">{eyebrow}</span>
+        <div class="inline-flex items-center gap-2 text-[10.5px] sm:text-[11px] font-bold tracking-[0.18em] uppercase text-[#E45570] border-b border-[#E45570]/30 pb-1">
+          <span class="h-1.5 w-1.5 rounded-full bg-[#E45570] shrink-0" aria-hidden="true"></span>
+          <span>{eyebrow}</span>
         </div>
 
-        <h1 class="font-serif text-[27px] min-[390px]:text-3xl sm:text-5xl font-semibold text-espresso leading-[1.12] tracking-tight text-balance">
-          {titlePrefix} <span class="italic font-medium text-gold-dark">{titleHighlight}</span>
+        <h1 class="font-[family-name:var(--font-display)] text-[30px] min-[390px]:text-4xl sm:text-5xl lg:text-6xl font-bold text-[#4A0E1B] leading-[1.06] tracking-[-0.035em] text-balance">
+          {titlePrefix}{' '}
+          <span class="font-[family-name:var(--font-serif)] italic font-medium text-[#E45570]">{titleHighlight}</span>
         </h1>
 
-        <p class="text-xs sm:text-base text-cocoa leading-relaxed max-w-xl">
+        <p class="text-xs sm:text-base text-[#6F3E49] leading-relaxed max-w-xl">
           {subtitle}
         </p>
       </div>

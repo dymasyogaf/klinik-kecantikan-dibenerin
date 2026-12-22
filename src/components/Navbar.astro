@@ -1,58 +1,14 @@
 ---
 import { CLINIC_CONFIG } from '../data/clinicConfig';
+import WhatsAppIcon from './WhatsAppIcon.astro';
 ---
-  <!-- STICKY EDITORIAL NAVBAR -->
-  <header class="sticky top-0 z-40 bg-[#FAF7F2]/98 border-b border-[#E5DDD0]">
-    <div class="max-w-7xl mx-auto px-3 sm:px-6 h-[74px] flex items-center justify-between gap-2 sm:gap-4">
+<!-- SIGNATURE DRIPPING BLUSH STICKY NAVBAR (5-Page Smart Sistem) -->
+<header class="sticky top-0 z-40">
+  <div class="nav-drip-shell relative">
+    <div class="max-w-[1440px] mx-auto px-3.5 sm:px-7 h-[64px] sm:h-[68px] flex items-center justify-between gap-2 sm:gap-4">
 
-      <!-- Brand Mark -->
-      <a href="/" class="shrink-0 flex items-center gap-2 sm:gap-2.5 group">
-        <img
-          src={CLINIC_CONFIG.logoPath}
-          alt={`Logo ${CLINIC_CONFIG.brandName}`}
-          width="40"
-          height="40"
-          decoding="async"
-          class="w-9 h-9 sm:w-10 sm:h-10 rounded-full object-cover border border-[#C9A46A]/65 shadow-sm group-hover:border-[#B08D57] transition-colors shrink-0 bg-[#231B16]"
-        />
-        <div class="leading-none">
-          <span class="font-serif font-bold text-base sm:text-lg tracking-wider text-[#231B16] block whitespace-nowrap">{CLINIC_CONFIG.brandShort}</span>
-          <span class="text-[8px] sm:text-[9.5px] uppercase tracking-[0.18em] sm:tracking-[0.22em] text-[#7C6D60] font-semibold block mt-1 whitespace-nowrap">{CLINIC_CONFIG.brandSub}</span>
-        </div>
-      </a>
-
-      <!-- Desktop 5-Page Navigation (Strictly Single-Line) -->
-      <nav aria-label="Navigasi Utama" class="hidden xl:flex items-center gap-1 shrink-0">
-        <a href="/" data-nav="beranda" class="nav-link text-[13.5px] font-medium px-3.5 py-2 rounded-full leading-none whitespace-nowrap shrink-0 transition-colors">Beranda</a>
-        <a href="/layanan" data-nav="layanan" class="nav-link text-[13.5px] font-medium px-3.5 py-2 rounded-full leading-none whitespace-nowrap shrink-0 transition-colors">Layanan</a>
-        <a href="/estimasi" data-nav="estimasi" class="nav-link text-[13.5px] font-medium px-3.5 py-2 rounded-full leading-none whitespace-nowrap shrink-0 transition-colors">Estimasi</a>
-        <a href="/dokter" data-nav="dokter" class="nav-link text-[13.5px] font-medium px-3.5 py-2 rounded-full leading-none whitespace-nowrap shrink-0 transition-colors">Dokter</a>
-        <a href="/reservasi" data-nav="reservasi" class="nav-link text-[13.5px] font-medium px-3.5 py-2 rounded-full leading-none whitespace-nowrap shrink-0 transition-colors">Lokasi</a>
-      </nav>
-
-      <!-- Action Buttons + Mobile Menu Toggle -->
-      <div class="shrink-0 flex items-center gap-1.5 sm:gap-2.5">
-        <!-- Live Estimator Counter Pill -->
-        <button
-          type="button"
-          onclick="navigateTo('estimasi')"
-          class="hidden md:inline-flex items-center gap-1.5 px-2.5 py-2 rounded-xl bg-[#F3ECE2] hover:bg-[#EAE0D2] border border-[#E2D6C5] text-[13px] font-medium text-[#231B16] leading-none whitespace-nowrap shrink-0 transition-colors"
-          title="Lihat Simulator Estimasi Biaya"
-        >
-          <span class="whitespace-nowrap">Estimasi</span>
-          <span id="nav-est-count" class="w-5 h-5 rounded-full bg-[#A6824E] text-white text-[11px] font-bold inline-flex items-center justify-center shrink-0 leading-none">1</span>
-        </button>
-
-        <!-- Primary CTA -->
-        <button
-          type="button"
-          onclick="navigateTo('reservasi')"
-          class="inline-flex items-center gap-1.5 px-2.5 sm:px-4 py-2.5 rounded-xl bg-[#231B16] hover:bg-[#3A2E26] text-[11px] sm:text-[13px] text-[#FAF7F2] font-medium leading-none whitespace-nowrap shrink-0 transition-colors"
-        >
-          <span class="whitespace-nowrap">Reservasi WA</span>
-        </button>
-
-        <!-- Mobile Hamburger Button -->
+      <!-- Left: Brand on Desktop / Mobile Menu Toggle on Mobile -->
+      <div class="flex items-center gap-2 sm:gap-3 lg:flex-1 shrink-0">
         <button
           type="button"
           id="mobile-menu-btn"
@@ -60,31 +16,90 @@ import { CLINIC_CONFIG } from '../data/clinicConfig';
           aria-expanded="false"
           aria-controls="mobile-nav-drawer"
           aria-label="Buka Menu Navigasi"
-          class="xl:hidden shrink-0 w-11 h-11 rounded-xl bg-white border border-[#E5DDD0] flex items-center justify-center text-[#231B16] hover:bg-[#F3ECE2] transition-colors"
+          class="xl:hidden shrink-0 w-10 h-10 rounded-full bg-white/75 border border-[#4A0E1B]/10 flex items-center justify-center text-[#4A0E1B] hover:bg-white transition-colors"
         >
-          <svg id="hamburger-icon" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          <svg id="hamburger-icon" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h12" />
           </svg>
         </button>
-      </div>
-    </div>
 
-    <!-- Mobile Dropdown Navigation (Overlay, tidak mendorong konten halaman) -->
-    <div id="mobile-nav-drawer" class="hidden xl:hidden absolute top-full inset-x-0 bg-[#FAF7F2] border-b border-[#E5DDD0] px-4 pt-2 pb-5 space-y-1.5 shadow-boutique max-h-[calc(100dvh-75px)] overflow-y-auto">
-      <a href="/" data-mobile-nav="beranda" onclick="closeMobileMenu()" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-sm font-semibold whitespace-nowrap">Beranda</a>
-      <a href="/layanan" data-mobile-nav="layanan" onclick="closeMobileMenu()" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-sm font-semibold whitespace-nowrap">Layanan</a>
-      <a href="/estimasi" data-mobile-nav="estimasi" onclick="closeMobileMenu()" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-sm font-semibold whitespace-nowrap">Estimasi</a>
-      <a href="/dokter" data-mobile-nav="dokter" onclick="closeMobileMenu()" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-sm font-semibold whitespace-nowrap">Dokter</a>
-      <a href="/reservasi" data-mobile-nav="reservasi" onclick="closeMobileMenu()" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-sm font-semibold whitespace-nowrap">Lokasi</a>
-      <div class="pt-2">
+        <nav aria-label="Navigasi Utama" class="hidden xl:flex items-center gap-1">
+          <a href="/" data-nav="beranda" class="nav-link text-[13px] font-medium px-3 py-1.5 rounded-full leading-none whitespace-nowrap">Beranda</a>
+          <a href="/layanan" data-nav="layanan" class="nav-link text-[13px] font-medium px-3 py-1.5 rounded-full leading-none whitespace-nowrap">Layanan</a>
+          <a href="/estimasi" data-nav="estimasi" class="nav-link text-[13px] font-medium px-3 py-1.5 rounded-full leading-none whitespace-nowrap">Estimasi</a>
+          <a href="/dokter" data-nav="dokter" class="nav-link text-[13px] font-medium px-3 py-1.5 rounded-full leading-none whitespace-nowrap">Dokter</a>
+          <a href="/reservasi" data-nav="reservasi" class="nav-link text-[13px] font-medium px-3 py-1.5 rounded-full leading-none whitespace-nowrap">Lokasi</a>
+        </nav>
+      </div>
+
+      <!-- Center: Bold Editorial Wordmark -->
+      <a
+        href="/"
+        aria-label={CLINIC_CONFIG.brandName}
+        class="shrink-0 font-[family-name:var(--font-display)] font-extrabold text-[22px] min-[380px]:text-[26px] sm:text-[30px] tracking-[-0.045em] text-[#4A0E1B] leading-none hover:opacity-80 transition-opacity"
+      >
+        {CLINIC_CONFIG.brandShort}
+      </a>
+
+      <!-- Right: Icon-Only Estimator Button + Reservasi Pill with Official WA Logo -->
+      <div class="flex items-center justify-end gap-2 sm:gap-2.5 lg:flex-1 shrink-0">
         <button
           type="button"
-          onclick="navigateTo('reservasi'); closeMobileMenu();"
-          class="w-full bg-[#231B16] hover:bg-[#3A2E26] text-[#FAF7F2] text-sm font-semibold py-3 rounded-full whitespace-nowrap transition-colors"
+          onclick="navigateTo('estimasi')"
+          aria-label="Lihat Simulator Estimasi Biaya"
+          title="Simulator Estimasi Biaya"
+          class="relative inline-flex items-center justify-center w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-white/80 hover:bg-white border border-[#4A0E1B]/12 text-[#4A0E1B] shrink-0 transition-colors shadow-sm"
         >
-          Reservasi WA
+          <svg class="w-4 h-4 sm:w-[17px] sm:h-[17px]" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9h6m-6 4h4" />
+          </svg>
+          <span
+            id="nav-est-count"
+            class="absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1 rounded-full bg-[#E45570] text-white text-[10px] font-bold inline-flex items-center justify-center leading-none ring-2 ring-[#FAD3DF]"
+          >1</span>
+        </button>
+
+        <button
+          type="button"
+          onclick="navigateTo('reservasi')"
+          data-magnetic
+          aria-label="Reservasi via WhatsApp"
+          class="btn-sheen inline-flex items-center gap-1.5 sm:gap-2 pl-3 sm:pl-4 pr-1 sm:pr-1.5 py-1 sm:py-1.5 rounded-full bg-[#4A0E1B] hover:bg-[#330812] text-[11px] sm:text-[12.5px] text-white font-semibold leading-none whitespace-nowrap shrink-0 transition-colors shadow-sm"
+        >
+          <span class="hidden min-[380px]:inline">Reservasi</span>
+          <span class="w-7 h-7 rounded-full bg-[#E45570] flex items-center justify-center shrink-0">
+            <WhatsAppIcon class="w-3.5 h-3.5 text-white" />
+          </span>
         </button>
       </div>
     </div>
-  </header>
 
+    <!-- Organic Dripping Blush Edge SVG -->
+    <div class="absolute left-0 right-0 top-full -mt-px overflow-hidden pointer-events-none select-none" aria-hidden="true">
+      <svg data-motion-drip class="nav-drip-svg" viewBox="0 0 1440 60" preserveAspectRatio="none" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path
+          d="M0 0H1440V14C1414 14 1408 28 1398 28C1388 28 1384 14 1358 14C1328 14 1320 42 1308 42C1296 42 1291 14 1265 14C1232 14 1226 22 1205 22C1182 22 1178 14 1146 14C1120 14 1114 48 1102 48C1090 48 1084 14 1054 14C1024 14 1018 32 1002 32C986 32 982 14 948 14C922 14 916 54 904 54C892 54 886 14 854 14C818 14 812 26 792 26C772 26 768 14 734 14C706 14 698 46 686 46C674 46 668 14 636 14C608 14 600 30 584 30C568 30 564 14 528 14C502 14 494 52 482 52C470 52 464 14 434 14C400 14 394 24 374 24C354 24 350 14 318 14C292 14 284 44 272 44C260 44 254 14 224 14C194 14 188 30 172 30C156 30 152 14 118 14C90 14 82 50 70 50C58 50 52 14 26 14C12 14 6 18 0 18V0Z"
+          fill="#FAD3DF"
+        />
+      </svg>
+    </div>
+  </div>
+
+  <!-- Mobile Dropdown Navigation Drawer -->
+  <div id="mobile-nav-drawer" class="hidden xl:hidden absolute top-full inset-x-0 bg-[#FFF5F7]/98 backdrop-blur-md border-b border-[#EED5DC] px-5 pt-11 pb-6 space-y-1.5 shadow-xl z-30 max-h-[calc(100dvh-76px)] overflow-y-auto">
+    <a href="/" data-mobile-nav="beranda" onclick="closeMobileMenu()" class="mobile-nav-link block px-4 py-2.5 rounded-2xl text-sm font-semibold whitespace-nowrap">Beranda</a>
+    <a href="/layanan" data-mobile-nav="layanan" onclick="closeMobileMenu()" class="mobile-nav-link block px-4 py-2.5 rounded-2xl text-sm font-semibold whitespace-nowrap">Layanan &amp; Paket</a>
+    <a href="/estimasi" data-mobile-nav="estimasi" onclick="closeMobileMenu()" class="mobile-nav-link block px-4 py-2.5 rounded-2xl text-sm font-semibold whitespace-nowrap">Simulator Estimasi</a>
+    <a href="/dokter" data-mobile-nav="dokter" onclick="closeMobileMenu()" class="mobile-nav-link block px-4 py-2.5 rounded-2xl text-sm font-semibold whitespace-nowrap">Tim Dokter</a>
+    <a href="/reservasi" data-mobile-nav="reservasi" onclick="closeMobileMenu()" class="mobile-nav-link block px-4 py-2.5 rounded-2xl text-sm font-semibold whitespace-nowrap">Lokasi &amp; Reservasi</a>
+    <div class="pt-3">
+      <button
+        type="button"
+        onclick="navigateTo('reservasi'); closeMobileMenu();"
+        class="w-full bg-[#4A0E1B] hover:bg-[#E45570] text-white text-sm font-semibold py-3.5 rounded-full whitespace-nowrap transition-colors"
+      >
+        Reservasi WhatsApp →
+      </button>
+    </div>
+  </div>
+</header>
