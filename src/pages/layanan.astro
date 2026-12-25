@@ -37,7 +37,7 @@ const catalogCategories = [
   description="Bandingkan harga perawatan satuan, paket 3x sesi (-15%), dan paket 5x sesi (-22%) untuk acne, brightening laser, anti-aging, dan facial."
 >
 <!-- Sticky Mini-Bar Paket (muncul otomatis saat scroll melewati kontrol atas) -->
-<div id="catalog-sticky-bar" class="catalog-sticky-bar fixed top-[112px] md:top-[128px] inset-x-0 z-30 px-3 sm:px-6">
+<div id="catalog-sticky-bar" class={`catalog-sticky-bar fixed ${CLINIC_CONFIG.isDemoMode ? 'top-[112px] md:top-[128px]' : 'top-[84px] md:top-[100px]'} inset-x-0 z-30 px-3 sm:px-6`}>
   <div class="max-w-3xl mx-auto bg-[#FFF8FA]/95 backdrop-blur-md border border-[#EED5DC] shadow-float rounded-2xl p-1.5 flex items-center justify-between gap-2">
     <div class="relative grid grid-cols-3 flex-1 bg-[#FCE8EE] p-1 rounded-xl">
       <span id="catalog-sticky-pill" aria-hidden="true" class="absolute inset-y-1 left-1 w-[calc((100%-8px)/3)] rounded-lg bg-[#4A0E1B] shadow-sm transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"></span>

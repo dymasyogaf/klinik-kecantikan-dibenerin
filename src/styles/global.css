@@ -141,7 +141,6 @@ main .max-w-6xl { width: 100%; min-width: 0; }
   position: relative;
   overflow: hidden;
   transition: background-color 0.22s ease, border-color 0.22s ease;
-  will-change: transform;
 }
 
 .btn-luxury::after,
@@ -149,18 +148,18 @@ main .max-w-6xl { width: 100%; min-width: 0; }
   content: '';
   position: absolute;
   top: 0;
-  left: -130%;
+  left: 0;
   width: 65%;
   height: 100%;
   background: linear-gradient(110deg, transparent 0%, rgba(255, 255, 255, 0.26) 50%, transparent 100%);
-  transform: skewX(-22deg);
-  transition: left 0.72s cubic-bezier(0.22, 1, 0.36, 1);
+  transform: translateX(-160%) skewX(-22deg);
+  transition: transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
   pointer-events: none;
 }
 
 .btn-luxury:hover::after,
 .btn-sheen:hover::after {
-  left: 150%;
+  transform: translateX(260%) skewX(-22deg);
 }
 
 /* Glossy card hover & bottle drop shadows */

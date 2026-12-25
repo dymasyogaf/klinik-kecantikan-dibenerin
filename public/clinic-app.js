@@ -571,7 +571,7 @@ function syncCatalogPackageTierUI() {
 
     const sub = btn.querySelector('.pkg-sub');
     if (sub) {
-      sub.classList.remove('text-gold-dark', 'text-[#E45570]', 'text-[#FAD3DF]', 'text-[#FAD3DF]');
+      sub.classList.remove('text-gold-dark', 'text-[#E45570]', 'text-[#FAD3DF]');
       if (btnTier === 3) {
         sub.classList.add(isActive ? 'text-[#FAD3DF]' : 'text-gold-dark');
       } else if (btnTier === 5) {
